@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0095",
+  "template": "p60-end-of-year-certificate",
+  "jurisdiction": "uk",
+  "variant": "scottish_tax_code",
+  "ground_truth": {
+    "employee_name": "Noah Smith",
+    "ni_number": "JT672499A",
+    "tax_code": "S1256L",
+    "payroll_number": "7733500",
+    "employer_name": "Sainsbury's Supermarkets",
+    "paye_reference": "267/I2ZFC",
+    "tax_year": "2023-24",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 83426.22,
+    "total_pay_gbp": 83426.22,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 21896.73,
+    "total_tax_gbp": 21896.73,
+    "ni_employee_gbp": 5668.5,
+    "student_loan_gbp": null
+  }
+}

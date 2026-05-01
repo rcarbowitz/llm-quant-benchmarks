@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0025",
+  "template": "isa-annual-summary",
+  "jurisdiction": "uk",
+  "variant": "standard",
+  "ground_truth": {
+    "account_holder_name": "Noah Davies",
+    "ni_number": "YT016877B",
+    "tax_year": "2022-23",
+    "isa_type": "Stocks and Shares ISA",
+    "provider_name": "Vanguard UK",
+    "account_number": "2817180023",
+    "opening_balance_gbp": 45981.2,
+    "contributions_gbp": 751.83,
+    "growth_gbp": 3720.17,
+    "withdrawals_gbp": 3132.36,
+    "closing_balance_gbp": 47320.84
+  }
+}

@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Umbrella Holdings}
+\fancyhead[R]{401(k) Annual Statement}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 401(k) Retirement Plan}\\[0.2em]
+{\large Annual Participant Statement -- Plan Year 2022}
+\end{center}
+
+\vspace{0.5em}\hrule\vspace{1em}
+
+\textbf{Participant:} James Miller \\
+\textbf{Social Security Number:} XXX-XX-2790 \\
+\textbf{Date of Birth:} 1989-04-13 \\
+\textbf{Statement Period:} January 1, 2022 -- December 31, 2022
+
+\section*{Plan Information}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+Plan Sponsor / Employer & Umbrella Holdings \\
+Plan ID & CAZ1O6 \\
+Vesting Status & 50\% \\
+\bottomrule
+\end{tabular}
+
+\section*{Account Activity}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Activity} & \textbf{Amount (USD)} \\
+\midrule
+Beginning Balance & \$118,503.42 \\
+Employee Pre-Tax Contributions & \$2,907.16 \\
+Employer Match & \$2,043.10 \\
+Investment Earnings (Loss) & (\$9,131.66) \\
+Distributions / Withdrawals & \$4,540.02 \\
+Loans Outstanding & --- \\
+\midrule
+\textbf{Ending Balance} & \textbf{\$109,782.00} \\
+\bottomrule
+\end{tabular}
+
+\section*{Notes}
+Negative investment earnings reflect market conditions during the plan year.
+
+\vspace{1em}
+\small\textit{The IRS elective deferral limit for plan year 2022 is \$20,500. Participants age 50 or older may make additional catch-up contributions of up to \$6,500.}
+
+\end{document}

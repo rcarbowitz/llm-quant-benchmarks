@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0047",
+  "template": "pension-annual-statement",
+  "jurisdiction": "uk",
+  "variant": "formatted_pounds",
+  "ground_truth": {
+    "member_name": "Mia Patel",
+    "ni_number": "TM906068A",
+    "plan_year": 2024,
+    "scheme_name": "Standard Life Master Trust",
+    "provider_name": "Moneybox",
+    "member_ref": "D8NFSK1A",
+    "retirement_age": 65,
+    "employee_contrib_gbp": 9265.08,
+    "employer_contrib_gbp": 8807.43,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 18072.51,
+    "opening_pot_gbp": 72308.24,
+    "growth_gbp": -7869.15,
+    "charges_gbp": 304.68,
+    "closing_pot_gbp": 82206.92,
+    "projected_pot_gbp": 219150.19
+  }
+}

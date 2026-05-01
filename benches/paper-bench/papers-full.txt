@@ -1,0 +1,93 @@
+# Full-tier corpus: papers-fast.txt (25) PLUS the 75 below = 100 papers.
+# Use --corpus full to run against this list, or --corpus fast for the 25.
+# arXiv ID    slug                  domain
+# --- LLM architecture / efficiency / long context ---
+1607.06450    layernorm             foundations
+2002.05202    glu-variants          llm-arch
+2104.08691    prompt-tuning         fine-tuning
+2110.04366    p-tuning-v2           fine-tuning
+2110.07602    deepspeed-moe         systems
+1909.08053    megatron              systems
+2205.05198    palm                  llm
+1910.13461    bart                  llm-arch
+2004.05150    longformer            long-context
+2007.14062    bigbird               long-context
+2009.14794    performer             long-context
+2108.12409    alibi                 long-context
+2306.15595    pos-interp            long-context
+2310.01889    yarn                  long-context
+# --- Pretraining recipes / scaling / data ---
+2001.08361    kaplan-scaling        scaling
+2206.07682    emergent              scaling
+2110.02861    8bit-optimizers       optimization
+2305.16264    direct-pref-opt-v0    alignment
+2202.01169    self-instruct         alignment
+2305.14233    open-rlhf             alignment
+2009.03300    mmlu                  evaluation
+2110.14168    gsm8k                 evaluation
+2107.03374    humaneval             evaluation
+2109.07958    truthfulqa            evaluation
+# --- Reasoning / agents / tools ---
+2203.11171    self-consistency      reasoning
+2305.10601    tot                   reasoning
+2302.04761    toolformer            agents
+2304.03442    generative-agents     agents
+2308.00352    metagpt               agents
+2310.06770    swe-bench             evaluation
+2308.10848    agentbench            evaluation
+# --- Alignment / safety ---
+2212.08073    constitutional        alignment
+2306.05685    judge-llm             evaluation
+2310.16944    rlaif                 alignment
+2401.06080    self-rewarding        alignment
+# --- Multimodal / vision-language ---
+2301.12597    blip2                 multimodal
+2304.08485    llava                 multimodal
+2302.14045    kosmos1               multimodal
+2308.12966    qwen-vl               multimodal
+2403.05530    gemini15              multimodal
+2204.14198    flamingo              multimodal
+# --- Retrieval / RAG variants ---
+2002.08909    realm                 retrieval
+2007.00808    fid                   retrieval
+2208.03299    atlas                 retrieval
+2310.11511    self-rag              retrieval
+2312.10997    rag-survey            retrieval
+2310.03025    rag-vs-fine           retrieval
+# --- Quantization / inference / serving ---
+2208.07339    llm-int8              quantization
+2210.17323    gptq                  quantization
+2305.14314    qlora                 quantization
+2306.00978    awq                   quantization
+2309.06180    vllm                  systems
+2401.04658    medusa                systems
+2302.01318    speculative           systems
+# --- Diffusion / generative ---
+2010.02502    ddim                  diffusion
+2207.12598    classifier-free       diffusion
+2304.07193    dinov2                vision
+2202.05262    elucidating           diffusion
+# --- Embeddings / retrieval models ---
+1908.10084    sentence-bert         embeddings
+2004.04906    dpr                   retrieval
+2104.08821    simcse                embeddings
+2212.03533    e5                    embeddings
+# --- Architecture innovations / state-space ---
+2312.00752    mamba                 llm-arch
+2305.13245    gqa                   llm-arch
+1911.02150    multi-query           llm-arch
+2104.09864    rope-extra            ml-theory
+# --- Distillation / efficiency ---
+1503.02531    distillation          training
+1910.01108    distilbert            training
+2210.11416    flan-t5               fine-tuning
+# --- RL / decision making ---
+1707.01495    her                   rl
+1801.01290    sac                   rl
+1611.05397    a3c                   rl
+1812.05905    rainbow               rl
+# --- Misc foundational / benchmark ---
+1810.12281    sentencepiece         tokenization
+1909.05858    ctrl                  llm
+1607.06520    word-bias             foundations
+2212.04356    whisper               audio

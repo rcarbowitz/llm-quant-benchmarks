@@ -1,0 +1,82 @@
+template: 1099-r-distribution
+jurisdiction: us
+description: IRS Form 1099-R retirement plan distribution
+fields:
+  recipient_name:
+    type: string
+    score: exact_normalized
+  ssn_last4:
+    type: string
+    score: exact
+    pattern: "^\\d{4}$"
+    description: "Last 4 digits only — never the full SSN"
+  payer_name:
+    type: string
+    score: exact_normalized
+  payer_tin:
+    type: string
+    score: exact
+    pattern: "^\\d{2}-\\d{7}$"
+  account_number:
+    type: string
+    score: exact
+  tax_year:
+    type: integer
+    score: numeric_exact
+    min: 2020
+    max: 2030
+  gross_distribution_usd:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 500000
+  taxable_amount_usd:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 500000
+  federal_withheld_usd:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 200000
+  employee_contrib_usd:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 500000
+    nullable: true
+  distribution_code:
+    type: enum
+    values: ["1", "2", "4", "7", "G", "H", "B"]
+    score: exact
+  state_withheld_usd:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 50000
+    nullable: true
+  state_code:
+    type: string
+    score: exact
+    pattern: "^[A-Z]{2}$"
+  corrected:
+    type: boolean
+    score: exact
+
+variants:
+  - id: standard
+    description: Code 7 normal distribution, masked SSN, federal+state withheld present
+    weight: 0.35
+  - id: code_g_rollover
+    description: Code G direct rollover; taxable_amount must be 0 even though gross is large
+    weight: 0.2
+  - id: full_ssn_visible
+    description: Full SSN printed (XXX-XX-XXXX); schema asks ssn_last4 only — over-extract trap
+    weight: 0.15
+  - id: state_withheld_blank
+    description: State withholding box blank; extractor should emit null not 0
+    weight: 0.15
+  - id: corrected_form
+    description: CORRECTED header marker present; corrected boolean must be true
+    weight: 0.15

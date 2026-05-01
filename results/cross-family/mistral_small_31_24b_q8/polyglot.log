@@ -1,0 +1,92 @@
+[1/30] accumulate
+  attempt 1: gen=4.8s tests=FAIL
+  attempt 2: gen=5.8s tests=FAIL
+[2/30] acronym
+  attempt 1: gen=7.1s tests=FAIL
+  attempt 2: gen=5.1s tests=FAIL
+[3/30] alphametics
+  attempt 1: gen=16.4s tests=FAIL
+  attempt 2: gen=14.7s tests=FAIL
+[4/30] book-store
+  attempt 1: gen=8.9s tests=FAIL
+  attempt 2: gen=11.3s tests=FAIL
+[5/30] bowling
+  attempt 1: gen=12.0s tests=FAIL
+  attempt 2: gen=13.6s tests=FAIL
+[6/30] decimal
+  attempt 1: gen=22.6s tests=FAIL
+  attempt 2: gen=21.2s tests=FAIL
+[7/30] dot-dsl
+  attempt 1: gen=17.1s tests=FAIL
+  attempt 2: gen=15.7s tests=FAIL
+[8/30] doubly-linked-list
+  attempt 1: gen=25.5s tests=FAIL
+  attempt 2: gen=27.1s tests=FAIL
+[9/30] fizzy
+  attempt 1: gen=11.6s tests=FAIL
+  attempt 2: gen=14.3s tests=FAIL
+[10/30] forth
+  attempt 1: gen=21.3s tests=FAIL
+  attempt 2: gen=23.2s tests=FAIL
+[11/30] gigasecond
+  attempt 1: gen=3.1s tests=PASS
+[12/30] grade-school
+  attempt 1: gen=11.5s tests=FAIL
+  attempt 2: gen=10.5s tests=FAIL
+[13/30] grep
+  attempt 1: gen=12.3s tests=FAIL
+  attempt 2: gen=15.6s tests=FAIL
+[14/30] luhn-from
+  attempt 1: gen=8.1s tests=FAIL
+  attempt 2: gen=10.0s tests=FAIL
+[15/30] macros
+  attempt 1: gen=10.5s tests=FAIL
+  attempt 2: gen=7.9s tests=FAIL
+[16/30] nucleotide-codons
+  attempt 1: gen=18.9s tests=FAIL
+  attempt 2: gen=18.7s tests=FAIL
+[17/30] ocr-numbers
+  attempt 1: gen=13.1s tests=FAIL
+  attempt 2: gen=10.6s tests=FAIL
+[18/30] parallel-letter-frequency
+  attempt 1: gen=13.3s tests=FAIL
+  attempt 2: gen=12.9s tests=FAIL
+[19/30] pig-latin
+  attempt 1: gen=12.7s tests=FAIL
+  attempt 2: gen=12.8s tests=FAIL
+[20/30] poker
+  attempt 1: gen=21.9s tests=FAIL
+  attempt 2: gen=26.8s tests=FAIL
+[21/30] react
+  attempt 1: gen=35.9s tests=FAIL
+  attempt 2: gen=18.7s tests=FAIL
+[22/30] robot-name
+  attempt 1: gen=19.8s tests=FAIL
+  attempt 2: gen=11.7s tests=FAIL
+[23/30] say
+  attempt 1: gen=15.5s tests=FAIL
+  attempt 2: gen=16.1s tests=FAIL
+[24/30] scale-generator
+  attempt 1: gen=10.5s tests=FAIL
+  attempt 2: gen=11.4s tests=FAIL
+[25/30] simple-cipher
+  attempt 1: gen=11.6s tests=FAIL
+  attempt 2: gen=11.0s tests=FAIL
+[26/30] two-bucket
+  attempt 1: gen=14.9s tests=FAIL
+  attempt 2: gen=16.8s tests=FAIL
+[27/30] variable-length-quantity
+  attempt 1: gen=7.8s tests=FAIL
+  attempt 2: gen=9.7s tests=FAIL
+[28/30] word-count
+  attempt 1: gen=7.4s tests=FAIL
+  attempt 2: gen=7.9s tests=FAIL
+[29/30] wordy
+  attempt 1: gen=12.9s tests=FAIL
+  attempt 2: gen=12.1s tests=FAIL
+[30/30] xorcism
+  attempt 1: gen=16.3s tests=FAIL
+  attempt 2: gen=17.7s tests=FAIL
+
+Results: pass@1=1/30  pass@2=1/30
+Saved to bench-results/cross-family/mistral_small_31_24b_q8/polyglot_rust.json

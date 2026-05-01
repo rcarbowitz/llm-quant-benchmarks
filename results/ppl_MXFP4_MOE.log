@@ -1,0 +1,200 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 32119 MiB):
+  Device 0: NVIDIA GeForce RTX 5090, compute capability 12.0, VMM: yes, VRAM: 32119 MiB
+common_init_result: fitting params to device memory, for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on
+common_params_fit_impl: getting device memory data for initial parameters:
+common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute       unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (RTX 5090)   | 32119 = 31346 + (19132 = 18347 +     291 +     493) + 17592186026056 |
+common_memory_breakdown_print: |   - Host               |                    524 =   515 +       0 +       9                   |
+common_params_fit_impl: projected to use 19132 MiB of device memory vs. 31346 MiB of free device memory
+common_params_fit_impl: will leave 12214 >= 1024 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.32 seconds
+llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 5090) (0000:01:00.0) - 31598 MiB free
+llama_model_loader: loaded meta data with 47 key-value pairs and 733 tensors from models/Qwen3.6-35B-A3B-heretic-MXFP4_MOE.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen35moe
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20
+llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 0.950000
+llama_model_loader: - kv   4:                      general.sampling.temp f32              = 1.000000
+llama_model_loader: - kv   5:                               general.name str              = tvall43/Qwen3.6-35B-A3B-heretic
+llama_model_loader: - kv   6:                           general.finetune str              = 9b10fb891b6dd485ead5a4da1c324e7527e4df69
+llama_model_loader: - kv   7:                         general.size_label str              = 256x2.6B
+llama_model_loader: - kv   8:                            general.license str              = apache-2.0
+llama_model_loader: - kv   9:                       general.license.link str              = https://huggingface.co/Qwen/Qwen3.6-3...
+llama_model_loader: - kv  10:                   general.base_model.count u32              = 1
+llama_model_loader: - kv  11:                  general.base_model.0.name str              = Qwen3.6 35B A3B
+llama_model_loader: - kv  12:          general.base_model.0.organization str              = Qwen
+llama_model_loader: - kv  13:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen3.6-3...
+llama_model_loader: - kv  14:                               general.tags arr[str,7]       = ["qwen3_5_moe", "qwen", "heretic", "u...
+llama_model_loader: - kv  15:                      qwen35moe.block_count u32              = 40
+llama_model_loader: - kv  16:                   qwen35moe.context_length u32              = 262144
+llama_model_loader: - kv  17:                 qwen35moe.embedding_length u32              = 2048
+llama_model_loader: - kv  18:             qwen35moe.attention.head_count u32              = 16
+llama_model_loader: - kv  19:          qwen35moe.attention.head_count_kv u32              = 2
+llama_model_loader: - kv  20:          qwen35moe.rope.dimension_sections arr[i32,4]       = [11, 11, 10, 0]
+llama_model_loader: - kv  21:                   qwen35moe.rope.freq_base f32              = 10000000.000000
+llama_model_loader: - kv  22: qwen35moe.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  23:                     qwen35moe.expert_count u32              = 256
+llama_model_loader: - kv  24:                qwen35moe.expert_used_count u32              = 8
+llama_model_loader: - kv  25:             qwen35moe.attention.key_length u32              = 256
+llama_model_loader: - kv  26:           qwen35moe.attention.value_length u32              = 256
+llama_model_loader: - kv  27:       qwen35moe.expert_feed_forward_length u32              = 512
+llama_model_loader: - kv  28: qwen35moe.expert_shared_feed_forward_length u32              = 512
+llama_model_loader: - kv  29:                  qwen35moe.ssm.conv_kernel u32              = 4
+llama_model_loader: - kv  30:                   qwen35moe.ssm.state_size u32              = 128
+llama_model_loader: - kv  31:                  qwen35moe.ssm.group_count u32              = 16
+llama_model_loader: - kv  32:               qwen35moe.ssm.time_step_rank u32              = 32
+llama_model_loader: - kv  33:                   qwen35moe.ssm.inner_size u32              = 4096
+llama_model_loader: - kv  34:          qwen35moe.full_attention_interval u32              = 4
+llama_model_loader: - kv  35:             qwen35moe.rope.dimension_count u32              = 64
+llama_model_loader: - kv  36:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  37:                         tokenizer.ggml.pre str              = qwen35
+llama_model_loader: - kv  38:                      tokenizer.ggml.tokens arr[str,248320]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  39:                  tokenizer.ggml.token_type arr[i32,248320]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  40:                      tokenizer.ggml.merges arr[str,247587]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  41:                tokenizer.ggml.eos_token_id u32              = 248046
+llama_model_loader: - kv  42:            tokenizer.ggml.padding_token_id u32              = 248055
+llama_model_loader: - kv  43:                tokenizer.ggml.bos_token_id u32              = 248044
+llama_model_loader: - kv  44:               general.quantization_version u32              = 2
+llama_model_loader: - kv  45:                          general.file_type u32              = 38
+llama_model_loader: - kv  46:                    tokenizer.chat_template str              = {%- set image_count = namespace(value...
+llama_model_loader: - type  f32:  301 tensors
+llama_model_loader: - type q8_0:  312 tensors
+llama_model_loader: - type mxfp4:  120 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = MXFP4 MoE
+print_info: file size   = 18.42 GiB (4.57 BPW) 
+load: 0 unused tokens
+load: printing all EOG tokens:
+load:   - 248044 ('<|endoftext|>')
+load:   - 248046 ('<|im_end|>')
+load:   - 248063 ('<|fim_pad|>')
+load:   - 248064 ('<|repo_name|>')
+load:   - 248065 ('<|file_sep|>')
+load: special tokens cache size = 33
+load: token to piece cache size = 1.7581 MB
+print_info: arch                  = qwen35moe
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 262144
+print_info: n_embd                = 2048
+print_info: n_embd_inp            = 2048
+print_info: n_layer               = 40
+print_info: n_head                = 16
+print_info: n_head_kv             = 2
+print_info: n_rot                 = 64
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: n_embd_head_k         = 256
+print_info: n_embd_head_v         = 256
+print_info: n_gqa                 = 8
+print_info: n_embd_k_gqa          = 512
+print_info: n_embd_v_gqa          = 512
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: n_ff                  = 0
+print_info: n_expert              = 256
+print_info: n_expert_used         = 8
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 40
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 10000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 262144
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: mrope sections        = [11, 11, 10, 0]
+print_info: ssm_d_conv            = 4
+print_info: ssm_d_inner           = 4096
+print_info: ssm_d_state           = 128
+print_info: ssm_dt_rank           = 32
+print_info: ssm_n_group           = 16
+print_info: ssm_dt_b_c_rms        = 0
+print_info: model type            = 35B.A3B
+print_info: model params          = 34.66 B
+print_info: general.name          = tvall43/Qwen3.6-35B-A3B-heretic
+print_info: vocab type            = BPE
+print_info: n_vocab               = 248320
+print_info: n_merges              = 247587
+print_info: BOS token             = 248044 '<|endoftext|>'
+print_info: EOS token             = 248046 '<|im_end|>'
+print_info: EOT token             = 248046 '<|im_end|>'
+print_info: PAD token             = 248055 '<|vision_pad|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 248060 '<|fim_prefix|>'
+print_info: FIM SUF token         = 248062 '<|fim_suffix|>'
+print_info: FIM MID token         = 248061 '<|fim_middle|>'
+print_info: FIM PAD token         = 248063 '<|fim_pad|>'
+print_info: FIM REP token         = 248064 '<|repo_name|>'
+print_info: FIM SEP token         = 248065 '<|file_sep|>'
+print_info: EOG token             = 248044 '<|endoftext|>'
+print_info: EOG token             = 248046 '<|im_end|>'
+print_info: EOG token             = 248063 '<|fim_pad|>'
+print_info: EOG token             = 248064 '<|repo_name|>'
+print_info: EOG token             = 248065 '<|file_sep|>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (mmap = true, direct_io = false)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 39 repeating layers to GPU
+load_tensors: offloaded 41/41 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+load_tensors:        CUDA0 model buffer size = 18347.78 MiB
+.................................................................................................
+common_init_result: added <|endoftext|> logit bias = -inf
+common_init_result: added <|im_end|> logit bias = -inf
+common_init_result: added <|fim_pad|> logit bias = -inf
+common_init_result: added <|repo_name|> logit bias = -inf
+common_init_result: added <|file_sep|> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max     = 4
+llama_context: n_ctx         = 2048
+llama_context: n_ctx_seq     = 512
+llama_context: n_batch       = 2048
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = enabled
+llama_context: kv_unified    = false
+llama_context: freq_base     = 10000000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_seq (512) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     3.79 MiB
+llama_kv_cache:      CUDA0 KV buffer size =    40.00 MiB
+llama_kv_cache: size =   40.00 MiB (   512 cells,  10 layers,  4/4 seqs), K (f16):   20.00 MiB, V (f16):   20.00 MiB
+llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 256
+llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 256
+llama_memory_recurrent:      CUDA0 RS buffer size =   251.25 MiB
+llama_memory_recurrent: size =  251.25 MiB (     4 cells,  40 layers,  4 seqs), R (f32):   11.25 MiB, S (f32):  240.00 MiB
+sched_reserve: reserving ...
+sched_reserve: resolving fused Gated Delta Net support:
+sched_reserve: fused Gated Delta Net (autoregressive) enabled
+sched_reserve: fused Gated Delta Net (chunked) enabled
+sched_reserve:      CUDA0 compute buffer size =   493.00 MiB
+sched_reserve:  CUDA_Host compute buffer size =     9.02 MiB
+sched_reserve: graph nodes  = 3749
+sched_reserve: graph splits = 2
+sched_reserve: reserve took 13.57 ms, sched copies = 1
+
+system_info: n_threads = 8 (n_threads_batch = 8) / 8 | CUDA : ARCHS = 1200 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | BLACKWELL_NATIVE_FP4 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+perplexity: tokenizing the input ..
+perplexity: tokenization took 757.637 ms
+perplexity: calculating perplexity over 580 chunks, n_ctx=512, batch_size=2048, n_seq=4
+perplexity: 0.59 seconds per pass - ETA 1.42 minutes
+[1]4.3614,[2]6.0368,[3]5.6352,[4]5.6321,[5]5.8200,[6]6.0836,[7]6.3698,[8]6.9259,[9]7.4196,[10]7.8562,[11]7.7578,[12]7.8567,[13]8.2830,[14]7.7995,[15]7.7261,[16]7.7446,[17]7.3114,[18]7.3783,[19]7.2967,[20]7.2179,[21]7.0116,[22]6.9342,[23]6.6894,[24]6.4026,[25]6.2819,[26]6.1349,[27]6.0324,[28]5.9606,[29]5.9678,[30]5.9393,[31]5.9128,[32]5.9426,[33]5.9318,[34]5.9837,[35]6.0737,[36]6.2149,[37]6.2931,[38]6.2679,[39]6.2808,[40]6.3213,[41]6.3387,[42]6.3917,[43]6.3896,[44]6.3651,[45]6.4339,[46]6.3994,[47]6.5156,[48]6.5668,[49]6.5284,[50]6.5508,[51]6.5353,[52]6.5868,[53]6.6378,[54]6.6561,[55]6.6690,[56]6.6937,[57]6.7055,[58]6.7153,[59]6.7169,[60]6.7478,[61]6.7735,[62]6.8295,[63]6.8750,[64]6.9233,[65]6.9889,[66]7.0185,[67]7.0939,[68]7.1307,[69]7.1451,[70]7.1085,[71]7.1612,[72]7.1769,[73]7.2134,[74]7.2067,[75]7.1880,[76]7.1847,[77]7.2198,[78]7.2281,[79]7.1216,[80]7.0724,[81]7.0559,[82]7.0699,[83]7.0828,[84]7.0757,[85]7.0986,[86]7.1386,[87]7.1407,[88]7.1502,[89]7.1169,[90]7.1025,[91]7.0995,[92]7.0826,[93]7.1131,[94]7.1246,[95]7.1399,[96]7.1343,[97]7.1197,[98]7.1114,[99]7.1111,[100]7.1362,[101]7.1475,[102]7.1423,[103]7.1352,[104]7.1207,[105]7.1223,[106]7.1403,[107]7.1723,[108]7.2254,[109]7.2149,[110]7.2785,[111]7.3067,[112]7.3244,[113]7.3585,[114]7.4062,[115]7.4315,[116]7.3853,[117]7.3816,[118]7.3822,[119]7.3503,[120]7.3512,[121]7.3341,[122]7.3142,[123]7.3006,[124]7.2726,[125]7.2490,[126]7.2239,[127]7.1973,[128]7.1474,[129]7.1122,[130]7.0839,[131]7.0613,[132]7.0725,[133]7.0679,[134]7.0715,[135]7.0792,[136]7.0638,[137]7.0410,[138]7.0441,[139]7.0595,[140]7.0565,[141]7.0684,[142]7.0806,[143]7.0747,[144]7.0779,[145]7.0489,[146]7.0319,[147]7.0025,[148]6.9853,[149]6.9432,[150]6.9156,[151]6.9012,[152]6.8771,[153]6.8474,[154]6.8388,[155]6.8195,[156]6.7914,[157]6.7674,[158]6.7474,[159]6.7206,[160]6.6993,[161]6.6920,[162]6.6710,[163]6.6495,[164]6.6445,[165]6.6565,[166]6.6475,[167]6.6746,[168]6.6763,[169]6.7118,[170]6.7158,[171]6.7540,[172]6.7937,[173]6.8137,[174]6.8652,[175]6.8842,[176]6.9183,[177]6.9450,[178]6.9496,[179]6.9437,[180]6.9414,[181]6.9639,[182]6.9727,[183]6.9788,[184]6.9888,[185]6.9881,[186]6.9929,[187]6.9989,[188]7.0086,[189]7.0277,[190]7.0451,[191]7.0494,[192]7.0522,[193]7.0700,[194]7.0931,[195]7.1167,[196]7.1280,[197]7.1124,[198]7.1073,[199]7.0961,[200]7.0989,[201]7.1037,[202]7.1253,[203]7.1485,[204]7.1674,[205]7.1578,[206]7.1747,[207]7.1617,[208]7.1675,[209]7.1620,[210]7.1595,[211]7.1614,[212]7.1646,[213]7.1485,[214]7.1362,[215]7.1224,[216]7.1219,[217]7.1118,[218]7.0920,[219]7.0652,[220]7.0550,[221]7.0488,[222]7.0467,[223]7.0561,[224]7.0383,[225]7.0278,[226]7.0294,[227]7.0112,[228]6.9951,[229]6.9844,[230]6.9638,[231]6.9513,[232]6.9503,[233]6.9474,[234]6.9456,[235]6.9340,[236]6.9263,[237]6.9138,[238]6.9036,[239]6.8986,[240]6.8956,[241]6.8934,[242]6.8994,[243]6.9159,[244]6.9172,[245]6.9283,[246]6.9398,[247]6.9554,[248]6.9659,[249]6.9748,[250]6.9873,[251]6.9950,[252]7.0097,[253]7.0363,[254]7.0382,[255]7.0403,[256]7.0467,[257]7.0407,[258]7.0203,[259]7.0057,[260]6.9895,[261]6.9735,[262]6.9771,[263]6.9843,[264]6.9878,[265]6.9957,[266]6.9903,[267]6.9821,[268]6.9824,[269]6.9770,[270]6.9639,[271]6.9595,[272]6.9447,[273]6.9487,[274]6.9453,[275]6.9461,[276]6.9432,[277]6.9420,[278]6.9417,[279]6.9434,[280]6.9256,[281]6.9341,[282]6.9135,[283]6.9070,[284]6.9114,[285]6.9088,[286]6.8909,[287]6.8855,[288]6.8875,[289]6.8991,[290]6.9121,[291]6.9240,[292]6.9314,[293]6.9375,[294]6.9550,[295]6.9528,[296]6.9598,[297]6.9489,[298]6.9467,[299]6.9409,[300]6.9359,[301]6.9299,[302]6.9179,[303]6.9254,[304]6.9301,[305]6.9268,[306]6.9273,[307]6.9274,[308]6.9253,[309]6.9284,[310]6.9346,[311]6.9309,[312]6.9356,[313]6.9358,[314]6.9268,[315]6.9191,[316]6.9342,[317]6.9414,[318]6.9544,[319]6.9321,[320]6.9204,[321]6.9087,[322]6.9156,[323]6.9157,[324]6.9209,[325]6.9158,[326]6.9156,[327]6.9120,[328]6.9089,[329]6.9032,[330]6.8966,[331]6.8971,[332]6.8907,[333]6.8863,[334]6.8955,[335]6.8884,[336]6.8921,[337]6.8922,[338]6.8912,[339]6.8868,[340]6.8779,[341]6.8843,[342]6.8856,[343]6.8868,[344]6.8864,[345]6.8757,[346]6.8765,[347]6.8689,[348]6.8679,[349]6.8648,[350]6.8705,[351]6.8673,[352]6.8613,[353]6.8724,[354]6.8802,[355]6.8881,[356]6.8813,[357]6.8805,[358]6.8759,[359]6.8791,[360]6.8735,[361]6.8681,[362]6.8669,[363]6.8783,[364]6.9000,[365]6.9151,[366]6.9392,[367]6.9550,[368]6.9653,[369]6.9850,[370]7.0054,[371]7.0091,[372]7.0166,[373]7.0311,[374]7.0455,[375]7.0530,[376]7.0636,[377]7.0736,[378]7.0889,[379]7.1029,[380]7.1122,[381]7.1237,[382]7.1330,[383]7.1527,[384]7.1690,[385]7.1701,[386]7.1717,[387]7.1777,[388]7.1987,[389]7.2136,[390]7.2100,[391]7.2050,[392]7.1959,[393]7.1969,[394]7.1996,[395]7.2013,[396]7.2027,[397]7.2037,[398]7.2087,[399]7.2134,[400]7.2070,[401]7.1975,[402]7.1891,[403]7.1781,[404]7.1792,[405]7.1860,[406]7.1915,[407]7.1938,[408]7.1953,[409]7.2073,[410]7.2072,[411]7.2066,[412]7.2036,[413]7.1947,[414]7.1954,[415]7.2026,[416]7.2089,[417]7.2069,[418]7.1990,[419]7.2032,[420]7.1981,[421]7.1963,[422]7.1941,[423]7.1880,[424]7.1907,[425]7.1990,[426]7.2034,[427]7.2082,[428]7.2003,[429]7.1990,[430]7.2018,[431]7.1906,[432]7.1902,[433]7.1931,[434]7.1936,[435]7.2005,[436]7.2002,[437]7.1896,[438]7.1934,[439]7.1991,[440]7.2013,[441]7.1958,[442]7.1941,[443]7.1852,[444]7.1841,[445]7.1821,[446]7.1828,[447]7.1723,[448]7.1738,[449]7.1716,[450]7.1689,[451]7.1645,[452]7.1595,[453]7.1642,[454]7.1690,[455]7.1753,[456]7.1870,[457]7.1814,[458]7.1810,[459]7.1848,[460]7.1922,[461]7.1963,[462]7.2004,[463]7.2048,[464]7.2090,[465]7.2181,[466]7.2258,[467]7.2273,[468]7.2243,[469]7.2241,[470]7.2201,[471]7.2195,[472]7.2265,[473]7.2269,[474]7.2209,[475]7.2194,[476]7.2148,[477]7.2192,[478]7.2301,[479]7.2350,[480]7.2388,[481]7.2429,[482]7.2408,[483]7.2413,[484]7.2403,[485]7.2351,[486]7.2260,[487]7.2252,[488]7.2199,[489]7.2122,[490]7.2080,[491]7.2078,[492]7.2031,[493]7.2032,[494]7.2116,[495]7.2173,[496]7.2116,[497]7.2141,[498]7.2111,[499]7.2107,[500]7.2231,[501]7.2222,[502]7.2226,[503]7.2233,[504]7.2225,[505]7.2259,[506]7.2281,[507]7.2257,[508]7.2337,[509]7.2266,[510]7.2247,[511]7.2241,[512]7.2223,[513]7.2192,[514]7.2119,[515]7.2078,[516]7.2092,[517]7.2159,[518]7.2138,[519]7.2090,[520]7.2090,[521]7.2121,[522]7.2163,[523]7.2101,[524]7.2106,[525]7.2041,[526]7.2024,[527]7.1990,[528]7.2042,[529]7.2005,[530]7.1973,[531]7.1974,[532]7.1965,[533]7.1909,[534]7.1943,[535]7.1967,[536]7.1988,[537]7.2049,[538]7.2036,[539]7.1980,[540]7.2035,[541]7.2038,[542]7.2075,[543]7.2038,[544]7.1920,[545]7.1825,[546]7.1876,[547]7.1808,[548]7.1734,[549]7.1627,[550]7.1498,[551]7.1465,[552]7.1510,[553]7.1581,[554]7.1590,[555]7.1662,[556]7.1708,[557]7.1762,[558]7.1803,[559]7.1899,[560]7.1966,[561]7.2038,[562]7.2006,[563]7.2022,[564]7.1942,[565]7.1976,[566]7.1931,[567]7.1979,[568]7.2011,[569]7.2043,[570]7.2026,[571]7.2022,[572]7.2096,[573]7.2055,[574]7.2091,[575]7.2093,[576]7.2163,[577]7.2201,[578]7.2264,[579]7.2179,[580]7.2156,
+Final estimate: PPL = 7.2156 +/- 0.04790
+
+llama_perf_context_print:        load time =   14690.20 ms
+llama_perf_context_print: prompt eval time =   36038.62 ms / 296960 tokens (    0.12 ms per token,  8240.05 tokens per second)
+llama_perf_context_print:        eval time =       0.00 ms /     1 runs   (    0.00 ms per token,      inf tokens per second)
+llama_perf_context_print:       total time =   71196.39 ms / 296961 tokens
+llama_perf_context_print:    graphs reused =        145
+common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (RTX 5090)   | 32119 = 12374 + (19132 = 18347 +     291 +     493) +         612 |
+common_memory_breakdown_print: |   - Host               |                    524 =   515 +       0 +       9                |

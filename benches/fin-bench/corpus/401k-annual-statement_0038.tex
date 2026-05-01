@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Umbrella Holdings}
+\fancyhead[R]{401(k) Annual Statement}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 401(k) Retirement Plan}\\[0.2em]
+{\large Annual Participant Statement -- Plan Year 2022}
+\end{center}
+
+\vspace{0.5em}\hrule\vspace{1em}
+
+\textbf{Participant:} Sophia Davis \\
+\textbf{Social Security Number:} XXX-XX-3928 \\
+\textbf{Date of Birth:} 1972-10-16 \\
+\textbf{Statement Period:} January 1, 2022 -- December 31, 2022
+
+\section*{Plan Information}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+Plan Sponsor / Employer & Umbrella Holdings \\
+Plan ID & P23L4Z \\
+Vesting Status & 0\% \\
+\bottomrule
+\end{tabular}
+
+\section*{Account Activity}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Activity} & \textbf{Amount (USD)} \\
+\midrule
+Beginning Balance & \$21,444.56 \\
+Employee Pre-Tax Contributions & \$22,894.88 \\
+Employer Match & \$11,996.90 \\
+Investment Earnings (Loss) & \$27,684.43 \\
+Distributions / Withdrawals & --- \\
+Loans Outstanding & \$325.21 \\
+\midrule
+\textbf{Ending Balance} & \textbf{\$83,695.56} \\
+\bottomrule
+\end{tabular}
+
+\section*{Notes}
+Participant qualifies for catch-up contributions (age 50+). Total contributions of \$22,894.88 include the standard \$20,500 elective deferral and an additional catch-up amount.
+
+\vspace{1em}
+\small\textit{The IRS elective deferral limit for plan year 2022 is \$20,500. Participants age 50 or older may make additional catch-up contributions of up to \$6,500.}
+
+\end{document}

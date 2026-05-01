@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0050",
+  "template": "401k-annual-statement",
+  "jurisdiction": "us",
+  "variant": "catchup_eligible",
+  "ground_truth": {
+    "participant_name": "James Jones",
+    "ssn_last4": "3532",
+    "date_of_birth": "1970-12-11",
+    "plan_year": 2023,
+    "employer_name": "Stark Industries",
+    "plan_id": "7WKPUM",
+    "vesting_pct": 50.0,
+    "beginning_balance_usd": 243911.31,
+    "employee_contributions_usd": 27992.62,
+    "employer_match_usd": 9135.53,
+    "investment_earnings_usd": 33608.27,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 314647.73
+  }
+}

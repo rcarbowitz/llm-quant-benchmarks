@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0027",
+  "template": "1099-r-distribution",
+  "jurisdiction": "us",
+  "variant": "standard",
+  "ground_truth": {
+    "recipient_name": "Olivia Miller",
+    "ssn_last4": "9076",
+    "payer_name": "Fidelity Investments",
+    "payer_tin": "99-6671564",
+    "account_number": "XZMAS6EN5M",
+    "tax_year": 2025,
+    "gross_distribution_usd": 41223.25,
+    "taxable_amount_usd": 26531.42,
+    "federal_withheld_usd": 4136.23,
+    "employee_contrib_usd": 11086.7,
+    "distribution_code": "4",
+    "state_withheld_usd": 1029.53,
+    "state_code": "IL",
+    "corrected": false
+  }
+}

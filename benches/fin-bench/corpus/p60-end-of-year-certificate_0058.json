@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0058",
+  "template": "p60-end-of-year-certificate",
+  "jurisdiction": "uk",
+  "variant": "previous_employment",
+  "ground_truth": {
+    "employee_name": "George Davies",
+    "ni_number": "OR612500A",
+    "tax_code": "BR",
+    "payroll_number": "6251557",
+    "employer_name": "Tesco Stores Ltd",
+    "paye_reference": "622/45JCN",
+    "tax_year": "2024-25",
+    "pay_previous_gbp": 8534.58,
+    "pay_this_gbp": 37732.08,
+    "total_pay_gbp": 46266.66,
+    "tax_previous_gbp": 539.22,
+    "tax_this_gbp": 5370.33,
+    "total_tax_gbp": 5909.55,
+    "ni_employee_gbp": 2695.73,
+    "student_loan_gbp": null
+  }
+}

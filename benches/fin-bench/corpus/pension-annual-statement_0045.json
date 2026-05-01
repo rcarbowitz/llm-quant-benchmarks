@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0045",
+  "template": "pension-annual-statement",
+  "jurisdiction": "uk",
+  "variant": "standard",
+  "ground_truth": {
+    "member_name": "Noah Wilson",
+    "ni_number": "ZK687780A",
+    "plan_year": 2025,
+    "scheme_name": "Royal London Pension Plan",
+    "provider_name": "Vanguard UK",
+    "member_ref": "TNZEKJCB",
+    "retirement_age": 55,
+    "employee_contrib_gbp": 11182.91,
+    "employer_contrib_gbp": 3300.31,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 14483.22,
+    "opening_pot_gbp": 39124.08,
+    "growth_gbp": -3744.75,
+    "charges_gbp": 36.66,
+    "closing_pot_gbp": 49825.89,
+    "projected_pot_gbp": 155389.58
+  }
+}

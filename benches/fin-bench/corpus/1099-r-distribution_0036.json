@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0036",
+  "template": "1099-r-distribution",
+  "jurisdiction": "us",
+  "variant": "standard",
+  "ground_truth": {
+    "recipient_name": "Mia Garcia",
+    "ssn_last4": "3812",
+    "payer_name": "Vanguard Group",
+    "payer_tin": "54-5752901",
+    "account_number": "7KEGY5MTIC",
+    "tax_year": 2023,
+    "gross_distribution_usd": 135824.69,
+    "taxable_amount_usd": 118885.53,
+    "federal_withheld_usd": 26485.83,
+    "employee_contrib_usd": 34903.72,
+    "distribution_code": "H",
+    "state_withheld_usd": 5906.74,
+    "state_code": "GA",
+    "corrected": false
+  }
+}

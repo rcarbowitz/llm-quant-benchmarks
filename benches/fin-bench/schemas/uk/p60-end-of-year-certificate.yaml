@@ -1,0 +1,89 @@
+template: p60-end-of-year-certificate
+jurisdiction: uk
+description: HMRC P60 end-of-year tax certificate
+fields:
+  employee_name:
+    type: string
+    score: exact_normalized
+  ni_number:
+    type: string
+    score: exact
+    pattern: "^[A-Z]{2}\\d{6}[A-D]$"
+  tax_code:
+    type: string
+    score: exact
+    description: e.g. 1257L, S1257L (Scottish), K475
+  payroll_number:
+    type: string
+    score: exact
+  employer_name:
+    type: string
+    score: exact_normalized
+  paye_reference:
+    type: string
+    score: exact
+    pattern: "^\\d{3}/[A-Z0-9]+$"
+  tax_year:
+    type: string
+    score: exact
+    pattern: "^\\d{4}-\\d{2}$"
+  pay_previous_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 500000
+    nullable: true
+  pay_this_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 500000
+  total_pay_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 500000
+  tax_previous_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 200000
+    nullable: true
+  tax_this_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 200000
+  total_tax_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 200000
+  ni_employee_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 50000
+  student_loan_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 20000
+    nullable: true
+
+variants:
+  - id: standard
+    description: Single employment, no previous-employment block, no student loan
+    weight: 0.3
+  - id: previous_employment
+    description: Previous employment figures present; total = previous + this
+    weight: 0.2
+  - id: student_loan
+    description: Student loan deductions populated; tests non-zero plan deductions
+    weight: 0.2
+  - id: scottish_tax_code
+    description: Tax code prefixed S (Scottish rate) — no separate amount field, just code shape
+    weight: 0.15
+  - id: formatted_pounds
+    description: Amounts include thousand separators (e.g. "\textsterling45,250.00")
+    weight: 0.15

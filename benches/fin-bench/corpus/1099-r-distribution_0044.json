@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0044",
+  "template": "1099-r-distribution",
+  "jurisdiction": "us",
+  "variant": "state_withheld_blank",
+  "ground_truth": {
+    "recipient_name": "Isabella Johnson",
+    "ssn_last4": "8413",
+    "payer_name": "Vanguard Group",
+    "payer_tin": "38-2766333",
+    "account_number": "OCHVQDR917",
+    "tax_year": 2024,
+    "gross_distribution_usd": 132246.69,
+    "taxable_amount_usd": 88328.6,
+    "federal_withheld_usd": 19977.78,
+    "employee_contrib_usd": 8044.95,
+    "distribution_code": "1",
+    "state_withheld_usd": null,
+    "state_code": "IL",
+    "corrected": false
+  }
+}

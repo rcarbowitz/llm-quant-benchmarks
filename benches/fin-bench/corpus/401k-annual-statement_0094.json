@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0094",
+  "template": "401k-annual-statement",
+  "jurisdiction": "us",
+  "variant": "full_ssn_visible",
+  "ground_truth": {
+    "participant_name": "Liam Miller",
+    "ssn_last4": "7027",
+    "date_of_birth": "1978-09-28",
+    "plan_year": 2023,
+    "employer_name": "Wayne Enterprises",
+    "plan_id": "KGTUYL",
+    "vesting_pct": 50.0,
+    "beginning_balance_usd": 83438.13,
+    "employee_contributions_usd": 8291.83,
+    "employer_match_usd": 5500.39,
+    "investment_earnings_usd": 11663.21,
+    "distributions_usd": 1196.9,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 107696.66
+  }
+}

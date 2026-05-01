@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0030",
+  "template": "isa-annual-summary",
+  "jurisdiction": "uk",
+  "variant": "standard",
+  "ground_truth": {
+    "account_holder_name": "Amelia Khan",
+    "ni_number": "NO459045C",
+    "tax_year": "2024-25",
+    "isa_type": "Cash ISA",
+    "provider_name": "Moneybox",
+    "account_number": "9103177646",
+    "opening_balance_gbp": 65369.22,
+    "contributions_gbp": 2654.15,
+    "growth_gbp": 1972.32,
+    "withdrawals_gbp": 0.0,
+    "closing_balance_gbp": 69995.69
+  }
+}

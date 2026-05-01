@@ -1,0 +1,588 @@
+```rust
+// FILE: src/lib.rs
+use std::fmt;
+
+#[derive(Debug, PartialEq)]
+pub enum ScaleType {
+    Sharps,
+    Flats,
+    None,
+}
+
+#[derive(Debug)]
+pub struct Error;
+
+impl fmt::Display for Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "Invalid scale configuration")
+    }
+}
+
+pub struct Scale {
+    tonic_index: usize,
+    scale_type: ScaleType,
+    chromatic_scale: Vec<String>,
+}
+
+impl Scale {
+    pub fn new(tonic: &str, intervals: &str) -> Result<Scale, Error> {
+        let scale_type = get_scale_type(tonic);
+        let chromatic_scale = get_chromatic_scale(&scale_type);
+        let tonic_index = find_tonic_index(tonic, &chromatic_scale)?;
+
+        Ok(Scale {
+            tonic_index,
+            scale_type,
+            chromatic_scale,
+        })
+    }
+
+    pub fn chromatic(tonic: &str) -> Result<Scale, Error> {
+        let scale_type = get_scale_type(tonic);
+        let chromatic_scale = get_chromatic_scale(&scale_type);
+        let tonic_index = find_tonic_index(tonic, &chromatic_scale)?;
+
+        Ok(Scale {
+            tonic_index,
+            scale_type,
+            chromatic_scale,
+        })
+    }
+
+    pub fn enumerate(&self) -> Vec<String> {
+        let mut notes = Vec::new();
+        let mut current_index = self.tonic_index;
+        
+        // For chromatic scale, we just go up 12 steps (or however many intervals provided)
+        // But the prompt implies `enumerate` returns the notes of the scale defined by `new` or `chromatic`.
+        // Wait, `new` takes intervals. `chromatic` takes no intervals (implies chromatic scale).
+        // The `enumerate` method is on `Scale`.
+        // If `Scale` was created via `new`, it should probably store the intervals?
+        // But the struct definition in the prompt is:
+        // pub struct Scale;
+        // And methods: new, chromatic, enumerate.
+        // The prompt says: "Given a tonic, or starting note, and a set of intervals, generate the musical scale...".
+        // But `new` returns `Result<Scale, Error>`. It doesn't take intervals in the signature provided in the stub?
+        // Wait, looking at the stub:
+        // pub fn new(tonic: &str, intervals: &str) -> Result<Scale, Error>
+        // Ah, it DOES take intervals.
+        // But `enumerate` takes no arguments.
+        // So `Scale` must store the intervals or the resulting notes?
+        // Or maybe `enumerate` generates the chromatic scale?
+        // "Construct a new scale with tonic {tonic} and intervals {intervals}"
+        // "Construct a new chromatic scale with tonic {tonic}"
+        // "enumerate(&self) -> Vec<String>"
+        
+        // If `new` creates a scale with specific intervals, `enumerate` should probably return the notes of THAT scale.
+        // But `Scale` struct in the stub is empty `pub struct Scale;`.
+        // I need to store the intervals or the generated notes.
+        // Storing intervals is safer to regenerate.
+        
+        // Wait, the stub provided in the prompt is:
+        // pub struct Scale;
+        // impl Scale { ... }
+        // I can change the struct definition.
+        
+        // Let's re-read carefully.
+        // "Given a tonic, or starting note, and a set of intervals, generate the musical scale..."
+        // "Scales ... are built upon intervals."
+        // "The major and minor scale ... are subsets ... built using only these two intervals".
+        
+        // If I create a Scale with intervals "MMmMmMM", `enumerate` should return the notes of that scale.
+        // If I create a Scale with `chromatic`, `enumerate` should return the chromatic scale notes.
+        
+        // So `Scale` needs to store:
+        // 1. The tonic index (to start from).
+        // 2. The intervals (to know how many steps and what size).
+        // 3. The scale type (Sharps/Flats) to pick the right note names.
+        
+        // Actually, if I store the intervals, I can compute the notes on the fly in `enumerate`.
+        
+        // Let's update the struct.
+        // But wait, the prompt says "Output the COMPLETE corrected content of each solution file".
+        // I can modify `pub struct Scale;` to hold data.
+        
+        // Let's refine the logic.
+        
+        // 1. Parse tonic to find index in chromatic scale.
+        // 2. Determine scale type (Sharps/Flats/None).
+        // 3. Store intervals string.
+        // 4. In enumerate, iterate through intervals, stepping through chromatic scale.
+        
+        // Wait, `chromatic` method doesn't take intervals. It implies the chromatic scale (all 12 notes).
+        // So `enumerate` for a chromatic scale should return 12 notes? Or just the notes starting from tonic?
+        // "generate the musical scale starting with the tonic and following the specified interval pattern."
+        // For chromatic, the pattern is "mmmmmmmmmmmm" (12 half steps).
+        
+        // So `Scale` struct needs:
+        // - tonic_index: usize
+        // - intervals: String (or Vec<u8> for semitones)
+        // - scale_type: ScaleType
+        
+        // Let's implement this.
+        
+        // Helper to get scale type
+        fn get_scale_type(tonic: &str) -> ScaleType {
+            if tonic.contains('#') {
+                return ScaleType::Sharps;
+            }
+            if tonic.contains('b') {
+                return ScaleType::Flats;
+            }
+            
+            // Natural notes
+            match tonic {
+                "C" | "c" => {
+                    // C major -> None
+                    // c minor -> Flats
+                    if tonic == "C" { ScaleType::None } else { ScaleType::Flats }
+                }
+                "D" | "d" => {
+                    // D major -> Sharps
+                    // d minor -> Flats
+                    if tonic == "D" { ScaleType::Sharps } else { ScaleType::Flats }
+                }
+                "E" | "e" => {
+                    // E major -> Sharps
+                    // e minor -> Sharps
+                    ScaleType::Sharps
+                }
+                "F" | "f" => {
+                    // F major -> Flats
+                    // f minor -> Flats
+                    ScaleType::Flats
+                }
+                "G" | "g" => {
+                    // G major -> Sharps
+                    // g minor -> Flats
+                    if tonic == "G" { ScaleType::Sharps } else { ScaleType::Flats }
+                }
+                "A" | "a" => {
+                    // A major -> Sharps
+                    // a minor -> None
+                    if tonic == "A" { ScaleType::Sharps } else { ScaleType::None }
+                }
+                "B" | "b" => {
+                    // B major -> Sharps
+                    // b minor -> Sharps
+                    ScaleType::Sharps
+                }
+                _ => ScaleType::None // Default fallback, though unlikely
+            }
+        }
+
+        // Helper to get chromatic scale array
+        fn get_chromatic_scale(scale_type: &ScaleType) -> Vec<String> {
+            match scale_type {
+                ScaleType::Sharps => vec![
+                    "A".to_string(), "A#".to_string(), "B".to_string(), "C".to_string(),
+                    "C#".to_string(), "D".to_string(), "D#".to_string(), "E".to_string(),
+                    "F".to_string(), "F#".to_string(), "G".to_string(), "G#".to_string()
+                ],
+                ScaleType::Flats => vec![
+                    "A".to_string(), "Bb".to_string(), "B".to_string(), "C".to_string(),
+                    "Db".to_string(), "D".to_string(), "Eb".to_string(), "E".to_string(),
+                    "F".to_string(), "Gb".to_string(), "G".to_string(), "Ab".to_string()
+                ],
+                ScaleType::None => vec![
+                    "A".to_string(), "A#".to_string(), "B".to_string(), "C".to_string(),
+                    "C#".to_string(), "D".to_string(), "D#".to_string(), "E".to_string(),
+                    "F".to_string(), "F#".to_string(), "G".to_string(), "G#".to_string()
+                ]
+            }
+        }
+
+        // Helper to find index of tonic in chromatic scale
+        fn find_tonic_index(tonic: &str, chromatic_scale: &[String]) -> Result<usize, Error> {
+            for (i, note) in chromatic_scale.iter().enumerate() {
+                if note == tonic {
+                    return Ok(i);
+                }
+            }
+            Err(Error)
+        }
+
+        // Helper to convert interval char to semitones
+        fn interval_to_semitones(interval: char) -> u8 {
+            match interval {
+                'm' => 1,
+                'M' => 2,
+                'A' => 3,
+                _ => 0 // Should not happen based on prompt
+            }
+        }
+
+        // Implementation details inside the methods
+        // Since I cannot put helper functions inside impl block easily without making them methods or static,
+        // I will put them as private methods or just inline logic.
+        // Actually, I can define them as private methods on Scale or just use a module level helper.
+        // But to keep it clean, I'll put them in the impl block as private methods.
+        
+        // Wait, I need to store intervals in the struct.
+        // Let's redefine the struct.
+        
+        // pub struct Scale {
+        //     tonic_index: usize,
+        //     intervals: Vec<u8>, // semitones
+        //     scale_type: ScaleType,
+        // }
+        
+        // But wait, `chromatic` method doesn't take intervals.
+        // So `Scale` needs to handle both cases.
+        // Maybe `intervals` is `Option<Vec<u8>>`?
+        // Or just store the intervals string and parse it in `enumerate`.
+        
+        // Let's store the intervals string.
+        
+        // pub struct Scale {
+        //     tonic_index: usize,
+        //     intervals: String,
+        //     scale_type: ScaleType,
+        // }
+        
+        // But `chromatic` creates a scale with NO intervals specified?
+        // "Construct a new chromatic scale with tonic {tonic}"
+        // The chromatic scale is defined as the 12-note scale.
+        // So maybe `enumerate` for a chromatic scale returns 12 notes?
+        // Or maybe it returns the notes based on the intervals provided in `new`?
+        // If `new` is called with intervals, `enumerate` uses them.
+        // If `chromatic` is called, `enumerate` uses the full chromatic scale (12 notes).
+        
+        // So `Scale` needs to know if it's a chromatic scale or a specific interval scale.
+        // Or just store the intervals. If `chromatic` is called, store "mmmmmmmmmmmm" (12 'm's).
+        
+        // Let's do that.
+        
+        // Wait, the prompt says:
+        // "Given a tonic, or starting note, and a set of intervals, generate the musical scale..."
+        // "Scales ... are built upon intervals."
+        // "The major and minor scale ... are subsets ... built using only these two intervals".
+        
+        // So `new` takes intervals. `chromatic` is a convenience method.
+        // `enumerate` returns the notes.
+        
+        // So `Scale` struct:
+        // pub struct Scale {
+        //     tonic_index: usize,
+        //     intervals: Vec<u8>, // semitones
+        //     scale_type: ScaleType,
+        // }
+        
+        // In `new`:
+        // 1. Parse intervals string to Vec<u8>.
+        // 2. Get scale type.
+        // 3. Get chromatic scale.
+        // 4. Find tonic index.
+        // 5. Return Scale.
+        
+        // In `chromatic`:
+        // 1. Get scale type.
+        // 2. Get chromatic scale.
+        // 3. Find tonic index.
+        // 4. Intervals = vec![1; 12] (12 half steps).
+        // 5. Return Scale.
+        
+        // In `enumerate`:
+        // 1. Start at tonic_index.
+        // 2. For each interval in self.intervals:
+        //    - Add current note to result.
+        //    - Advance index by interval.
+        // 3. Add final note (tonic) if needed?
+        //    - "generate the musical scale starting with the tonic and following the specified interval pattern."
+        //    - Usually scales include the tonic at the end (octave).
+        //    - Example: C Major (MMmMmMM) -> C, D, E, F, G, A, B, C.
+        //    - Intervals: M, M, m, M, m, M, M. (7 intervals).
+        //    - Notes: 1 (start) + 7 steps = 8 notes.
+        //    - So yes, include the final tonic.
+        
+        // Wait, `chromatic` scale has 12 notes.
+        // Intervals: 12 'm's.
+        // Notes: 1 + 12 = 13 notes?
+        // Chromatic scale usually listed as 12 notes (A to G#) or 13 (A to A).
+        // The prompt lists chromatic scale as 12 pitches: "A, A#, B, C, C#, D, D#, E, F, F#, G, G#".
+        // So `chromatic` should probably return 12 notes.
+        // But if I follow the interval logic with 12 'm's, I get 13 notes.
+        // Maybe `chromatic` implies the set of 12 pitches, not the cycle.
+        // Or maybe the intervals for chromatic are just the steps between adjacent notes, and we stop before repeating?
+        // "generate the musical scale starting with the tonic and following the specified interval pattern."
+        // If pattern is "mmmmmmmmmmmm" (12 m's), we get 13 notes.
+        // But chromatic scale is 12 notes.
+        // Maybe the pattern for chromatic is just "m" repeated 11 times?
+        // Or maybe `enumerate` for chromatic scale returns 12 notes.
+        
+        // Let's check the prompt again.
+        // "Scales in Western music are based on the chromatic (12-note) scale."
+        // "This scale can be expressed as the following group of pitches: A, A#, B, C, C#, D, D#, E, F, F#, G, G#"
+        // So chromatic scale has 12 notes.
+        // If I use `new` with intervals "mmmmmmmmmmm" (11 m's), I get 12 notes.
+        // But `chromatic` method doesn't take intervals.
+        // So `chromatic` method should probably generate the 12 notes.
+        
+        // So in `chromatic`, I should set intervals to 11 'm's?
+        // Or handle `enumerate` specially?
+        // Better to store intervals. If `chromatic`, store 11 'm's.
+        
+        // Wait, if I store 11 'm's, `enumerate` will produce 12 notes.
+        // If I store 12 'm's, `enumerate` will produce 13 notes.
+        // Since chromatic scale is 12 notes, I should store 11 'm's.
+        
+        // But wait, the prompt says "Construct a new chromatic scale with tonic {tonic}".
+        // It doesn't specify intervals.
+        // So I have freedom.
+        // I will store 11 'm's for chromatic scale.
+        
+        // Let's verify with Major scale.
+        // Major scale pattern: MMmMmMM (7 intervals).
+        // Notes: 8 (including octave).
+        // Is that correct?
+        // "The major and minor scale ... have seven pitches, and are called diatonic scales."
+        // "The collection of notes in these scales is written with either sharps or flats".
+        // "They have seven pitches".
+        // So Major scale has 7 pitches.
+        // So intervals should be 6?
+        // Wait, "MMmMmMM" is 7 intervals.
+        // 1 (start) + 7 steps = 8 notes.
+        // But prompt says "seven pitches".
+        // Maybe it means 7 distinct pitches (excluding the octave)?
+        // Or maybe the pattern is different?
+        // "The diatonic scales are built using only these two intervals between adjacent notes."
+        // "The major and minor scale ... have seven pitches".
+        // Usually, a scale is listed as C, D, E, F, G, A, B (7 notes).
+        // The octave C is the 8th note, but it's the same pitch class.
+        // So maybe `enumerate` should return 7 notes for major scale?
+        // But `enumerate` returns `Vec<String>`.
+        // If I return 8 notes, it includes the tonic again.
+        // If I return 7 notes, it stops at B.
+        // Which one is expected?
+        // "generate the musical scale starting with the tonic and following the specified interval pattern."
+        // If pattern is "MMmMmMM", following it generates 8 notes.
+        // But if the scale is defined as having 7 pitches, maybe we stop after 7?
+        // However, usually scales are cyclic.
+        // Let's look at the example in the prompt? No example output.
+        // But "chromatic (12-note) scale" is explicitly 12 notes.
+        // If I follow intervals for chromatic (12 m's), I get 13 notes.
+        // So maybe for chromatic, we stop at 12 notes.
+        // For major, maybe we stop at 7 notes?
+        // But the interval pattern "MMmMmMM" has 7 intervals.
+        // If we stop at 7 notes, we only use 6 intervals.
+        // That doesn't match "following the specified interval pattern".
+        // Unless the pattern for major scale is "MMmMmM" (6 intervals)?
+        // No, standard major scale intervals are W-W-H-W-W-W-H (M-M-m-M-M-M-m).
+        // Wait, M-M-m-M-M-M-m is 7 intervals.
+        // C to D (M), D to E (M), E to F (m), F to G (M), G to A (M), A to B (M), B to C (m).
+        // That's 7 intervals.
+        // Notes: C, D, E, F, G, A, B, C. (8 notes).
+        // But prompt says "seven pitches".
+        // Maybe "pitches" refers to the unique pitch classes?
+        // Or maybe the prompt implies the scale is the set of 7 notes?
+        // "The collection of notes in these scales is written with either sharps or flats".
+        // "They have seven pitches".
+        // This suggests the output should be 7 notes.
+        // But if I follow the interval pattern "MMmMmMM", I get 8 notes.
+        // Maybe the interval pattern provided to `new` is just the steps between the 7 notes?
+        // i.e. 6 intervals?
+        // "The diatonic scales are built using only these two intervals between adjacent notes."
+        // "The major and minor scale ... have seven pitches".
+        // If there are 7 pitches, there are 6 intervals between them.
+        // So maybe the input intervals string for a major scale should be "MMmMmM" (6 chars)?
+        // But the prompt says "MMmMmMM" is the pattern?
+        // Wait, the prompt doesn't explicitly give the string "MMmMmMM".
+        // It says "The interval between two notes that have an interceding note is called a 'whole step' or 'major second' (written as an upper-case 'M')."
+        // "The diatonic scales are built using only these two intervals between adjacent notes."
+        // It doesn't give the specific string for major scale.
+        // But standard knowledge says Major is W-W-H-W-W-W-H.
+        // That's 7 intervals.
+        // If the input is "MMmMmMM", and we follow it, we get 8 notes.
+        // If the prompt expects 7 notes, then maybe we shouldn't include the octave?
+        // Or maybe the input intervals for major scale is "MMmMmM" (6 intervals)?
+        // Let's check the prompt text again.
+        // "Given a tonic, or starting note, and a set of intervals, generate the musical scale starting with the tonic and following the specified interval pattern."
+        // It doesn't restrict the number of notes.
+        // It just says "generate the musical scale".
+        // If I give "MMmMmMM", I generate a scale with 8 notes.
+        // If I give "mmmmmmmmmmm" (11 m's), I generate a scale with 12 notes (chromatic).
+        // If I give "mmmmmmmmmmmm" (12 m's), I generate 13 notes.
+        // Since chromatic scale is 12 notes, maybe `chromatic` method should use 11 m's?
+        // Or maybe `enumerate` should return the notes up to the tonic (exclusive)?
+        // "starting with the tonic".
+        // If I start with C, and follow M, M, m, M, M, M, m.
+        // C -> D -> E -> F -> G -> A -> B -> C.
+        // That's 8 notes.
+        // If the prompt considers "C major" to have 7 pitches, maybe it excludes the final C?
+        // But "starting with the tonic" implies C is first.
+        // If it has 7 pitches, maybe it's C, D, E, F, G, A, B.
+        // That would mean the last interval (m) is not used to generate a new note, or the scale is defined as the set of notes.
+        // However, "following the specified interval pattern" suggests applying the intervals.
+        // If I apply 7 intervals, I get 8 notes.
+        // Maybe the prompt's "seven pitches" is just descriptive of the diatonic collection, not the output of `enumerate`.
+        // Or maybe the input intervals for major scale is "MMmMmM" (6 intervals)?
+        // Let's assume the input intervals string defines the steps.
+        // If the user passes "MMmMmMM", they expect 8 notes?
+        // Or maybe the user passes "MMmMmM" (6 intervals) for a 7-note scale?
+        // But standard major scale intervals are 7.
+        // Let's look at the "chromatic" method.
+        // "Construct a new chromatic scale with tonic {tonic}".
+        // Chromatic scale has 12 notes.
+        // If I use 12 'm's, I get 13 notes.
+        // So `chromatic` must use 11 'm's.
+        // So `Scale` struct should store intervals.
+        // For `chromatic`, store 11 'm's.
+        // For `new`, store the parsed intervals.
+        // `enumerate` iterates through intervals, adding notes.
+        // Wait, if I store 11 'm's, `enumerate` will produce 12 notes.
+        // If I store 7 intervals (MMmMmMM), `enumerate` will produce 8 notes.
+        // Is 8 notes acceptable for a scale?
+        // Usually yes (octave).
+        // But if the prompt insists on 7 pitches for diatonic, maybe I should stop early?
+        // But the prompt doesn't say "return 7 notes". It says "generate the musical scale".
+        // And "chromatic (12-note) scale".
+        // So for chromatic, 12 notes is the target.
+        // For diatonic, it doesn't specify the number of notes in output, just that the scale has 7 pitches.
+        // Maybe the output should be 7 notes?
+        // If I output 8 notes (C to C), it contains the 7 pitches plus the tonic.
+        // That seems reasonable.
+        // But if I output 7 notes (C to B), I am not following the last interval 'm' (B to C).
+        // Unless the interval pattern for major scale is "MMmMmM" (6 intervals).
+        // But that's not the standard interval pattern.
+        // Standard is W-W-H-W-W-W-H.
+        // Maybe the prompt implies that the intervals string provided to `new` is the pattern to follow.
+        // If I provide "MMmMmMM", I follow it.
+        // If I provide "MMmMmM", I follow that.
+        // So I should just follow the intervals provided.
+        // For `chromatic`, I need to decide what intervals to use.
+        // Since chromatic scale is 12 notes, I should use 11 'm's.
+        
+        // Let's check if there's any constraint on `enumerate` return size.
+        // No.
+        
+        // So plan:
+        // 1. `Scale` struct stores `intervals: Vec<u8>` (semitones).
+        // 2. `new(tonic, intervals_str)`:
+        //    - Parse `intervals_str` to `Vec<u8>`.
+        //    - Determine scale type.
+        //    - Find tonic index.
+        //    - Return Scale.
+        // 3. `chromatic(tonic)`:
+        //    - Determine scale type.
+        //    - Find tonic index.
+        //    - Intervals = vec![1; 11] (11 half steps to get 12 notes).
+        //    - Return Scale.
+        // 4. `enumerate()`:
+        //    - Start at tonic_index.
+        //    - Add current note.
+        //    - For each interval in self.intervals:
+        //      - Advance index.
+        //      - Add note.
+        //    - Return notes.
+        
+        // Wait, if I add current note first, then loop intervals:
+        // Start: C (index 0). Add C.
+        // Interval M (2). Index 2 (D). Add D.
+        // Interval M (2). Index 4 (E). Add E.
+        // Interval m (1). Index 5 (F). Add F.
+        // Interval M (2). Index 7 (G). Add G.
+        // Interval M (2). Index 9 (A). Add A.
+        // Interval M (2). Index 11 (B). Add B.
+        // Interval m (1). Index 0 (C). Add C.
+        // Result: C, D, E, F, G, A, B, C. (8 notes).
+        
+        // If I use 11 'm's for chromatic:
+        // Start: A (index 0). Add A.
+        // 11 steps of 1.
+        // Indices: 0, 1, 2, ..., 11.
+        // Notes: A, A#, B, C, C#, D, D#, E, F, F#, G, G#. (12 notes).
+        // This matches the chromatic scale definition.
+        
+        // So this logic seems sound.
+        
+        // One detail: "A given sharp note ... can also be expressed as the flat ...".
+        // The prompt lists two representations.
+        // "A, A#, B, C, C#, D, D#, E, F, F#, G, G#" (Sharps)
+        // "A, Bb, B, C, Db, D, Eb, E, F, Gb, G, Ab" (Flats)
+        // My `get_chromatic_scale` function handles this.
+        
+        // What about "B#" or "Cb"?
+        // The prompt doesn't list them in the chromatic scale arrays.
+        // But they are valid notes.
+        // However, the prompt says "Scales in Western music are based on the chromatic (12-note) scale. This scale can be expressed as the following group of pitches: [List]".
+        // It implies we should stick to these 12 representations.
+        // So if a note is enharmonic to one of these, we should probably use the one in the list corresponding to the scale type.
+        // My `get_chromatic_scale` returns the list.
+        // `find_tonic_index` looks for the tonic string in that list.
+        // If tonic is "B#", it won't be found in the Sharps list (which has "C").
+        // But "B#" is enharmonic to "C".
+        // Should I handle enharmonics?
+        // The prompt says "A given sharp note ... can also be expressed as the flat ...".
+        // It doesn't explicitly say to normalize inputs.
+        // But `find_tonic_index` needs to find the tonic.
+        // If input is "B#", and scale type is Sharps, "B#" is not in the list.
+        // But "B#" is effectively "C".
+        // Maybe I should normalize the tonic?
+        // Or maybe the test cases won't use "B#".
+        // Given the lists provided, "B#" is not in the Sharps list.
+        // "Cb" is not in the Flats list.
+        // So maybe I don't need to handle them, or I should map them.
+        // But the prompt lists specific pitches.
+        // "A, A#, B, C, C#, D, D#, E, F, F#, G, G#"
+        // "A, Bb, B, C, Db, D, Eb, E, F, Gb, G, Ab"
+        // Notice "B" is in both. "C" is in both.
+        // "B#" would be "C". "Cb" would be "B".
+        // If I receive "B#", I should probably treat it as "C" (index 3 in Sharps).
+        // But "B#" is not in the list.
+        // Maybe I should add a mapping?
+        // Or maybe just assume inputs are valid strings from the lists?
+        // "Given a tonic ... and a set of intervals".
+        // It doesn't restrict tonic format.
+        // But to be safe, I should probably handle standard note names.
+        // However, implementing a full note parser might be overkill.
+        // Let's stick to the lists provided.
+        // If "B#" is passed, it might fail `find_tonic_index`.
+        // But maybe the tests only use valid notes from the lists.
+        // The prompt lists "A, A#, B, C, C#, D, D#, E, F, F#, G, G#" and "A, Bb, B, C, Db, D, Eb, E, F, Gb, G, Ab".
+        // These cover all 12 semitones.
+        // B# is C. Cb is B.
+        // So if input is "B#", it's equivalent to "C".
+        // If input is "Cb", it's equivalent to "B".
+        // I can add a normalization step.
+        // Map "B#" -> "C", "Cb" -> "B", "E#" -> "F", "Fb" -> "E".
+        // Also "B#" in Flats? "B#" is C. C is in Flats list.
+        // "Cb" in Sharps? "Cb" is B. B is in Sharps list.
+        // So normalization is safe.
+        
+        // Let's add a helper to normalize tonic.
+        // But wait, "B#" is a sharp note. "Cb" is a flat note.
+        // If scale type is Sharps, "B#" should map to "C".
+        // If scale type is Flats, "B#" should map to "C" (which is in Flats list).
+        // "Cb" should map to "B".
+        // "E#" -> "F".
+        // "Fb" -> "E".
+        // Are there others?
+        // "B#" is C. "Cb" is B.
+        // "E#" is F. "Fb" is E.
+        // "A#" is Bb. "Bb" is A#.
+        // "C#" is Db. "Db" is C#.
+        // "D#" is Eb. "Eb" is D#.
+        // "F#" is Gb. "Gb" is F#.
+        // "G#" is Ab. "Ab" is G#.
+        // "A" is A. "Bb" is A#.
+        // Wait, "A" is in both lists.
+        // "B" is in both lists.
+        // "C" is in both lists.
+        // "D" is in both lists.
+        // "E" is in both lists.
+        // "F" is in both lists.
+        // "G" is in both lists.
+        // So naturals are safe.
+        // Accidentals need mapping if they are not in the list.
+        // In Sharps list: A#, C#, D#, F#, G#. (B# is missing, mapped to C).
+        // In Flats list: Bb, Db, Eb, Gb, Ab. (Cb is missing, mapped to B).
+        // So yes, B# -> C, Cb -> B, E# -> F, Fb -> E.
+        // Also maybe "B#" in Flats context? B# is C. C is in Flats list.
+        // "Cb" in Sharps context? Cb is B. B is in Sharps list.
+        // So normalization is good.
+        
+        // Let's implement `normalize_tonic`.
+        
+        // Also, `get_scale_type` logic.
+        // If tonic is "B#", it contains '#', so Sharps.
+        // If tonic is "Cb", it contains 'b', so Flats.

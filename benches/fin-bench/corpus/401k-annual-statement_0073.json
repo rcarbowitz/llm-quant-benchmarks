@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0073",
+  "template": "401k-annual-statement",
+  "jurisdiction": "us",
+  "variant": "standard",
+  "ground_truth": {
+    "participant_name": "Mia Martinez",
+    "ssn_last4": "4905",
+    "date_of_birth": "1997-06-28",
+    "plan_year": 2025,
+    "employer_name": "Acme Industries Inc",
+    "plan_id": "LCRH35",
+    "vesting_pct": 100.0,
+    "beginning_balance_usd": 127685.11,
+    "employee_contributions_usd": 6571.14,
+    "employer_match_usd": 2244.23,
+    "investment_earnings_usd": 13009.07,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 149509.55
+  }
+}

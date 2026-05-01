@@ -1,0 +1,23 @@
+{
+  "lang": "rust",
+  "total": 3,
+  "pass1": 2,
+  "pass2": 3,
+  "results": [
+    {
+      "exercise": "accumulate",
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "exercise": "acronym",
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "exercise": "alphametics",
+      "passed": true,
+      "passed_at": 2
+    }
+  ]
+}

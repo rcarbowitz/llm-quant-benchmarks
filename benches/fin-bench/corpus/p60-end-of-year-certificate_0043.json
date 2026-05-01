@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0043",
+  "template": "p60-end-of-year-certificate",
+  "jurisdiction": "uk",
+  "variant": "previous_employment",
+  "ground_truth": {
+    "employee_name": "Leo Davies",
+    "ni_number": "KH000806B",
+    "tax_code": "1257L",
+    "payroll_number": "6389869",
+    "employer_name": "BT Group plc",
+    "paye_reference": "159/GA9MJ",
+    "tax_year": "2023-24",
+    "pay_previous_gbp": 24869.35,
+    "pay_this_gbp": 20101.38,
+    "total_pay_gbp": 44970.73,
+    "tax_previous_gbp": 5746.72,
+    "tax_this_gbp": 4402.41,
+    "total_tax_gbp": 10149.13,
+    "ni_employee_gbp": 2592.06,
+    "student_loan_gbp": null
+  }
+}

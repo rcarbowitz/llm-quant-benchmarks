@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0061",
+  "template": "1099-r-distribution",
+  "jurisdiction": "us",
+  "variant": "full_ssn_visible",
+  "ground_truth": {
+    "recipient_name": "Liam Johnson",
+    "ssn_last4": "7629",
+    "payer_name": "TIAA-CREF",
+    "payer_tin": "18-1237069",
+    "account_number": "J409GF4NJA",
+    "tax_year": 2025,
+    "gross_distribution_usd": 34300.29,
+    "taxable_amount_usd": 22349.64,
+    "federal_withheld_usd": 99.33,
+    "employee_contrib_usd": 2492.98,
+    "distribution_code": "1",
+    "state_withheld_usd": 1311.58,
+    "state_code": "OH",
+    "corrected": false
+  }
+}

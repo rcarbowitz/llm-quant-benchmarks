@@ -1,0 +1,64 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.5cm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Form 1099-R}
+\fancyhead[R]{Tax Year 2023}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Form 1099-R}\\[0.1em]
+{\large Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans, IRAs, etc.}\\[0.1em]
+{}
+\end{center}
+
+\vspace{0.4em}\hrule\vspace{0.8em}
+
+\begin{tabular}{@{}p{8cm}p{8cm}@{}}
+\toprule
+\textbf{PAYER'S Name, Address, ZIP} & \textbf{RECIPIENT'S Name, Address, ZIP} \\
+Vanguard Group & Mia Garcia \\
+5253 Market St, Boston, MA 02154 & 6455 Oak Ave, GA 21310 \\
+\midrule
+\textbf{PAYER'S TIN:} 54-5752901 & \textbf{RECIPIENT'S TIN:} XXX-XX-3812 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+\textbf{Account Number:} 7KEGY5MTIC
+
+\section*{Reportable Amounts}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Box} & \textbf{Amount (USD)} \\
+\midrule
+1.\ Gross Distribution & \$135,824.69 \\
+2a.\ Taxable Amount & \$118,885.53 \\
+4.\ Federal Income Tax Withheld & \$26,485.83 \\
+5.\ Employee Contributions / Designated Roth & \$34,903.72 \\
+7.\ Distribution Code(s) & H \\
+14.\ State Tax Withheld & \$5,906.74 \\
+15.\ State / Payer's State No. & GA/90573 \\
+16.\ State Distribution & \$118,885.53 \\
+\bottomrule
+\end{tabular}
+
+\section*{Notes}
+Normal distribution. Federal and state withholding applied per recipient W-4P.
+
+\vspace{1em}
+\small\textit{Distribution code 7 indicates a normal distribution. Code G indicates a direct rollover. See IRS instructions for 1099-R for full code definitions.}
+
+\end{document}

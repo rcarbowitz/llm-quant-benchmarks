@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0037",
+  "template": "401k-annual-statement",
+  "jurisdiction": "us",
+  "variant": "investment_loss",
+  "ground_truth": {
+    "participant_name": "Noah Martinez",
+    "ssn_last4": "7549",
+    "date_of_birth": "1986-06-04",
+    "plan_year": 2023,
+    "employer_name": "Globex Corporation",
+    "plan_id": "PMC9CU",
+    "vesting_pct": 0.0,
+    "beginning_balance_usd": 100509.95,
+    "employee_contributions_usd": 10254.0,
+    "employer_match_usd": 9092.81,
+    "investment_earnings_usd": -3717.75,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 116139.01
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0024",
+  "template": "pension-annual-statement",
+  "jurisdiction": "uk",
+  "variant": "employer_zero",
+  "ground_truth": {
+    "member_name": "Olivia Brown",
+    "ni_number": "OL930666B",
+    "plan_year": 2025,
+    "scheme_name": "Legal & General WorkSave",
+    "provider_name": "AJ Bell",
+    "member_ref": "D5RXI67N",
+    "retirement_age": 55,
+    "employee_contrib_gbp": 3357.22,
+    "employer_contrib_gbp": 0.0,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 3357.22,
+    "opening_pot_gbp": 96315.27,
+    "growth_gbp": 3992.71,
+    "charges_gbp": 278.6,
+    "closing_pot_gbp": 103386.6,
+    "projected_pot_gbp": 107522.06
+  }
+}

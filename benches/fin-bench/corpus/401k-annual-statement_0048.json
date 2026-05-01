@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0048",
+  "template": "401k-annual-statement",
+  "jurisdiction": "us",
+  "variant": "zero_distributions",
+  "ground_truth": {
+    "participant_name": "Mia Garcia",
+    "ssn_last4": "3603",
+    "date_of_birth": "1993-12-08",
+    "plan_year": 2024,
+    "employer_name": "Umbrella Holdings",
+    "plan_id": "KHF59G",
+    "vesting_pct": 50.0,
+    "beginning_balance_usd": 92126.18,
+    "employee_contributions_usd": 9229.22,
+    "employer_match_usd": 5038.69,
+    "investment_earnings_usd": 30945.08,
+    "distributions_usd": 0.0,
+    "loans_outstanding_usd": 0.0,
+    "ending_balance_usd": 137339.17
+  }
+}

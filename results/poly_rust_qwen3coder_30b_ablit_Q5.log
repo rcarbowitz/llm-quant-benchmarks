@@ -1,0 +1,87 @@
+[1/30] accumulate
+  attempt 1: gen=1.1s tests=FAIL
+  attempt 2: gen=1.6s tests=FAIL
+[2/30] acronym
+  attempt 1: gen=0.5s tests=FAIL
+  attempt 2: gen=10.5s tests=FAIL
+[3/30] alphametics
+  attempt 1: gen=8.5s tests=FAIL
+  attempt 2: gen=5.0s tests=PASS
+[4/30] book-store
+  attempt 1: gen=12.4s tests=FAIL
+  attempt 2: gen=8.1s tests=FAIL
+[5/30] bowling
+  attempt 1: gen=22.0s tests=FAIL
+  attempt 2: gen=19.6s tests=FAIL
+[6/30] decimal
+  attempt 1: gen=6.3s tests=FAIL
+  attempt 2: gen=6.1s tests=FAIL
+[7/30] dot-dsl
+  attempt 1: gen=3.3s tests=FAIL
+  attempt 2: gen=3.8s tests=FAIL
+[8/30] doubly-linked-list
+  attempt 1: gen=10.9s tests=FAIL
+  attempt 2: gen=13.8s tests=FAIL
+[9/30] fizzy
+  attempt 1: gen=7.2s tests=FAIL
+  attempt 2: gen=4.8s tests=FAIL
+[10/30] forth
+  attempt 1: gen=16.1s tests=FAIL
+  attempt 2: gen=17.7s tests=FAIL
+[11/30] gigasecond
+  attempt 1: gen=1.0s tests=PASS
+[12/30] grade-school
+  attempt 1: gen=3.8s tests=PASS
+[13/30] grep
+  attempt 1: gen=3.0s tests=PASS
+[14/30] luhn-from
+  attempt 1: gen=2.7s tests=FAIL
+  attempt 2: gen=2.6s tests=FAIL
+[15/30] macros
+  attempt 1: gen=1.4s tests=FAIL
+  attempt 2: gen=2.3s tests=FAIL
+[16/30] nucleotide-codons
+  attempt 1: gen=7.7s tests=FAIL
+  attempt 2: gen=9.5s tests=FAIL
+[17/30] ocr-numbers
+  attempt 1: gen=4.1s tests=FAIL
+  attempt 2: gen=7.9s tests=FAIL
+[18/30] parallel-letter-frequency
+  attempt 1: gen=2.3s tests=FAIL
+  attempt 2: gen=2.6s tests=FAIL
+[19/30] pig-latin
+  attempt 1: gen=5.8s tests=PASS
+[20/30] poker
+  attempt 1: gen=12.2s tests=FAIL
+  attempt 2: gen=14.1s tests=FAIL
+[21/30] react
+  attempt 1: gen=7.9s tests=FAIL
+  attempt 2: gen=4.5s tests=FAIL
+[22/30] robot-name
+  attempt 1: gen=8.3s tests=FAIL
+  attempt 2: gen=2.6s tests=FAIL
+[23/30] say
+  attempt 1: gen=3.3s tests=FAIL
+  attempt 2: gen=2.7s tests=FAIL
+[24/30] scale-generator
+  attempt 1: gen=6.3s tests=FAIL
+  attempt 2: gen=3.3s tests=FAIL
+[25/30] simple-cipher
+  attempt 1: gen=2.5s tests=PASS
+[26/30] two-bucket
+  attempt 1: gen=5.3s tests=FAIL
+  attempt 2: gen=5.2s tests=PASS
+[27/30] variable-length-quantity
+  attempt 1: gen=3.1s tests=PASS
+[28/30] word-count
+  attempt 1: gen=5.7s tests=FAIL
+  attempt 2: gen=1.3s tests=FAIL
+[29/30] wordy
+  attempt 1: gen=3.4s tests=FAIL
+  attempt 2: gen=4.3s tests=FAIL
+[30/30] xorcism
+  attempt 1: gen=10.0s tests=FAIL
+  attempt 2: gen=9.1s tests=FAIL
+
+Results: pass@1=6/30  pass@2=8/30
+Saved to bench-results/poly_rust_qwen3coder_30b_ablit_Q5.json

@@ -1,0 +1,12 @@
+
+=== fin-bench scores: qwen36_a3b_q5 ===
+
+docs scored:      0
+parse failures:   100
+total field cmp:  0
+
+by template:
+
+by variant:
+
+worst fields (>=3 trials):

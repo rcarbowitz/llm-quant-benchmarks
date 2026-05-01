@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0033",
+  "template": "401k-annual-statement",
+  "jurisdiction": "us",
+  "variant": "full_ssn_visible",
+  "ground_truth": {
+    "participant_name": "Emma Davis",
+    "ssn_last4": "1073",
+    "date_of_birth": "1993-08-12",
+    "plan_year": 2025,
+    "employer_name": "Acme Industries Inc",
+    "plan_id": "SOHDMM",
+    "vesting_pct": 0.0,
+    "beginning_balance_usd": 96198.06,
+    "employee_contributions_usd": 20353.99,
+    "employer_match_usd": 11944.44,
+    "investment_earnings_usd": 7618.08,
+    "distributions_usd": 4728.51,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 131386.06
+  }
+}

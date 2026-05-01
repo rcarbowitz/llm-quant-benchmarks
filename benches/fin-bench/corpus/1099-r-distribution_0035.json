@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0035",
+  "template": "1099-r-distribution",
+  "jurisdiction": "us",
+  "variant": "full_ssn_visible",
+  "ground_truth": {
+    "recipient_name": "William Jones",
+    "ssn_last4": "7845",
+    "payer_name": "Fidelity Investments",
+    "payer_tin": "49-6992514",
+    "account_number": "0BXMZZNA1K",
+    "tax_year": 2025,
+    "gross_distribution_usd": 87513.76,
+    "taxable_amount_usd": 68642.51,
+    "federal_withheld_usd": 2789.37,
+    "employee_contrib_usd": null,
+    "distribution_code": "4",
+    "state_withheld_usd": 3028.77,
+    "state_code": "OH",
+    "corrected": false
+  }
+}

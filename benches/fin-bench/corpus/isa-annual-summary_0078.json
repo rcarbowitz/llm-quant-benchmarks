@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0078",
+  "template": "isa-annual-summary",
+  "jurisdiction": "uk",
+  "variant": "blank_withdrawals",
+  "ground_truth": {
+    "account_holder_name": "Olivia Davies",
+    "ni_number": "BW675183B",
+    "tax_year": "2025-26",
+    "isa_type": "Lifetime ISA",
+    "provider_name": "Moneybox",
+    "account_number": "5239948174",
+    "opening_balance_gbp": 63010.44,
+    "contributions_gbp": 14171.04,
+    "growth_gbp": 5317.64,
+    "withdrawals_gbp": null,
+    "closing_balance_gbp": 82499.12
+  }
+}

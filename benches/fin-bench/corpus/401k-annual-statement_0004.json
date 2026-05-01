@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0004",
+  "template": "401k-annual-statement",
+  "jurisdiction": "us",
+  "variant": "investment_loss",
+  "ground_truth": {
+    "participant_name": "Lucas Jones",
+    "ssn_last4": "6878",
+    "date_of_birth": "1993-03-03",
+    "plan_year": 2025,
+    "employer_name": "Globex Corporation",
+    "plan_id": "JOOA5L",
+    "vesting_pct": 50.0,
+    "beginning_balance_usd": 74073.03,
+    "employee_contributions_usd": 3423.4,
+    "employer_match_usd": 2228.44,
+    "investment_earnings_usd": -6157.72,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 73567.15
+  }
+}

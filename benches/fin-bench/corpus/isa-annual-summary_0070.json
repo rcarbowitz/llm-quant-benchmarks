@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0070",
+  "template": "isa-annual-summary",
+  "jurisdiction": "uk",
+  "variant": "formatted_pounds",
+  "ground_truth": {
+    "account_holder_name": "George Taylor",
+    "ni_number": "AS858270C",
+    "tax_year": "2023-24",
+    "isa_type": "Lifetime ISA",
+    "provider_name": "Fidelity International",
+    "account_number": "0634922283",
+    "opening_balance_gbp": 57217.84,
+    "contributions_gbp": 3934.23,
+    "growth_gbp": -1365.87,
+    "withdrawals_gbp": 0.0,
+    "closing_balance_gbp": 59786.2
+  }
+}

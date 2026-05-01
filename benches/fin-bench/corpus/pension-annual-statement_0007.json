@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0007",
+  "template": "pension-annual-statement",
+  "jurisdiction": "uk",
+  "variant": "salary_sacrifice",
+  "ground_truth": {
+    "member_name": "Harry Wilson",
+    "ni_number": "KX885393B",
+    "plan_year": 2025,
+    "scheme_name": "Royal London Pension Plan",
+    "provider_name": "Vanguard UK",
+    "member_ref": "M75WBBR4",
+    "retirement_age": 60,
+    "employee_contrib_gbp": 7459.1,
+    "employer_contrib_gbp": 3295.24,
+    "salary_sacrifice_gbp": 6659.96,
+    "total_contrib_gbp": 17414.3,
+    "opening_pot_gbp": 69388.44,
+    "growth_gbp": 13693.84,
+    "charges_gbp": 222.72,
+    "closing_pot_gbp": 100273.86,
+    "projected_pot_gbp": 257032.4
+  }
+}

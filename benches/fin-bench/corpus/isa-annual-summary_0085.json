@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0085",
+  "template": "isa-annual-summary",
+  "jurisdiction": "uk",
+  "variant": "standard",
+  "ground_truth": {
+    "account_holder_name": "Noah Khan",
+    "ni_number": "KR467031B",
+    "tax_year": "2023-24",
+    "isa_type": "Lifetime ISA",
+    "provider_name": "Fidelity International",
+    "account_number": "2046851586",
+    "opening_balance_gbp": 27534.55,
+    "contributions_gbp": 13025.64,
+    "growth_gbp": 5689.83,
+    "withdrawals_gbp": 0.0,
+    "closing_balance_gbp": 46250.02
+  }
+}

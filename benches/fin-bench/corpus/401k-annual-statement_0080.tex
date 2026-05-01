@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Stark Industries}
+\fancyhead[R]{401(k) Annual Statement}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 401(k) Retirement Plan}\\[0.2em]
+{\large Annual Participant Statement -- Plan Year 2022}
+\end{center}
+
+\vspace{0.5em}\hrule\vspace{1em}
+
+\textbf{Participant:} Noah Miller \\
+\textbf{Social Security Number:} XXX-XX-4800 \\
+\textbf{Date of Birth:} 1959-06-11 \\
+\textbf{Statement Period:} January 1, 2022 -- December 31, 2022
+
+\section*{Plan Information}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+Plan Sponsor / Employer & Stark Industries \\
+Plan ID & PUN1AB \\
+Vesting Status & 0\% \\
+\bottomrule
+\end{tabular}
+
+\section*{Account Activity}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Activity} & \textbf{Amount (USD)} \\
+\midrule
+Beginning Balance & \$67,854.43 \\
+Employee Pre-Tax Contributions & \$26,333.71 \\
+Employer Match & \$12,504.94 \\
+Investment Earnings (Loss) & \$17,848.46 \\
+Distributions / Withdrawals & --- \\
+Loans Outstanding & \$3,497.28 \\
+\midrule
+\textbf{Ending Balance} & \textbf{\$121,044.26} \\
+\bottomrule
+\end{tabular}
+
+\section*{Notes}
+Participant qualifies for catch-up contributions (age 50+). Total contributions of \$26,333.71 include the standard \$20,500 elective deferral and an additional catch-up amount.
+
+\vspace{1em}
+\small\textit{The IRS elective deferral limit for plan year 2022 is \$20,500. Participants age 50 or older may make additional catch-up contributions of up to \$6,500.}
+
+\end{document}

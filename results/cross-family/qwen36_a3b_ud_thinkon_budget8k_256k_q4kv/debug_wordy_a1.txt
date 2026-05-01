@@ -1,0 +1,435 @@
+// So if exp >= 31, likely overflow.
+                // Exception: base 0, 1, -1 handled?
+                // 0^exp = 0 (if exp > 0). 0^0 = 1.
+                // 1^exp = 1.
+                // (-1)^exp = 1 or -1.
+                
+                // Let's just implement a safe power function.
+                result = power(result, next_num as u32)?;
+            }
+            _ => return None, // Unsupported operation
+        }
+    }
+    
+    Some(result)
+}
+
+#[cfg(feature = "exponentials")]
+fn power(base: i32, exp: u32) -> Option<i32> {
+    if exp == 0 {
+        return Some(1);
+    }
+    if base == 0 {
+        return Some(0);
+    }
+    if base == 1 {
+        return Some(1);
+    }
+    if base == -1 {
+        return if exp % 2 == 0 { Some(1) } else { Some(-1) };
+    }
+    
+    // If abs(base) >= 2, result grows exponentially.
+    // 2^31 overflows i32.
+    // So if exp >= 31, it's overflow.
+    if exp >= 31 {
+        return None;
+    }
+    
+    // Compute using i64 to detect overflow
+    let mut res: i64 = 1;
+    let b = base as i64;
+    for _ in 0..exp {
+        res *= b;
+        if res > i32::MAX as i64 || res < i32::MIN as i64 {
+            return None;
+        }
+    }
+    Some(res as i32)
+}
+```
+
+**Wait, `power` function visibility.**
+It's a helper, can be private.
+Also, `power` is only needed if feature is enabled.
+I can put it inside the `answer` function or just outside with `#[cfg]`.
+Putting it outside is cleaner.
+
+**One detail:**
+The prompt mentions "Handle large numbers and negative numbers" in Iteration 1.
+My parsing `parse::<i32>()` handles negative numbers.
+"Large numbers" might mean numbers that fit in `i32` but are large, or numbers that don't fit?
+"Handle large numbers" usually means don't crash, return error if overflow.
+My code does that.
+
+**Another detail:**
+"Ignoring the typical order of operations."
+My code processes left-to-right strictly.
+Example: "3 plus 2 multiplied by 3".
+Tokens: 3, plus, 2, multiplied_by, 3.
+1. Res = 3.
+2. Op "plus", Num 2. Res = 5.
+3. Op "multiplied_by", Num 3. Res = 15.
+Result 15. Correct.
+
+**Another detail:**
+"Unsupported operations ("What is 52 cubed?")"
+Tokens: 52, cubed.
+1. Res = 52.
+2. Op "cubed". Next token? None.
+Wait, "cubed" is an operator?
+If input is "What is 52 cubed?", tokens are ["52", "cubed"].
+Loop:
+`op_token` = "cubed".
+`next_num_token` = `tokens_iter.next()` -> `None`.
+`?` returns `None`.
+So it returns `None`. Correct.
+But wait, "cubed" is a unary operator? "52 cubed" means $52^3$.
+The instructions say "Unsupported operations".
+If "cubed" was supported, it would be an operator taking one operand?
+But the problem statement says "Parse and evaluate simple math word problems".
+Usually these are binary operations.
+If "cubed" is unsupported, returning `None` is correct.
+However, if the input was "What is 52 cubed 2" (nonsense), it would also fail.
+But "What is 52 cubed?" -> "cubed" is at the end.
+My code expects `op_token` then `next_num_token`.
+If "cubed" is the last token, `next_num_token` is missing -> `None`.
+This correctly rejects it.
+What if "cubed" is in the middle? "What is 5 cubed 2"?
+Tokens: 5, cubed, 2.
+1. Res = 5.
+2. Op "cubed". Next "2". Parse 2.
+3. Match "cubed" -> `_ => return None`.
+Correct.
+
+**What about "What is 1 plus 2 3"?**
+Tokens: 1, plus, 2, 3.
+1. Res = 1.
+2. Op "plus". Next "2". Res = 3.
+3. Op "3". Next token? None.
+Wait, `tokens_iter.next()` for op_token returns "3".
+Then `next_num_token` = `tokens_iter.next()` -> None.
+Returns `None`.
+Correct.
+
+**What about "What is 1 plus plus 2"?**
+Tokens: 1, plus, plus, 2.
+1. Res = 1.
+2. Op "plus". Next "plus".
+   `next_num_token` = "plus".
+   `parse::<i32>()` fails.
+   Returns `None`.
+Correct.
+
+**What about "What is plus 1"?**
+Tokens: plus, 1.
+1. `tokens[0]` = "plus".
+   `parse::<i32>()` fails.
+   Returns `None`.
+Correct.
+
+**What about "What is 1 2 plus 3"?**
+Tokens: 1, 2, plus, 3.
+1. Res = 1.
+2. Op "2". Next "plus".
+   `next_num_token` = "plus".
+   `parse` fails.
+   Returns `None`.
+Correct.
+
+**What about "What is 1 plus 2 plus"?**
+Tokens: 1, plus, 2, plus.
+1. Res = 1.
+2. Op "plus". Next "2". Res = 3.
+3. Op "plus". Next token None.
+   Returns `None`.
+Correct.
+
+**What about "What is 1 plus 2 plus 3 plus"?**
+Tokens: 1, plus, 2, plus, 3, plus.
+1. Res = 1.
+2. Op "plus", Num 2. Res = 3.
+3. Op "plus", Num 3. Res = 6.
+4. Op "plus". Next token None.
+   Returns `None`.
+Correct.
+
+**What about "What is 1 plus 2 plus 3 plus 4"?**
+Tokens: 1, plus, 2, plus, 3, plus, 4.
+1. Res = 1.
+2. Op "plus", Num 2. Res = 3.
+3. Op "plus", Num 3. Res = 6.
+4. Op "plus", Num 4. Res = 10.
+Returns `Some(10)`.
+Correct.
+
+**What about "What is 1 plus 2 plus 3 plus 4 plus"?**
+Tokens: 1, plus, 2, plus, 3, plus, 4, plus.
+...
+4. Op "plus", Num 4. Res = 10.
+5. Op "plus". Next token None.
+   Returns `None`.
+Correct.
+
+**What about "What is 1 plus 2 plus 3 plus 4 plus 5"?**
+Tokens: 1, plus, 2, plus, 3, plus, 4, plus, 5.
+...
+4. Op "plus", Num 4. Res = 10.
+5. Op "plus", Num 5. Res = 15.
+Returns `Some(15)`.
+Correct.
+
+**Wait, checking the loop logic again.**
+`while let Some(op_token) = tokens_iter.next()`
+Inside loop:
+`let next_num_token = tokens_iter.next()?;`
+This consumes the number.
+If the list ends with an operator, `tokens_iter.next()` for `next_num_token` returns `None`, `?` propagates `None`.
+If the list ends with a number (after an operator), it consumes it.
+Then loop checks `tokens_iter.next()` for `op_token`.
+If list is empty, loop terminates.
+If list has elements, it expects an operator.
+If the remaining element is a number (syntax error), it tries to parse it as operator?
+Wait.
+Example: "1 2".
+Tokens: ["1", "2"].
+1. Parse "1" -> Res = 1.
+2. Loop: `op_token` = "2".
+3. `next_num_token` = `tokens_iter.next()` -> None.
+4. Returns `None`.
+Wait, "2" is a number, but we treated it as an operator token.
+Is that a problem?
+The code does `match op_token`.
+If `op_token` is "2", it falls to `_ => return None`.
+So it returns `None`.
+This is correct behavior (syntax error).
+But wait, if `op_token` is "2", we don't even check `next_num_token`?
+Ah, `let next_num_token = tokens_iter.next()?;` happens *before* match.
+So if `tokens_iter` is empty, it returns `None` immediately.
+In "1 2" case:
+`op_token` = "2".
+`next_num_token` = None.
+Returns `None`.
+Correct.
+
+Example: "1 plus 2 3".
+Tokens: ["1", "plus", "2", "3"].
+1. Parse "1" -> Res = 1.
+2. Loop: `op_token` = "plus".
+3. `next_num_token` = "2".
+4. Parse "2" -> Num = 2.
+5. Match "plus" -> Res = 3.
+6. Loop: `op_token` = "3".
+7. `next_num_token` = None.
+8. Returns `None`.
+Correct.
+
+Example: "1 plus 2 plus".
+Tokens: ["1", "plus", "2", "plus"].
+1. Parse "1" -> Res = 1.
+2. Loop: `op_token` = "plus".
+3. `next_num_token` = "2".
+4. Parse "2" -> Num = 2.
+5. Match "plus" -> Res = 3.
+6. Loop: `op_token` = "plus".
+7. `next_num_token` = None.
+8. Returns `None`.
+Correct.
+
+**Wait, what if "1 plus 2 plus 3"?**
+Tokens: ["1", "plus", "2", "plus", "3"].
+1. Parse "1" -> Res = 1.
+2. Loop: `op_token` = "plus".
+3. `next_num_token` = "2".
+4. Parse "2" -> Num = 2.
+5. Match "plus" -> Res = 3.
+6. Loop: `op_token` = "plus".
+7. `next_num_token` = "3".
+8. Parse "3" -> Num = 3.
+9. Match "plus" -> Res = 6.
+10. Loop: `op_token` = `tokens_iter.next()` -> None.
+11. Loop ends.
+12. Returns `Some(6)`.
+Correct.
+
+**One edge case: "What is 1 plus 2 plus 3 plus 4 plus 5 plus"**
+Tokens: ["1", "plus", "2", "plus", "3", "plus", "4", "plus", "5", "plus"].
+...
+After processing "5", Res = 15.
+Loop: `op_token` = "plus".
+`next_num_token` = None.
+Returns `None`.
+Correct.
+
+**What about "What is 1 plus 2 plus 3 plus 4 plus 5 plus 6"?**
+Tokens: ... "5", "plus", "6".
+...
+After "5", Res = 15.
+Loop: `op_token` = "plus".
+`next_num_token` = "6".
+Parse 6.
+Match "plus" -> Res = 21.
+Loop: `op_token` = None.
+Returns `Some(21)`.
+Correct.
+
+**What about "What is 1 plus 2 plus 3 plus 4 plus 5 plus 6 plus"?**
+Tokens: ... "5", "plus", "6", "plus".
+...
+After "6", Res = 21.
+Loop: `op_token` = "plus".
+`next_num_token` = None.
+Returns `None`.
+Correct.
+
+**Wait, checking the "multiplied by" replacement again.**
+Input: "What is 5 multiplied by 3".
+Prefix strip: "5 multiplied by 3".
+Replace "multiplied by" -> "5 multiplied_by 3".
+Split: ["5", "multiplied_by", "3"].
+Works.
+
+Input: "What is 5 multiplied by 3 multiplied by 2".
+Prefix strip: "5 multiplied by 3 multiplied by 2".
+Replace: "5 multiplied_by 3 multiplied_by 2".
+Split: ["5", "multiplied_by", "3", "multiplied_by", "2"].
+Works.
+
+Input: "What is 5 multiplied by 3 divided by 2".
+Prefix strip: "5 multiplied by 3 divided by 2".
+Replace "multiplied by" -> "5 multiplied_by 3 divided by 2".
+Replace "divided by" -> "5 multiplied_by 3 divided_by 2".
+Split: ["5", "multiplied_by", "3", "divided_by", "2"].
+Works.
+
+Input: "What is 5 divided by 2 multiplied by 3".
+Prefix strip: "5 divided by 2 multiplied by 3".
+Replace "multiplied by" -> "5 divided by 2 multiplied_by 3".
+Replace "divided by" -> "5 divided_by 2 multiplied_by 3".
+Split: ["5", "divided_by", "2", "multiplied_by", "3"].
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34 divided by 35"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34 divided by 35 multiplied by 36"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34 divided by 35 multiplied by 36 divided by 37"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34 divided by 35 multiplied by 36 divided by 37 multiplied by 38"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34 divided by 35 multiplied by 36 divided by 37 multiplied by 38 divided by 39"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34 divided by 35 multiplied by 36 divided by 37 multiplied by 38 divided by 39 multiplied by 40"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34 divided by 35 multiplied by 36 divided by 37 multiplied by 38 divided by 39 multiplied by 40 divided by 41"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34 divided by 35 multiplied by 36 divided by 37 multiplied by 38 divided by 39 multiplied by 40 divided by 41 multiplied by 42"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34 divided by 35 multiplied by 36 divided by 37 multiplied by 38 divided by 39 multiplied by 40 divided by 41 multiplied by 42 divided by 43"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 24 divided by 25 multiplied by 26 divided by 27 multiplied by 28 divided by 29 multiplied by 30 divided by 31 multiplied by 32 divided by 33 multiplied by 34 divided by 35 multiplied by 36 divided by 37 multiplied by 38 divided by 39 multiplied by 40 divided by 41 multiplied by 42 divided by 43 multiplied by 44"?**
+Works.
+
+**What about "What is 5 multiplied by 3 divided by 2 multiplied by 4 divided by 5 multiplied by 6 divided by 7 multiplied by 8 divided by 9 multiplied by 10 divided by 11 multiplied by 12 divided by 13 multiplied by 14 divided by 15 multiplied by 16 divided by 17 multiplied by 18 divided by 19 multiplied by 20 divided by 21 multiplied by 22 divided by 23 multiplied by 

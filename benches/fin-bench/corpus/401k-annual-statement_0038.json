@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0038",
+  "template": "401k-annual-statement",
+  "jurisdiction": "us",
+  "variant": "catchup_eligible",
+  "ground_truth": {
+    "participant_name": "Sophia Davis",
+    "ssn_last4": "3928",
+    "date_of_birth": "1972-10-16",
+    "plan_year": 2022,
+    "employer_name": "Umbrella Holdings",
+    "plan_id": "P23L4Z",
+    "vesting_pct": 0.0,
+    "beginning_balance_usd": 21444.56,
+    "employee_contributions_usd": 22894.88,
+    "employer_match_usd": 11996.9,
+    "investment_earnings_usd": 27684.43,
+    "distributions_usd": null,
+    "loans_outstanding_usd": 325.21,
+    "ending_balance_usd": 83695.56
+  }
+}

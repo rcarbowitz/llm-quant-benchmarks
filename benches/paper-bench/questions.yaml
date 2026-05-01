@@ -1,0 +1,819 @@
+# 25 papers x 3 questions = 75 datapoints.
+# Grading: 1 point per keyword group hit (any synonym in a group counts once).
+# Keep keyword groups to concrete factual terms a correct answer must surface.
+
+# ============== LLM CORE / SCALING ==============
+
+transformer:
+  - q: "What attention mechanism does this paper introduce, and what is the formula's denominator scaling factor?"
+    keywords: [["scaled dot-product", "scaled dot product"], ["sqrt(d_k)", "square root", "sqrt", "d_k"], ["softmax"]]
+  - q: "How many encoder and decoder layers does the base Transformer model use?"
+    keywords: [["6", "six"], ["encoder"], ["decoder"]]
+  - q: "What positional information mechanism is used since the model has no recurrence?"
+    keywords: [["positional encoding", "positional embedding"], ["sinusoid", "sine", "cosine"]]
+
+bert:
+  - q: "What two pre-training objectives does BERT use?"
+    keywords: [["masked language", "MLM", "masked LM"], ["next sentence prediction", "NSP"]]
+  - q: "What percentage of input tokens are masked during MLM pre-training?"
+    keywords: [["15%", "15 percent"]]
+  - q: "What architectural property distinguishes BERT from left-to-right language models like GPT?"
+    keywords: [["bidirectional", "bi-directional"], ["both directions", "left and right", "context"]]
+
+t5:
+  - q: "What unified framework does T5 propose for NLP tasks?"
+    keywords: [["text-to-text", "text to text"]]
+  - q: "What pre-training objective does T5 use?"
+    keywords: [["span corruption", "span", "masked", "denoising"]]
+  - q: "What dataset is introduced alongside T5?"
+    keywords: [["C4", "Colossal Clean Crawled"]]
+
+gpt3:
+  - q: "How many parameters does the largest GPT-3 model have, and what is the headline evaluation paradigm?"
+    keywords: [["175B", "175 billion", "175,000,000,000"], ["few-shot", "in-context"]]
+  - q: "What is the context window length used during training?"
+    keywords: [["2048", "2,048"], ["tokens", "context"]]
+  - q: "Name two limitations the authors call out about GPT-3."
+    keywords: [["bias"], ["coherence", "repetition", "contradiction", "factual"], ["sample efficiency", "data efficiency", "compute"]]
+
+vit:
+  - q: "How does ViT convert an image into tokens for the Transformer?"
+    keywords: [["patches", "patch"], ["16x16", "16×16", "16 x 16"]]
+  - q: "What architectural element is added for classification?"
+    keywords: [["[CLS]", "CLS", "class token", "classification token"]]
+  - q: "Under what conditions does ViT outperform comparable CNNs?"
+    keywords: [["large", "scale"], ["pre-train", "pretrain", "JFT"], ["data"]]
+
+rope:
+  - q: "What does RoPE stand for and what mathematical operation encodes the position?"
+    keywords: [["rotary position", "rotary positional"], ["rotation", "rotate"], ["complex", "matrix"]]
+  - q: "What property of RoPE allows it to handle relative position naturally?"
+    keywords: [["relative position", "relative distance"], ["inner product", "dot product"]]
+  - q: "Name one advantage of RoPE over absolute positional encodings."
+    keywords: [["sequence length", "extrapolation", "long sequence", "longer"], ["decay", "relative", "flexibility"]]
+
+flashattention:
+  - q: "What is the core algorithmic technique FlashAttention uses to reduce memory traffic?"
+    keywords: [["tiling", "tile", "blocks", "block"], ["IO-aware", "IO aware", "memory hierarchy"]]
+  - q: "Which type of GPU memory does FlashAttention reduce reads/writes to?"
+    keywords: [["HBM", "high bandwidth memory", "global memory"]]
+  - q: "What faster on-chip GPU memory does FlashAttention keep computation in?"
+    keywords: [["SRAM", "on-chip", "shared memory"]]
+
+llama:
+  - q: "What model sizes does the LLaMA paper release?"
+    keywords: [["7B", "7 billion"], ["13B"], ["33B", "30B"], ["65B"]]
+  - q: "What normalization and feed-forward activation does LLaMA use?"
+    keywords: [["RMSNorm", "RMS norm"], ["SwiGLU"]]
+  - q: "What positional embedding does LLaMA use?"
+    keywords: [["rotary", "RoPE"]]
+
+llama2:
+  - q: "What model sizes does LLaMA 2 release?"
+    keywords: [["7B"], ["13B"], ["70B"]]
+  - q: "What attention optimization is used on the 70B variant?"
+    keywords: [["grouped-query", "GQA", "grouped query"]]
+  - q: "What alignment techniques are used to produce LLaMA 2-Chat?"
+    keywords: [["supervised fine-tuning", "SFT"], ["RLHF", "reinforcement learning from human feedback"]]
+
+mistral7b:
+  - q: "What two attention optimizations does Mistral 7B combine?"
+    keywords: [["sliding window", "SWA"], ["grouped-query", "GQA", "grouped query"]]
+  - q: "What is the sliding window size used?"
+    keywords: [["4096", "4,096"], ["window"]]
+  - q: "How does Mistral 7B compare to Llama 2 13B according to the paper?"
+    keywords: [["outperforms", "better", "exceeds"], ["Llama 2 13B", "LLaMA 2 13B", "Llama2 13B"]]
+
+mixtral:
+  - q: "How many experts does Mixtral 8x7B contain, and how many activate per token?"
+    keywords: [["8", "eight"], ["2", "top-2", "two"]]
+  - q: "What are the total and active parameter counts for Mixtral 8x7B?"
+    keywords: [["47B", "46.7B"], ["13B", "12.9B"]]
+  - q: "Which dense model does Mixtral outperform on most benchmarks despite using fewer active parameters?"
+    keywords: [["Llama 2 70B", "LLaMA 2 70B"]]
+
+chinchilla:
+  - q: "What is the compute-optimal token-to-parameter ratio according to Chinchilla?"
+    keywords: [["20"], ["tokens", "data"], ["parameter"]]
+  - q: "How many parameters does the Chinchilla model have, and how does it compare to Gopher?"
+    keywords: [["70B", "70 billion"], ["Gopher"], ["outperforms", "better", "smaller"]]
+  - q: "What is the paper's main finding about how prior large language models like Gopher used their training compute?"
+    keywords: [["underperforming", "more data", "more tokens", "trained on less", "trained on more"], ["data", "tokens"]]
+
+# ============== ALIGNMENT / FINE-TUNING ==============
+
+lora:
+  - q: "What does LoRA stand for and what mathematical decomposition is applied to weight updates?"
+    keywords: [["low-rank", "low rank"], ["adaptation"], ["BA", "two matrices", "decomposition", "rank"]]
+  - q: "What stays frozen during LoRA fine-tuning?"
+    keywords: [["pre-trained", "pretrained", "base model", "original"], ["frozen", "freeze", "fixed"]]
+  - q: "What hyperparameter controls the inner dimension of the LoRA matrices?"
+    keywords: [["r", "rank"]]
+
+instructgpt:
+  - q: "What three-stage training pipeline does InstructGPT use?"
+    keywords: [["supervised", "SFT", "demonstration"], ["reward", "RM", "preference"], ["PPO", "RLHF", "reinforcement"]]
+  - q: "How does the 1.3B InstructGPT model compare to 175B GPT-3 in human evaluations?"
+    keywords: [["preferred", "better"], ["1.3B", "1.3 billion"], ["175B"]]
+  - q: "What feedback signal is used to train the reward model?"
+    keywords: [["human", "label"], ["comparison", "ranking", "preference"]]
+
+dpo:
+  - q: "What does DPO stand for, and what RLHF component does it eliminate?"
+    keywords: [["direct preference optimization"], ["reward model", "RM", "explicit reward"]]
+  - q: "What model is used as the reference distribution in the DPO loss?"
+    keywords: [["reference", "SFT", "frozen"]]
+  - q: "What classical model does the DPO derivation rely on for the preference probability?"
+    keywords: [["Bradley-Terry", "Bradley Terry", "BT"]]
+
+# ============== REASONING / AGENTS / RETRIEVAL ==============
+
+cot:
+  - q: "What does Chain-of-Thought prompting elicit from large language models?"
+    keywords: [["intermediate", "step", "reasoning"]]
+  - q: "At what model scale does CoT primarily emerge as beneficial?"
+    keywords: [["large", "100B", "62B", "scale", "emergent"]]
+  - q: "On what arithmetic-reasoning benchmark does CoT achieve a notable improvement?"
+    keywords: [["GSM8K", "math", "arithmetic"]]
+
+react:
+  - q: "What two interleaved components define the ReAct prompting paradigm?"
+    keywords: [["reasoning", "thought", "reason"], ["acting", "action", "act"]]
+  - q: "On what type of tasks does ReAct demonstrate improvement?"
+    keywords: [["question answering", "QA", "HotpotQA", "FEVER"], ["decision", "ALFWorld", "WebShop"]]
+  - q: "What problem in chain-of-thought reasoning does ReAct help mitigate?"
+    keywords: [["hallucination"], ["external", "knowledge", "tool"]]
+
+rag:
+  - q: "What two components combine in the RAG architecture?"
+    keywords: [["retriever", "DPR", "retrieval"], ["generator", "BART", "seq2seq"]]
+  - q: "What two RAG variants does the paper define?"
+    keywords: [["sequence", "RAG-Sequence"], ["token", "RAG-Token"]]
+  - q: "What advantage does RAG offer over closed-book parametric models?"
+    keywords: [["update", "non-parametric", "knowledge"], ["hallucination", "factual", "grounded"]]
+
+# ============== MULTIMODAL ==============
+
+clip:
+  - q: "What training objective does CLIP use to align images and text?"
+    keywords: [["contrastive"], ["image-text", "image and text"]]
+  - q: "What evaluation paradigm makes CLIP notable?"
+    keywords: [["zero-shot", "zero shot"]]
+  - q: "How large is the dataset used to train CLIP?"
+    keywords: [["400M", "400 million"], ["pairs", "image-text"]]
+
+# ============== GENERATIVE ==============
+
+gan:
+  - q: "What two networks compete in a GAN, and how is the training framed game-theoretically?"
+    keywords: [["generator"], ["discriminator"], ["minimax", "two-player", "adversarial"]]
+  - q: "What does the discriminator estimate?"
+    keywords: [["probability", "real", "fake", "data distribution", "from data"]]
+  - q: "What is the global minimum value of the GAN training criterion C(G), achieved when p_g equals p_data?"
+    keywords: [["log 4", "log4", "−log 4", "-log 4"]]
+
+ddpm:
+  - q: "How many diffusion steps T are typically used in DDPM?"
+    keywords: [["1000", "T=1000", "1,000"]]
+  - q: "What does the model learn to predict at each step?"
+    keywords: [["noise", "epsilon"]]
+  - q: "What two processes define DDPM?"
+    keywords: [["forward"], ["reverse", "denoising"]]
+
+ldm:
+  - q: "What major efficiency improvement does Latent Diffusion make over pixel-space diffusion?"
+    keywords: [["latent", "latent space"], ["compress", "encoder", "autoencoder", "perceptual"]]
+  - q: "How is text or class conditioning incorporated into the U-Net?"
+    keywords: [["cross-attention", "cross attention"]]
+  - q: "What two-stage training paradigm does this paper use?"
+    keywords: [["autoencoder", "VAE", "first stage"], ["diffusion", "second stage", "denoising"]]
+
+# ============== FOUNDATIONS ==============
+
+adam:
+  - q: "What does Adam stand for, and what default beta1 and beta2 values are recommended?"
+    keywords: [["adaptive moment", "adaptive moments"], ["0.9"], ["0.999"]]
+  - q: "What two earlier optimizer ideas does Adam combine?"
+    keywords: [["momentum"], ["RMSProp", "AdaGrad", "RMS"]]
+  - q: "What default learning rate do the authors recommend?"
+    keywords: [["0.001", "1e-3", "10^-3"]]
+
+resnet:
+  - q: "What architectural element does ResNet introduce to enable training of very deep networks?"
+    keywords: [["residual", "skip connection", "shortcut", "identity"]]
+  - q: "What problem in deep network training does ResNet directly address?"
+    keywords: [["degradation", "vanishing", "deeper", "harder to train"]]
+  - q: "What is the deepest ResNet successfully evaluated on ImageNet in the paper?"
+    keywords: [["152"]]
+
+# ============== RL ==============
+
+ppo:
+  - q: "What objective does PPO optimize, and what is the key clipping mechanism?"
+    keywords: [["clipped", "clip"], ["surrogate"], ["ratio", "probability ratio"]]
+  - q: "What is the typical clip range epsilon value used?"
+    keywords: [["0.2", "0.1"], ["epsilon", "clip"]]
+  - q: "Why is PPO preferred over TRPO according to the paper?"
+    keywords: [["simpler", "simple"], ["first-order", "SGD", "stochastic gradient"], ["sample", "data efficiency", "performance"]]
+
+# ============== EFFICIENCY / LONG-CONTEXT / FOUNDATIONS ==============
+
+layernorm:
+  - q: "Across which dimension does Layer Normalization compute its statistics?"
+    keywords: [["feature", "hidden", "neuron", "channel"], ["single training case", "single example", "per sample", "per-sample"]]
+  - q: "What two learnable parameters does Layer Normalization apply after normalizing?"
+    keywords: [["gain", "scale"], ["bias", "shift"]]
+  - q: "Why is Layer Normalization useful for RNNs in particular, compared to Batch Normalization?"
+    keywords: [["batch size", "mini-batch", "minibatch", "small batch"], ["independent", "does not depend"]]
+
+longformer:
+  - q: "What three attention patterns does Longformer combine?"
+    keywords: [["sliding window", "local"], ["dilated"], ["global"]]
+  - q: "How does Longformer's attention complexity scale with sequence length?"
+    keywords: [["linear", "linearly"], ["sequence length", "n"]]
+  - q: "What kinds of pre-selected tokens receive global attention in Longformer?"
+    keywords: [["question", "QA", "[CLS]", "CLS", "task-specific", "classification"]]
+
+alibi:
+  - q: "What does ALiBi add to the attention scores instead of using positional embeddings?"
+    keywords: [["linear bias", "linear biases"], ["attention", "score"]]
+  - q: "What property does ALiBi enable that sinusoidal and learned positional embeddings struggle with?"
+    keywords: [["extrapolation", "extrapolate", "longer"]]
+  - q: "What is unique about the per-head slope of the linear bias?"
+    keywords: [["geometric", "head-specific", "different", "per-head", "varies"], ["slope", "m"]]
+
+self-consistency:
+  - q: "What core procedure does self-consistency add on top of chain-of-thought prompting?"
+    keywords: [["sample", "sampling"], ["majority", "most consistent", "most frequent", "vote"]]
+  - q: "Why must temperature be greater than zero for self-consistency to work?"
+    keywords: [["diverse", "diversity", "different", "varied"], ["reasoning path", "path"]]
+  - q: "On what category of benchmarks does self-consistency show large gains?"
+    keywords: [["arithmetic", "math", "GSM8K", "AQuA", "SVAMP"], ["reasoning"]]
+
+tot:
+  - q: "What two search algorithms does Tree of Thoughts apply over the thought tree?"
+    keywords: [["BFS", "breadth-first"], ["DFS", "depth-first"]]
+  - q: "What component scores intermediate states in ToT to guide the search?"
+    keywords: [["evaluator", "evaluate", "value", "vote"], ["state", "thought"]]
+  - q: "On what task does ToT achieve a notably high success rate compared to CoT?"
+    keywords: [["Game of 24", "24", "Crosswords", "creative writing"]]
+
+toolformer:
+  - q: "How does Toolformer learn when to call APIs without human supervision?"
+    keywords: [["self-supervised", "self supervised"], ["few-shot", "demonstration", "in-context"], ["filter", "perplexity"]]
+  - q: "What signal is used to filter useful API calls during training-data construction?"
+    keywords: [["perplexity", "loss reduction", "loss"]]
+  - q: "Name two of the tools/APIs Toolformer learns to use."
+    keywords: [["calculator", "Wikipedia", "search", "translation", "QA system", "calendar"]]
+
+blip2:
+  - q: "What lightweight component bridges the frozen image encoder and the frozen LLM in BLIP-2?"
+    keywords: [["Q-Former", "Querying Transformer"]]
+  - q: "What two-stage training procedure does BLIP-2 use?"
+    keywords: [["representation", "vision-language", "image-text"], ["generative", "generation"]]
+  - q: "What is the practical advantage of keeping both the image encoder and LLM frozen?"
+    keywords: [["compute", "efficient", "trainable parameters", "fewer", "cost"]]
+
+llava:
+  - q: "What single component connects the vision encoder and the language model in LLaVA?"
+    keywords: [["projection", "linear", "MLP", "W"]]
+  - q: "What model is used to generate the visual instruction-tuning dataset?"
+    keywords: [["GPT-4", "GPT4"]]
+  - q: "What pre-trained vision encoder family does LLaVA use?"
+    keywords: [["CLIP"], ["ViT", "ViT-L", "ViT-L/14"]]
+
+flamingo:
+  - q: "What component compresses the variable number of visual features in Flamingo?"
+    keywords: [["Perceiver Resampler", "perceiver"]]
+  - q: "How is visual information injected into the frozen language model layers?"
+    keywords: [["gated cross-attention", "gated", "cross-attention", "GATED XATTN"]]
+  - q: "What stays frozen during Flamingo training?"
+    keywords: [["language model", "LM", "Chinchilla"], ["vision", "image encoder"]]
+
+dpr:
+  - q: "What architecture does DPR use to encode questions and passages?"
+    keywords: [["dual-encoder", "dual encoder", "two encoders"], ["BERT"]]
+  - q: "What similarity function scores question-passage pairs?"
+    keywords: [["dot product", "inner product"]]
+  - q: "What negative sampling strategy makes DPR training efficient?"
+    keywords: [["in-batch", "in batch"], ["negative", "negatives"]]
+
+llm-int8:
+  - q: "What technique does LLM.int8() use to handle outlier features?"
+    keywords: [["mixed-precision", "mixed precision"], ["outlier", "outliers"]]
+  - q: "What approximate fraction of features are kept in higher precision rather than int8?"
+    keywords: [["0.1%", "0.1 percent", "99.9%", "small fraction", "few"]]
+  - q: "What model scales does the paper demonstrate int8 inference on without performance degradation?"
+    keywords: [["175B", "OPT-175B", "BLOOM"]]
+
+qlora:
+  - q: "What new 4-bit data type does QLoRA introduce?"
+    keywords: [["NormalFloat", "NF4", "4-bit NormalFloat"]]
+  - q: "What memory-saving technique does QLoRA apply to its quantization constants?"
+    keywords: [["double quantization", "double quant"]]
+  - q: "What technique handles memory spikes during gradient computation?"
+    keywords: [["paged optimizer", "paged"]]
+
+vllm:
+  - q: "What is the central technique introduced by vLLM?"
+    keywords: [["PagedAttention", "paged attention"]]
+  - q: "What operating-system concept does vLLM borrow to manage the KV cache?"
+    keywords: [["paging", "page", "virtual memory"]]
+  - q: "What approximate end-to-end throughput improvement does vLLM achieve over prior systems?"
+    keywords: [["2", "4", "24"], ["throughput", "times", "x"]]
+
+speculative:
+  - q: "What two models are involved in speculative decoding?"
+    keywords: [["draft", "small", "approximation"], ["target", "large"]]
+  - q: "What sampling-time mechanism guarantees the output distribution matches the target model's?"
+    keywords: [["accept", "rejection sampling", "modified rejection", "verify", "verification"]]
+  - q: "What property of the draft model is required for end-to-end speedup?"
+    keywords: [["faster", "smaller", "cheaper"], ["agreement", "approximate", "close", "high probability"]]
+
+ddim:
+  - q: "What property of DDIM allows it to use fewer sampling steps than DDPM?"
+    keywords: [["non-Markovian", "non Markovian", "deterministic"]]
+  - q: "What hyperparameter controls the stochasticity of DDIM sampling?"
+    keywords: [["eta", "η", "sigma"]]
+  - q: "What value of this hyperparameter recovers the original DDPM forward process?"
+    keywords: [["1", "η = 1", "eta = 1"]]
+
+classifier-free:
+  - q: "What two predictions does classifier-free guidance combine at sampling time?"
+    keywords: [["conditional"], ["unconditional"]]
+  - q: "What single training change enables classifier-free guidance compared to standard conditional diffusion?"
+    keywords: [["drop", "null", "randomly", "jointly", "discard"], ["condition", "label", "class"]]
+  - q: "What hyperparameter controls the guidance strength at sampling time?"
+    keywords: [["w", "guidance scale", "guidance weight", "scale"]]
+
+distillation:
+  - q: "What is the central idea Hinton et al. propose for transferring knowledge from a large model to a small one?"
+    keywords: [["soft target", "soft probabilities", "softened", "soft labels"]]
+  - q: "What hyperparameter controls how soft the target distribution is?"
+    keywords: [["temperature", "T"]]
+  - q: "What term does this paper use for the large source model whose knowledge is distilled?"
+    keywords: [["cumbersome", "ensemble", "specialist"]]
+
+distilbert:
+  - q: "What size reduction does DistilBERT achieve relative to BERT-base?"
+    keywords: [["40%", "40 percent"]]
+  - q: "What inference-speed improvement does DistilBERT report?"
+    keywords: [["60%", "60 percent"]]
+  - q: "What percentage of BERT's performance does DistilBERT retain on GLUE-style tasks?"
+    keywords: [["97%", "97 percent"]]
+
+mmlu:
+  - q: "How many subjects does MMLU cover?"
+    keywords: [["57", "fifty-seven"]]
+  - q: "What format are the MMLU questions presented in, and how many choices per question?"
+    keywords: [["multiple choice", "multiple-choice"], ["four", "4"]]
+  - q: "What does MMLU stand for?"
+    keywords: [["massive", "Massive Multitask"], ["multitask", "Multitask Language"]]
+
+gsm8k:
+  - q: "Approximately how many problems does the GSM8K dataset contain?"
+    keywords: [["8.5K", "8,500", "8500", "8.5"]]
+  - q: "What difficulty level are the GSM8K math problems targeted at?"
+    keywords: [["grade school", "elementary"]]
+  - q: "How many reasoning steps do the problems typically require?"
+    keywords: [["2", "8", "between 2 and 8", "multi-step"]]
+
+humaneval:
+  - q: "How many programming problems does the HumanEval benchmark contain?"
+    keywords: [["164", "one hundred sixty"]]
+  - q: "What metric is introduced to evaluate functional correctness?"
+    keywords: [["pass@k", "pass at k"]]
+  - q: "What programming language are the HumanEval problems written in?"
+    keywords: [["Python"]]
+
+mamba:
+  - q: "What core architectural concept does Mamba build on, distinguishing it from Transformers?"
+    keywords: [["state space", "selective state space", "SSM"]]
+  - q: "What does the 'selective' aspect of Mamba's state-space refer to?"
+    keywords: [["input-dependent", "input dependent", "data-dependent", "selectivity"]]
+  - q: "What is the asymptotic time complexity of Mamba's sequence modeling?"
+    keywords: [["linear", "linear-time", "linear time"], ["sequence length", "N"]]
+
+gqa:
+  - q: "What does GQA stand for, and what two attention variants does it interpolate between?"
+    keywords: [["grouped-query", "grouped query"], ["multi-query", "MQA"], ["multi-head", "MHA"]]
+  - q: "How does GQA reduce memory bandwidth during decoding?"
+    keywords: [["share", "shared", "fewer"], ["key", "value", "KV"]]
+  - q: "What range of group counts does the paper recommend?"
+    keywords: [["8", "1", "G"]]
+
+multi-query:
+  - q: "What modification to multi-head attention does multi-query attention propose?"
+    keywords: [["single", "shared", "one"], ["key", "value", "KV"]]
+  - q: "What inference-time bottleneck does multi-query attention primarily address?"
+    keywords: [["memory bandwidth", "memory-bandwidth", "memory"], ["incremental", "decoding", "decode", "inference"]]
+  - q: "What is the typical quality vs. speed trade-off reported?"
+    keywords: [["small", "minor", "modest", "slight"], ["degradation", "loss", "drop"], ["speedup", "faster"]]
+
+glu-variants:
+  - q: "Which GLU variant does this paper find performs best for Transformer feed-forward layers?"
+    keywords: [["SwiGLU", "GEGLU"]]
+  - q: "What component of the standard Transformer feed-forward sublayer does this paper replace?"
+    keywords: [["ReLU", "feed-forward", "FFN"]]
+  - q: "On what task or metric do GLU variants show consistent improvement?"
+    keywords: [["perplexity"], ["lower", "better", "improve"]]
+
+bart:
+  - q: "What pre-training objective does BART use?"
+    keywords: [["denoising", "noising"], ["autoencoder"]]
+  - q: "What two architectures does BART combine?"
+    keywords: [["bidirectional", "encoder"], ["autoregressive", "decoder", "left-to-right"]]
+  - q: "Name two of the noise transformations BART pre-trains with."
+    keywords: [["token masking", "masking", "mask"], ["deletion", "infilling", "permutation", "rotation"]]
+
+bigbird:
+  - q: "What three attention components does BigBird combine?"
+    keywords: [["global"], ["window", "local", "sliding"], ["random"]]
+  - q: "How does BigBird's attention complexity scale with sequence length?"
+    keywords: [["linear"], ["sequence length", "n"]]
+  - q: "What theoretical property of full attention does BigBird preserve?"
+    keywords: [["universal", "Turing", "expressive", "approximator", "complete"]]
+
+performer:
+  - q: "What approximation does Performer use for the softmax attention kernel?"
+    keywords: [["FAVOR", "positive orthogonal", "random feature"]]
+  - q: "How does Performer's complexity scale compared to standard attention?"
+    keywords: [["linear"], ["sequence length", "L", "N"]]
+  - q: "What guarantee does the Performer's attention approximation provide?"
+    keywords: [["unbiased", "estimator"]]
+
+megatron:
+  - q: "What core technique does Megatron-LM use to scale Transformer training?"
+    keywords: [["model parallel", "tensor parallel", "intra-layer"]]
+  - q: "How does Megatron split the multi-head attention computation across GPUs?"
+    keywords: [["heads", "head"], ["partition", "split", "column", "row"]]
+  - q: "What is the largest model size Megatron-LM trains in this paper?"
+    keywords: [["8.3B", "8.3 billion", "8 billion"]]
+
+deepspeed-moe:
+  - q: "What is the central claim of this paper relative to full model fine-tuning?"
+    keywords: [["prompt tuning", "P-Tuning"], ["fine-tuning", "fine tuning"], ["comparable", "competitive", "match", "universally"]]
+  - q: "Across what model-scale range does the proposed method demonstrate competitive performance?"
+    keywords: [["small", "all scales", "100M", "330M", "universally"]]
+  - q: "What architectural difference does P-Tuning v2 have over earlier prompt-tuning approaches like prompt-tuning?"
+    keywords: [["deep", "every layer", "all layers", "prefix"]]
+
+flan-t5:
+  - q: "How many tasks does Flan-T5 fine-tune across in this paper?"
+    keywords: [["1,836", "1836", "1.8K"]]
+  - q: "What three scaling axes does the paper explore for instruction finetuning?"
+    keywords: [["model size", "scale", "size"], ["number of tasks", "tasks"], ["chain-of-thought", "CoT", "reasoning"]]
+  - q: "What inclusion in the instruction-tuning mix improves reasoning ability?"
+    keywords: [["chain-of-thought", "CoT", "chain of thought"]]
+
+sentencepiece:
+  - q: "How many distinct mechanisms of weight-decay regularization does this paper identify?"
+    keywords: [["three", "3"]]
+  - q: "What three optimizers does the paper empirically investigate weight decay for?"
+    keywords: [["SGD"], ["Adam"], ["K-FAC"]]
+  - q: "Name one of the three mechanisms by which weight decay exerts a regularization effect."
+    keywords: [["effective learning rate", "Jacobian", "damping"]]
+
+ctrl:
+  - q: "What input does CTRL prepend to control the style or domain of generated text?"
+    keywords: [["control code", "control codes"]]
+  - q: "Approximately how many parameters does CTRL have?"
+    keywords: [["1.6B", "1.63", "1.6 billion"]]
+  - q: "On what type of data are the control codes derived from?"
+    keywords: [["URL", "domain", "subreddit", "metadata"]]
+
+pos-interp:
+  - q: "What technique does this paper use to extend the context window of a pre-trained LLaMA model?"
+    keywords: [["position interpolation", "interpolation", "linear interpolation"]]
+  - q: "How long does the paper extend LLaMA's context window?"
+    keywords: [["32768", "32K", "32k"]]
+  - q: "How long does fine-tuning take after position interpolation, according to the paper?"
+    keywords: [["1000", "1,000", "thousand"], ["step", "steps"]]
+
+yarn:
+  - q: "What is the central technique introduced by this paper?"
+    keywords: [["ring attention", "Ring Attention"]]
+  - q: "How does the proposed method distribute attention across devices?"
+    keywords: [["block", "blockwise", "block-wise"], ["ring", "communication"]]
+  - q: "What does the paper claim about achievable context length given enough devices?"
+    keywords: [["near-infinite", "unlimited", "arbitrarily long", "device count"]]
+
+8bit-optimizers:
+  - q: "What core technique does this paper use to compress optimizer state?"
+    keywords: [["block-wise", "blockwise", "block wise"], ["quantization"]]
+  - q: "To what bit-width does the paper compress the optimizer state?"
+    keywords: [["8-bit", "8 bit"]]
+  - q: "Approximately how much memory reduction does the 8-bit optimizer provide?"
+    keywords: [["75%", "4x", "4×", "four times"]]
+
+gptq:
+  - q: "What is the core algorithmic approach of GPTQ?"
+    keywords: [["second-order", "Hessian", "OBS", "optimal brain", "approximate"]]
+  - q: "What bit-width does GPTQ primarily target?"
+    keywords: [["4-bit", "4 bit", "3-bit"]]
+  - q: "How long does GPTQ take to quantize a 175B model?"
+    keywords: [["4 hours", "4 GPU", "few hours"]]
+
+awq:
+  - q: "What insight motivates AWQ's quantization strategy?"
+    keywords: [["activation", "salient", "important weights"]]
+  - q: "What approximate fraction of weights does AWQ identify as salient?"
+    keywords: [["1%", "0.1%", "1 percent", "small fraction"]]
+  - q: "Rather than quantizing salient weights at higher precision, what does AWQ do?"
+    keywords: [["scaling", "scale"], ["per-channel", "channel"]]
+
+medusa:
+  - q: "What is the central technique introduced by this paper?"
+    keywords: [["lightning attention", "Lightning Attention"]]
+  - q: "What complexity does the proposed attention mechanism achieve?"
+    keywords: [["linear"], ["sequence length"]]
+  - q: "What practical claim does the paper make about supported sequence lengths?"
+    keywords: [["unlimited", "arbitrary", "near-infinite", "100K", "1M"]]
+
+kaplan-scaling:
+  - q: "What functional form do the scaling laws this paper identifies follow?"
+    keywords: [["power law", "power-law"]]
+  - q: "What three scale axes govern language model loss according to this paper?"
+    keywords: [["parameter", "model size", "N"], ["data", "dataset", "tokens", "D"], ["compute", "C"]]
+  - q: "When scaling compute, this paper recommends prioritizing model size over data — what is the implication?"
+    keywords: [["model size", "larger model", "bigger model", "model"], ["data", "few", "less"]]
+
+emergent:
+  - q: "How does this paper define an emergent ability of large language models?"
+    keywords: [["not present in smaller", "absent in smaller", "discontinuous", "phase", "abrupt", "sudden"]]
+  - q: "On what type of benchmark do many emergent abilities appear?"
+    keywords: [["BIG-Bench", "MMLU", "few-shot", "in-context"]]
+  - q: "Above what approximate compute scale do many emergent abilities appear?"
+    keywords: [["10^22", "10^23", "PaLM", "GPT-3", "100B"]]
+
+direct-pref-opt-v0:
+  - q: "What scaling regime does this paper analyze?"
+    keywords: [["data-constrained", "data constrained", "limited data", "repeated data"]]
+  - q: "How many epochs of repeated data does the paper study?"
+    keywords: [["4", "epochs", "repeat"]]
+  - q: "What is the main finding about repeating training data?"
+    keywords: [["diminishing", "decay", "negligible", "small"], ["return", "value", "benefit"]]
+
+self-instruct:
+  - q: "What does this paper analyze about Mixture-of-Experts language models?"
+    keywords: [["scaling laws", "scaling law"]]
+  - q: "How does the paper describe routed networks' efficient parameter count?"
+    keywords: [["effective parameter", "effective", "EP", "routed"]]
+  - q: "What relationship between experts and parameters does the paper identify?"
+    keywords: [["power law", "power-law"], ["expert", "routing"]]
+
+open-rlhf:
+  - q: "What is the core contribution of this paper related to instruction tuning?"
+    keywords: [["UltraChat", "high-quality", "instructional conversation", "diverse"]]
+  - q: "How is the dialogue data generated?"
+    keywords: [["ChatGPT", "GPT", "two LLMs", "two ChatGPTs", "API"]]
+  - q: "On approximately how many dialogues is the released dataset based?"
+    keywords: [["1.5", "million", "1.4M", "1.5M"]]
+
+truthfulqa:
+  - q: "How many questions does TruthfulQA contain?"
+    keywords: [["817"]]
+  - q: "What types of questions does TruthfulQA target?"
+    keywords: [["false", "misconception", "imitative falsehood", "myth"]]
+  - q: "What was the headline finding about larger models on TruthfulQA?"
+    keywords: [["less truthful", "worse", "inverse"]]
+
+generative-agents:
+  - q: "What architecture does this paper introduce for simulating human-like behavior?"
+    keywords: [["memory stream", "memory"], ["reflection", "reflect"], ["plan", "planning"]]
+  - q: "In what virtual environment do the generative agents interact?"
+    keywords: [["Smallville", "sandbox"]]
+  - q: "What controls memory retrieval relevance in the agent?"
+    keywords: [["recency"], ["importance"], ["relevance"]]
+
+metagpt:
+  - q: "What workflow inspiration does MetaGPT borrow from human software organisations?"
+    keywords: [["standard operating procedure", "SOP", "standardized"]]
+  - q: "How does MetaGPT structure inter-agent communication?"
+    keywords: [["structured", "document", "diagram", "interface", "publish-subscribe"]]
+  - q: "On what benchmark does MetaGPT report improvements over single-agent baselines?"
+    keywords: [["HumanEval", "MBPP"]]
+
+swe-bench:
+  - q: "What is the source of SWE-Bench tasks?"
+    keywords: [["GitHub", "real-world", "issue", "pull request"]]
+  - q: "How many task instances does SWE-Bench contain?"
+    keywords: [["2,294", "2294"]]
+  - q: "How is task success determined?"
+    keywords: [["test", "unit test", "passing"]]
+
+agentbench:
+  - q: "What does this paper introduce for multi-agent collaboration?"
+    keywords: [["AgentVerse"]]
+  - q: "What four-stage workflow does AgentVerse define?"
+    keywords: [["recruit", "expert recruitment"], ["decision", "collaborative decision"], ["action", "action execution"], ["evaluation"]]
+  - q: "On what tasks does the paper demonstrate AgentVerse improvements?"
+    keywords: [["reasoning", "coding", "mathematical", "tool"]]
+
+constitutional:
+  - q: "What does Constitutional AI replace with AI feedback compared to standard RLHF?"
+    keywords: [["human feedback", "human label", "human preference"]]
+  - q: "What two phases does the Constitutional AI training procedure have?"
+    keywords: [["supervised", "SL", "critique"], ["reinforcement", "RL", "RLAIF"]]
+  - q: "What inputs guide the AI critique step?"
+    keywords: [["principles", "constitution", "rule"]]
+
+judge-llm:
+  - q: "What benchmark does this paper introduce for evaluating multi-turn chat?"
+    keywords: [["MT-Bench", "MT Bench"]]
+  - q: "What human-evaluation platform's data does the paper analyze?"
+    keywords: [["Chatbot Arena", "Arena"]]
+  - q: "What is the main finding about GPT-4-as-a-judge agreement with human raters?"
+    keywords: [["80%", "agreement", "comparable", "match"]]
+
+rlaif:
+  - q: "What is the central technique introduced for aligning a small chat model in this paper?"
+    keywords: [["distillation", "distilled DPO", "dDPO", "direct distillation"]]
+  - q: "What 7B model does Zephyr fine-tune from?"
+    keywords: [["Mistral", "Mistral 7B"]]
+  - q: "On what benchmark does Zephyr-7B match larger chat models?"
+    keywords: [["MT-Bench", "AlpacaEval"]]
+
+self-rewarding:
+  - q: "What does this paper focus on as part of an RLHF series?"
+    keywords: [["reward model", "reward modeling", "RM"]]
+  - q: "What two reward-modeling challenges does the paper directly address?"
+    keywords: [["incorrect", "ambiguous", "noisy", "preference"], ["out-of-distribution", "OOD", "generalize", "generalization"]]
+  - q: "What two techniques does the paper introduce to improve the reward model?"
+    keywords: [["contrastive", "contrastive learning"], ["meta-learning", "meta learning"]]
+
+kosmos1:
+  - q: "What is the central modeling claim of this paper?"
+    keywords: [["multimodal", "general-purpose", "MLLM"]]
+  - q: "What modalities does Kosmos-1 handle?"
+    keywords: [["text"], ["image", "vision"]]
+  - q: "On what type of benchmark does Kosmos-1 demonstrate few-shot or zero-shot ability?"
+    keywords: [["IQ test", "Raven", "perception", "visual question answering", "VQA", "OCR"]]
+
+qwen-vl:
+  - q: "What three-stage training procedure does Qwen-VL use?"
+    keywords: [["pre-training", "pretraining"], ["multi-task", "multitask"], ["instruction", "supervised", "SFT"]]
+  - q: "What capability beyond standard VQA does Qwen-VL emphasize?"
+    keywords: [["grounding", "localization", "bounding box", "text reading", "OCR"]]
+  - q: "What model is Qwen-VL built on top of?"
+    keywords: [["Qwen-7B", "Qwen", "Qwen 7B"]]
+
+gemini15:
+  - q: "What context length does Gemini 1.5 Pro support according to this report?"
+    keywords: [["10M", "10 million", "1M", "2M", "million"]]
+  - q: "On what type of needle-in-a-haystack-style evaluation does Gemini 1.5 demonstrate near-perfect recall?"
+    keywords: [["needle", "retrieval", "haystack"]]
+  - q: "What architectural change underlies Gemini 1.5 Pro?"
+    keywords: [["mixture-of-experts", "MoE", "mixture of experts", "sparse"]]
+
+dinov2:
+  - q: "What learning paradigm does DINOv2 use?"
+    keywords: [["self-supervised", "self supervised"]]
+  - q: "On what data scale is DINOv2 trained?"
+    keywords: [["142M", "142 million", "curated"]]
+  - q: "What are the resulting features useful for without further fine-tuning?"
+    keywords: [["downstream", "linear", "frozen", "transfer"]]
+
+realm:
+  - q: "What does REALM jointly train end-to-end?"
+    keywords: [["retriever"], ["language model", "MLM", "masked"]]
+  - q: "How is the retriever updated during pre-training?"
+    keywords: [["differentiable", "marginal", "back-propagation", "gradient"]]
+  - q: "On what task does REALM demonstrate gains over closed-book baselines?"
+    keywords: [["open-domain", "open domain"], ["question answering", "QA"]]
+
+fid:
+  - q: "What is the central technique in this paper for dense retrieval?"
+    keywords: [["approximate nearest neighbor", "ANN", "ANCE"]]
+  - q: "How does ANCE generate hard negatives?"
+    keywords: [["asynchronous", "index refresh", "from index", "global"]]
+  - q: "On what task does ANCE achieve state-of-the-art results?"
+    keywords: [["passage retrieval", "MS MARCO", "open-domain QA"]]
+
+atlas:
+  - q: "What sample-efficiency claim does Atlas make?"
+    keywords: [["few-shot", "few shot"], ["64 examples", "64 shot", "64"]]
+  - q: "What two components are jointly fine-tuned in Atlas?"
+    keywords: [["retriever"], ["language model", "reader", "generator"]]
+  - q: "Which retriever architecture does Atlas use?"
+    keywords: [["Contriever", "dense"]]
+
+self-rag:
+  - q: "What does Self-RAG add to standard retrieval-augmented generation?"
+    keywords: [["self-reflection", "reflect", "critique"]]
+  - q: "What mechanism controls when to retrieve and what to keep?"
+    keywords: [["reflection token", "special token", "retrieve token", "critique token"]]
+  - q: "What benefit does Self-RAG provide over standard RAG?"
+    keywords: [["adaptive retrieval", "selective", "controllable", "factuality", "less retrieval"]]
+
+rag-vs-fine:
+  - q: "What capability does this paper compare retrieval against in long-context LLMs?"
+    keywords: [["long context", "long-context"], ["retrieval"]]
+  - q: "What is the headline finding about combining retrieval with long-context models?"
+    keywords: [["complement", "improve", "even", "outperform"]]
+  - q: "On what benchmark does the paper evaluate?"
+    keywords: [["question answering", "QA", "long-doc QA", "summarization"]]
+
+sentence-bert:
+  - q: "What network architecture does Sentence-BERT use to produce sentence embeddings?"
+    keywords: [["siamese", "Siamese"]]
+  - q: "What pooling strategy does SBERT use to convert BERT outputs into sentence embeddings?"
+    keywords: [["mean pooling", "mean", "MEAN"]]
+  - q: "What downstream similarity task is SBERT primarily designed for?"
+    keywords: [["semantic textual similarity", "STS", "sentence similarity"]]
+
+simcse:
+  - q: "What augmentation does unsupervised SimCSE use to create positive pairs?"
+    keywords: [["dropout"]]
+  - q: "What learning objective does SimCSE optimize?"
+    keywords: [["contrastive", "InfoNCE"]]
+  - q: "How does supervised SimCSE construct positives?"
+    keywords: [["NLI", "entailment", "natural language inference"]]
+
+e5:
+  - q: "What training paradigm does E5 use to learn text embeddings?"
+    keywords: [["weakly-supervised", "weakly supervised"], ["contrastive"]]
+  - q: "Approximately how many text pairs does E5 pre-train on?"
+    keywords: [["1B", "billion", "270M", "CCPairs"]]
+  - q: "On what benchmark family does E5 evaluate retrieval performance?"
+    keywords: [["BEIR", "MTEB"]]
+
+prompt-tuning:
+  - q: "What does this paper learn instead of fine-tuning the full model?"
+    keywords: [["soft prompt", "prompt embedding", "continuous prompt", "prefix"]]
+  - q: "What does the paper find about the effectiveness of prompt tuning as model size grows?"
+    keywords: [["closes the gap", "competitive", "matches", "comparable"]]
+  - q: "How many parameters per task does prompt tuning add, approximately?"
+    keywords: [["task-specific", "task specific", "per task", "tens of thousands", "0.01%"]]
+
+p-tuning-v2:
+  - q: "What does this paper provide a unified view of?"
+    keywords: [["parameter-efficient", "parameter efficient", "PEFT", "transfer learning"]]
+  - q: "What three families of parameter-efficient methods does the paper analyze under one framework?"
+    keywords: [["adapter", "Adapter"], ["prefix", "prompt"], ["LoRA", "low-rank"]]
+  - q: "What design dimension does the unified view identify?"
+    keywords: [["functional form", "insertion", "modified representation", "composition"]]
+
+her:
+  - q: "What does Hindsight Experience Replay relabel in the replay buffer?"
+    keywords: [["goal", "goals"]]
+  - q: "What kind of reward signal does HER address?"
+    keywords: [["sparse", "sparse reward", "binary"]]
+  - q: "In what type of environments is HER demonstrated?"
+    keywords: [["robotic", "manipulation", "Fetch", "push", "pick"]]
+
+sac:
+  - q: "What does Soft Actor-Critic add to the standard RL objective?"
+    keywords: [["entropy", "maximum entropy"]]
+  - q: "What kind of policy does SAC use?"
+    keywords: [["stochastic"]]
+  - q: "Is SAC on-policy or off-policy?"
+    keywords: [["off-policy", "off policy"]]
+
+a3c:
+  - q: "What auxiliary tasks does this paper add to deep RL agents?"
+    keywords: [["unsupervised", "auxiliary"]]
+  - q: "Name two of the auxiliary tasks introduced."
+    keywords: [["pixel control", "reward prediction", "value replay", "feature control"]]
+  - q: "What benefit do the auxiliary tasks provide?"
+    keywords: [["sample efficiency", "data efficiency", "faster", "improve"]]
+
+rainbow:
+  - q: "What variant of Soft Actor-Critic does this paper present?"
+    keywords: [["automatic temperature", "automatically tune", "constrained", "α", "alpha"]]
+  - q: "What does the paper automate compared to the original SAC?"
+    keywords: [["entropy temperature", "temperature", "α", "alpha"]]
+  - q: "On what kind of tasks is the algorithm evaluated?"
+    keywords: [["continuous control", "MuJoCo", "robotic", "locomotion"]]
+
+palm:
+  - q: "What technique does this paper use to reduce activation memory in Transformer training?"
+    keywords: [["selective", "checkpointing", "recomputation"]]
+  - q: "What memory reduction does the paper achieve?"
+    keywords: [["5x", "5×", "5 times", "70%"]]
+  - q: "How does the technique trade memory for compute compared to full recomputation?"
+    keywords: [["less compute", "smaller overhead", "minimal", "90%", "sequence parallelism"]]
+
+elucidating:
+  - q: "What technique does ROME use to edit factual associations in a Transformer LM?"
+    keywords: [["rank-one", "rank one", "weight edit", "MLP"]]
+  - q: "In which Transformer sublayer does the paper localize factual associations?"
+    keywords: [["MLP", "feed-forward", "FFN"]]
+  - q: "What method does the paper use to identify the responsible layers?"
+    keywords: [["causal trace", "causal tracing", "causal mediation"]]
+
+word-bias:
+  - q: "What technique does this paper introduce to remove bias from word embeddings?"
+    keywords: [["debias", "debiasing", "neutralize", "equalize", "subspace"]]
+  - q: "What gender axis does the paper identify in pre-trained embeddings?"
+    keywords: [["he", "she"], ["direction", "axis", "subspace"]]
+  - q: "On what pre-trained word embedding does the paper demonstrate the technique?"
+    keywords: [["word2vec", "Word2Vec", "GloVe"]]
+
+whisper:
+  - q: "How many hours of audio data is Whisper trained on?"
+    keywords: [["680,000", "680K", "680k"]]
+  - q: "What dual capability does Whisper support beyond English transcription?"
+    keywords: [["multilingual"], ["translation", "speech translation"]]
+  - q: "What training paradigm does Whisper use, and what input representation does the encoder consume?"
+    keywords: [["weak supervision"], ["log-mel", "mel spectrogram", "spectrogram"]]

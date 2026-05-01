@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Wayne Enterprises}
+\fancyhead[R]{401(k) Annual Statement}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 401(k) Retirement Plan}\\[0.2em]
+{\large Annual Participant Statement -- Plan Year 2022}
+\end{center}
+
+\vspace{0.5em}\hrule\vspace{1em}
+
+\textbf{Participant:} Isabella Brown \\
+\textbf{Social Security Number:} XXX-XX-8907 \\
+\textbf{Date of Birth:} 1982-11-12 \\
+\textbf{Statement Period:} January 1, 2022 -- December 31, 2022
+
+\section*{Plan Information}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+Plan Sponsor / Employer & Wayne Enterprises \\
+Plan ID & FHYM4L \\
+Vesting Status & 75\% \\
+\bottomrule
+\end{tabular}
+
+\section*{Account Activity}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Activity} & \textbf{Amount (USD)} \\
+\midrule
+Beginning Balance & \$198,338.18 \\
+Employee Pre-Tax Contributions & \$6,816.60 \\
+Employer Match & \$5,798.32 \\
+Investment Earnings (Loss) & \$33,951.32 \\
+Distributions / Withdrawals & --- \\
+Loans Outstanding & --- \\
+\midrule
+\textbf{Ending Balance} & \textbf{\$244,904.42} \\
+\bottomrule
+\end{tabular}
+
+\section*{Notes}
+No special adjustments applied to this account during the plan year.
+
+\vspace{1em}
+\small\textit{The IRS elective deferral limit for plan year 2022 is \$20,500. Participants age 50 or older may make additional catch-up contributions of up to \$6,500.}
+
+\end{document}

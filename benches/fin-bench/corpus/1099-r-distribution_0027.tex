@@ -1,0 +1,64 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.5cm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Form 1099-R}
+\fancyhead[R]{Tax Year 2025}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Form 1099-R}\\[0.1em]
+{\large Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans, IRAs, etc.}\\[0.1em]
+{}
+\end{center}
+
+\vspace{0.4em}\hrule\vspace{0.8em}
+
+\begin{tabular}{@{}p{8cm}p{8cm}@{}}
+\toprule
+\textbf{PAYER'S Name, Address, ZIP} & \textbf{RECIPIENT'S Name, Address, ZIP} \\
+Fidelity Investments & Olivia Miller \\
+3277 Market St, Boston, MA 02336 & 7720 Oak Ave, IL 39024 \\
+\midrule
+\textbf{PAYER'S TIN:} 99-6671564 & \textbf{RECIPIENT'S TIN:} XXX-XX-9076 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+\textbf{Account Number:} XZMAS6EN5M
+
+\section*{Reportable Amounts}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Box} & \textbf{Amount (USD)} \\
+\midrule
+1.\ Gross Distribution & \$41,223.25 \\
+2a.\ Taxable Amount & \$26,531.42 \\
+4.\ Federal Income Tax Withheld & \$4,136.23 \\
+5.\ Employee Contributions / Designated Roth & \$11,086.70 \\
+7.\ Distribution Code(s) & 4 \\
+14.\ State Tax Withheld & \$1,029.53 \\
+15.\ State / Payer's State No. & IL/97201 \\
+16.\ State Distribution & \$26,531.42 \\
+\bottomrule
+\end{tabular}
+
+\section*{Notes}
+Normal distribution. Federal and state withholding applied per recipient W-4P.
+
+\vspace{1em}
+\small\textit{Distribution code 7 indicates a normal distribution. Code G indicates a direct rollover. See IRS instructions for 1099-R for full code definitions.}
+
+\end{document}

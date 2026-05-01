@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0067",
+  "template": "pension-annual-statement",
+  "jurisdiction": "uk",
+  "variant": "formatted_pounds",
+  "ground_truth": {
+    "member_name": "Isla Taylor",
+    "ni_number": "BL508004D",
+    "plan_year": 2022,
+    "scheme_name": "Aviva Workplace Pension",
+    "provider_name": "Vanguard UK",
+    "member_ref": "UAMT2G4U",
+    "retirement_age": 60,
+    "employee_contrib_gbp": 1927.65,
+    "employer_contrib_gbp": 4487.42,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 6415.07,
+    "opening_pot_gbp": 91439.66,
+    "growth_gbp": -2942.68,
+    "charges_gbp": 158.31,
+    "closing_pot_gbp": 94753.74,
+    "projected_pot_gbp": 319617.01
+  }
+}

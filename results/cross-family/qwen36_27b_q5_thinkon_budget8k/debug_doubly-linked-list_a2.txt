@@ -1,0 +1,158 @@
+```rust
+// FILE: src/lib.rs
+mod pre_implemented;
+
+use std::marker::PhantomData;
+use std::ptr;
+
+/// A node in the doubly linked list.
+/// 
+/// # Safety
+/// This struct is used internally. The pointers `next` and `prev` must always
+/// point to valid `Node<T>` allocations or be null.
+struct Node<T> {
+    data: T,
+    next: *mut Node<T>,
+    prev: *mut Node<T>,
+}
+
+/// A doubly linked list.
+/// 
+/// # Safety
+/// The list maintains the following invariants:
+/// 1. `head` and `tail` are either null or point to valid `Node<T>` allocations.
+/// 2. If `len == 0`, `head` and `tail` are null.
+/// 3. If `len > 0`, `head` points to the first node, `tail` points to the last node.
+/// 4. For any node `n` reachable from `head` via `next` pointers:
+///    - `n.next` is either null (if `n` is `tail`) or points to a valid node.
+///    - `n.prev` is either null (if `n` is `head`) or points to a valid node.
+///    - The `prev` pointer of `n.next` points back to `n`.
+///    - The `next` pointer of `n.prev` points back to `n`.
+/// 5. No cycles exist in the list structure.
+/// 6. Memory is managed via `Box::into_raw` and `Box::from_raw`.
+pub struct LinkedList<T> {
+    head: *mut Node<T>,
+    tail: *mut Node<T>,
+    len: usize,
+    _marker: PhantomData<T>,
+}
+
+/// A cursor for efficient mutation of the list.
+/// 
+/// # Safety
+/// The cursor holds a mutable reference to the list, ensuring exclusive access
+/// to the list's structure while the cursor is active. The `current` pointer
+/// is either null (if the list is empty) or points to a valid node within the list.
+pub struct Cursor<'a, T> {
+    list: &'a mut LinkedList<T>,
+    current: *mut Node<T>,
+}
+
+/// An iterator over the list.
+/// 
+/// # Safety
+/// The iterator holds a raw pointer to the current node. It is safe to dereference
+/// as long as the list is not modified concurrently (guaranteed by the borrow of the list).
+pub struct Iter<'a, T> {
+    current: *const Node<T>,
+    _marker: PhantomData<&'a T>,
+}
+
+impl<T> LinkedList<T> {
+    /// Creates a new, empty linked list.
+    pub fn new() -> Self {
+        LinkedList {
+            head: ptr::null_mut(),
+            tail: ptr::null_mut(),
+            len: 0,
+            _marker: PhantomData,
+        }
+    }
+
+    /// Returns true if the list is empty.
+    pub fn is_empty(&self) -> bool {
+        self.len == 0
+    }
+
+    /// Returns the number of elements in the list.
+    pub fn len(&self) -> usize {
+        self.len
+    }
+
+    /// Returns a cursor positioned on the front element.
+    /// If the list is empty, the cursor's current position is null.
+    pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+        // Read the pointer before borrowing `self` mutably to avoid borrow checker conflicts.
+        let current = self.head;
+        Cursor {
+            list: self,
+            current,
+        }
+    }
+
+    /// Returns a cursor positioned on the back element.
+    /// If the list is empty, the cursor's current position is null.
+    pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+        // Read the pointer before borrowing `self` mutably to avoid borrow checker conflicts.
+        let current = self.tail;
+        Cursor {
+            list: self,
+            current,
+        }
+    }
+
+    /// Returns an iterator that moves from front to back.
+    pub fn iter(&self) -> Iter<'_, T> {
+        Iter {
+            current: self.head as *const Node<T>,
+            _marker: PhantomData,
+        }
+    }
+}
+
+impl<T> Cursor<'_, T> {
+    /// Takes a mutable reference to the current element.
+    /// Returns None if the cursor is not positioned on a valid element (i.e., list is empty).
+    pub fn peek_mut(&mut self) -> Option<&mut T> {
+        if self.current.is_null() {
+            None
+        } else {
+            // Safety: `current` is guaranteed to point to a valid node if not null.
+            // We are returning a mutable reference to the data inside the node.
+            // Since `Cursor` holds `&mut LinkedList`, we have exclusive access to the list,
+            // so returning `&mut T` is safe.
+            unsafe { Some(&mut (*self.current).data) }
+        }
+    }
+
+    /// Moves one position forward (towards the back) and returns a reference to the new position.
+    /// Returns None if there is no next element.
+    #[allow(clippy::should_implement_trait)]
+    pub fn next(&mut self) -> Option<&mut T> {
+        if self.current.is_null() {
+            return None;
+        }
+        
+        // Safety: `current` is valid.
+        let next_ptr = unsafe { (*self.current).next };
+        
+        if next_ptr.is_null() {
+            None
+        } else {
+            self.current = next_ptr;
+            // Safety: `next_ptr` is guaranteed to be a valid node pointer.
+            unsafe { Some(&mut (*self.current).data) }
+        }
+    }
+
+    /// Moves one position backward (towards the front) and returns a reference to the new position.
+    /// Returns None if there is no previous element.
+    pub fn prev(&mut self) -> Option<&mut T> {
+        if self.current.is_null() {
+            return None;
+        }
+
+        // Safety: `current` is valid.
+        let prev_ptr = unsafe { (*self.current).prev };
+
+        if

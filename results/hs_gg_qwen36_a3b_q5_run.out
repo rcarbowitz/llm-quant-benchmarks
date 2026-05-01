@@ -1,0 +1,223 @@
+[1/200] gold=D pred=D OK 6.4s
+[2/200] gold=D pred=D OK 7.5s
+[3/200] gold=A pred=A OK 5.9s
+[4/200] gold=B pred=B OK 2.4s
+[5/200] gold=C pred=C OK 3.2s
+[6/200] gold=A pred=A OK 6.8s
+[7/200] gold=B pred=B OK 5.8s
+[8/200] gold=A pred=A OK 2.6s
+[9/200] gold=A pred=A OK 4.5s
+[10/200] gold=B pred=B OK 3.3s
+[11/200] gold=A pred=A OK 6.0s
+[12/200] gold=B pred=B OK 11.2s
+[13/200] gold=B pred=B OK 1.9s
+[14/200] gold=A pred=A OK 2.1s
+[15/200] gold=B pred=B OK 6.0s
+[16/200] gold=D pred=D OK 5.7s
+[17/200] gold=A pred=A OK 3.6s
+[18/200] gold=A pred=A OK 3.4s
+[19/200] gold=C pred=C OK 2.2s
+[20/200] gold=B pred=B OK 6.3s
+[21/200] gold=C pred=C OK 4.5s
+[22/200] gold=B pred=B OK 4.7s
+[23/200] gold=C pred=C OK 5.4s
+[24/200] gold=B pred=B OK 9.9s
+[25/200] gold=C pred=C OK 1.9s
+[26/200] gold=C pred=C OK 2.3s
+[27/200] gold=C pred=C OK 5.1s
+[28/200] gold=C pred=C OK 4.4s
+[29/200] gold=A pred=A OK 9.2s
+[30/200] gold=B pred=B OK 4.0s
+[31/200] gold=A pred=A OK 5.9s
+[32/200] gold=B pred=A NO 6.3s
+[33/200] gold=B pred=B OK 3.8s
+[34/200] gold=A pred=A OK 4.6s
+[35/200] gold=D pred=D OK 6.2s
+[36/200] gold=D pred=D OK 2.6s
+[37/200] gold=A pred=A OK 1.9s
+[38/200] gold=D pred=D OK 5.0s
+[39/200] gold=D pred=D OK 5.4s
+[40/200] gold=C pred=C OK 2.6s
+[41/200] gold=B pred=B OK 3.2s
+[42/200] gold=D pred=D OK 8.2s
+[43/200] gold=D pred=D OK 8.0s
+[44/200] gold=A pred=A OK 7.0s
+[45/200] gold=C pred=C OK 9.1s
+[46/200] gold=B pred=B OK 1.9s
+[47/200] gold=B pred=B OK 3.8s
+[48/200] gold=C pred=C OK 5.8s
+[49/200] gold=C pred=C OK 2.9s
+[50/200] gold=C pred=C OK 4.8s
+[51/200] gold=D pred=D OK 3.5s
+[52/200] gold=C pred=C OK 6.2s
+[53/200] gold=B pred=B OK 2.4s
+[54/200] gold=D pred=D OK 2.8s
+[55/200] gold=C pred=C OK 2.7s
+[56/200] gold=B pred=B OK 6.1s
+[57/200] gold=C pred=C OK 6.7s
+[58/200] gold=A pred=A OK 4.5s
+[59/200] gold=C pred=C OK 4.8s
+[60/200] gold=A pred=A OK 5.0s
+[61/200] gold=B pred=B OK 3.0s
+[62/200] gold=D pred=D OK 4.9s
+[63/200] gold=B pred=B OK 2.9s
+[64/200] gold=C pred=C OK 6.0s
+[65/200] gold=D pred=D OK 5.4s
+[66/200] gold=B pred=B OK 2.4s
+[67/200] gold=B pred=B OK 5.5s
+[68/200] gold=C pred=C OK 6.9s
+[69/200] gold=D pred=D OK 10.5s
+[70/200] gold=A pred=A OK 4.4s
+[71/200] gold=C pred=C OK 2.3s
+[72/200] gold=A pred=A OK 4.2s
+[73/200] gold=C pred=C OK 5.9s
+[74/200] gold=D pred=D OK 6.3s
+[75/200] gold=C pred=C OK 3.6s
+[76/200] gold=D pred=D OK 5.3s
+[77/200] gold=A pred=A OK 4.5s
+[78/200] gold=A pred=A OK 6.2s
+[79/200] gold=C pred=C OK 3.9s
+[80/200] gold=A pred=A OK 4.4s
+[81/200] gold=D pred=D OK 6.6s
+[82/200] gold=C pred=C OK 2.8s
+[83/200] gold=C pred=C OK 2.8s
+[84/200] gold=C pred=D NO 6.0s
+[85/200] gold=A pred=A OK 6.6s
+[86/200] gold=B pred=B OK 3.2s
+[87/200] gold=B pred=B OK 5.3s
+[88/200] gold=D pred=D OK 3.3s
+[89/200] gold=C pred=C OK 4.2s
+[90/200] gold=D pred=D OK 3.8s
+[91/200] gold=B pred=B OK 9.3s
+[92/200] gold=C pred=C OK 2.8s
+[93/200] gold=D pred=D OK 5.1s
+[94/200] gold=D pred=D OK 6.6s
+[95/200] gold=D pred=D OK 6.2s
+[96/200] gold=B pred=B OK 5.1s
+[97/200] gold=D pred=D OK 7.4s
+[98/200] gold=B pred=B OK 4.0s
+[99/200] gold=D pred=D OK 6.0s
+[100/200] gold=A pred=A OK 5.1s
+[101/200] gold=A pred=A OK 2.3s
+[102/200] gold=B pred=B OK 3.9s
+[103/200] gold=C pred=C OK 4.3s
+[104/200] gold=B pred=B OK 1.5s
+[105/200] gold=D pred=D OK 5.6s
+[106/200] gold=C pred=C OK 5.2s
+[107/200] gold=B pred=B OK 7.0s
+[108/200] gold=A pred=A OK 6.4s
+[109/200] gold=D pred=D OK 2.6s
+[110/200] gold=D pred=D OK 5.8s
+[111/200] gold=A pred=A OK 2.9s
+[112/200] gold=C pred=C OK 10.4s
+[113/200] gold=C pred=C OK 4.7s
+[114/200] gold=C pred=C OK 3.0s
+[115/200] gold=D pred=D OK 5.6s
+[116/200] gold=B pred=B OK 5.8s
+[117/200] gold=A pred=A OK 5.6s
+[118/200] gold=A pred=A OK 2.8s
+[119/200] gold=A pred=A OK 1.7s
+[120/200] gold=D pred=D OK 3.4s
+[121/200] gold=A pred=A OK 4.6s
+[122/200] gold=A pred=A OK 5.6s
+[123/200] gold=D pred=D OK 5.1s
+[124/200] gold=A pred=A OK 2.9s
+[125/200] gold=B pred=B OK 6.0s
+[126/200] gold=D pred=D OK 2.9s
+[127/200] gold=A pred=A OK 5.7s
+[128/200] gold=A pred=A OK 8.3s
+[129/200] gold=D pred=D OK 6.1s
+[130/200] gold=B pred=B OK 4.6s
+[131/200] gold=B pred=B OK 3.0s
+[132/200] gold=B pred=B OK 7.4s
+[133/200] gold=D pred=D OK 6.1s
+[134/200] gold=B pred=B OK 2.1s
+[135/200] gold=A pred=A OK 6.8s
+[136/200] gold=B pred=B OK 2.8s
+[137/200] gold=C pred=C OK 7.8s
+[138/200] gold=C pred=C OK 3.0s
+[139/200] gold=D pred=D OK 11.5s
+[140/200] gold=D pred=D OK 6.8s
+[141/200] gold=B pred=B OK 3.3s
+[142/200] gold=C pred=C OK 6.2s
+[143/200] gold=C pred=C OK 2.9s
+[144/200] gold=B pred=B OK 3.9s
+[145/200] gold=C pred=C OK 6.0s
+[146/200] gold=A pred=A OK 4.5s
+[147/200] gold=C pred=C OK 5.0s
+[148/200] gold=A pred=A OK 5.0s
+[149/200] gold=B pred=B OK 4.7s
+[150/200] gold=C pred=C OK 7.8s
+[151/200] gold=A pred=A OK 5.8s
+[152/200] gold=B pred=B OK 6.5s
+[153/200] gold=C pred=C OK 2.5s
+[154/200] gold=D pred=D OK 5.0s
+[155/200] gold=A pred=A OK 4.4s
+[156/200] gold=B pred=B OK 5.1s
+[157/200] gold=D pred=D OK 5.9s
+[158/200] gold=D pred=D OK 7.3s
+[159/200] gold=C pred=C OK 4.9s
+[160/200] gold=A pred=A OK 6.7s
+[161/200] gold=D pred=D OK 2.6s
+[162/200] gold=C pred=C OK 6.9s
+[163/200] gold=C pred=A NO 8.4s
+[164/200] gold=B pred=B OK 5.1s
+[165/200] gold=D pred=D OK 6.3s
+[166/200] gold=C pred=A NO 7.5s
+[167/200] gold=D pred=D OK 4.7s
+[168/200] gold=B pred=B OK 6.5s
+[169/200] gold=B pred=B OK 5.1s
+[170/200] gold=B pred=B OK 5.0s
+[171/200] gold=C pred=C OK 6.8s
+[172/200] gold=A pred=A OK 6.7s
+[173/200] gold=B pred=B OK 6.3s
+[174/200] gold=C pred=C OK 5.4s
+[175/200] gold=A pred=A OK 5.6s
+[176/200] gold=A pred=A OK 7.9s
+[177/200] gold=A pred=A OK 2.7s
+[178/200] gold=B pred=B OK 5.1s
+[179/200] gold=B pred=B OK 5.5s
+[180/200] gold=C pred=C OK 4.8s
+[181/200] gold=D pred=D OK 4.2s
+[182/200] gold=C pred=C OK 6.6s
+[183/200] gold=B pred=B OK 6.5s
+[184/200] gold=B pred=B OK 3.4s
+[185/200] gold=C pred=C OK 5.2s
+[186/200] gold=C pred=C OK 5.5s
+[187/200] gold=B pred=B OK 6.3s
+[188/200] gold=D pred=D OK 5.9s
+[189/200] gold=D pred=D OK 3.7s
+[190/200] gold=C pred=C OK 5.0s
+[191/200] gold=D pred=D OK 3.0s
+[192/200] gold=A pred=A OK 7.7s
+[193/200] gold=A pred=D NO 6.8s
+[194/200] gold=B pred=B OK 7.8s
+[195/200] gold=C pred=C OK 2.2s
+[196/200] gold=A pred=A OK 4.2s
+[197/200] gold=C pred=C OK 5.7s
+[198/200] gold=C pred=C OK 2.3s
+[199/200] gold=D pred=D OK 4.7s
+[200/200] gold=D pred=D OK 5.3s
+
+{
+  "tag": "qwen36_a3b_q5_gg",
+  "tasks": 200,
+  "correct": 195,
+  "accuracy": 0.975,
+  "ci95": [
+    0.9533621858774968,
+    0.9966378141225032
+  ],
+  "parsed": 200,
+  "parse_rate": 1.0,
+  "by_letter_predicted": {
+    "A": 48,
+    "B": 51,
+    "C": 52,
+    "D": 49
+  },
+  "elapsed_seconds": 1012.4,
+  "seed": 1337,
+  "server": "http://127.0.0.1:8080",
+  "hs_file": "hellaswag_val_full.txt"
+}

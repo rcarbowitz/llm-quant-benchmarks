@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0069",
+  "template": "1099-r-distribution",
+  "jurisdiction": "us",
+  "variant": "standard",
+  "ground_truth": {
+    "recipient_name": "Liam Jones",
+    "ssn_last4": "6480",
+    "payer_name": "Vanguard Group",
+    "payer_tin": "43-9237729",
+    "account_number": "U34HJ6DN94",
+    "tax_year": 2022,
+    "gross_distribution_usd": 65944.8,
+    "taxable_amount_usd": 65894.3,
+    "federal_withheld_usd": 15239.37,
+    "employee_contrib_usd": null,
+    "distribution_code": "4",
+    "state_withheld_usd": 1525.74,
+    "state_code": "IL",
+    "corrected": false
+  }
+}

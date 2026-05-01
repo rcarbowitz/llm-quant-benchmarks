@@ -1,0 +1,91 @@
+template: pension-annual-statement
+jurisdiction: uk
+description: UK workplace pension annual statement
+fields:
+  member_name:
+    type: string
+    score: exact_normalized
+  ni_number:
+    type: string
+    score: exact
+    pattern: "^[A-Z]{2}\\d{6}[A-D]$"
+  plan_year:
+    type: integer
+    score: numeric_exact
+    min: 2020
+    max: 2030
+  scheme_name:
+    type: string
+    score: exact_normalized
+  provider_name:
+    type: string
+    score: exact_normalized
+  member_ref:
+    type: string
+    score: exact
+  retirement_age:
+    type: integer
+    score: numeric_exact
+    min: 55
+    max: 75
+  employee_contrib_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 60000
+  employer_contrib_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 60000
+  salary_sacrifice_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 60000
+    nullable: true
+  total_contrib_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 200000
+  opening_pot_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 2000000
+  growth_gbp:
+    type: number
+    score: numeric_tolerance
+    tolerance_pct: 0.1
+    min: -200000
+    max: 500000
+  charges_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 5000
+  closing_pot_gbp:
+    type: number
+    score: numeric_exact
+  projected_pot_gbp:
+    type: number
+    score: numeric_tolerance
+    tolerance_pct: 0.05
+
+variants:
+  - id: standard
+    description: Employee + employer contributions, no salary sacrifice line
+    weight: 0.35
+  - id: salary_sacrifice
+    description: Includes a third contribution line for salary sacrifice; total includes it
+    weight: 0.2
+  - id: employer_zero
+    description: Employer contributions are zero; tests whether model emits 0 vs null
+    weight: 0.15
+  - id: mid_year_join
+    description: Member joined mid-year; opening pot is 0 and statement period is partial
+    weight: 0.15
+  - id: formatted_pounds
+    description: Amounts include thousand separators (e.g. "\textsterling15,000.00")
+    weight: 0.15

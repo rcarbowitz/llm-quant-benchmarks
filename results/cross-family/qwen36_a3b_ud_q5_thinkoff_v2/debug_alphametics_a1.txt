@@ -1,0 +1,166 @@
+// FILE: src/lib.rs
+use std::collections::{HashMap, HashSet};
+
+pub fn solve(input: &str) -> Option<HashMap<char, u8>> {
+    // Parse the input to extract words and determine which side they are on
+    let (left_words, right_word) = parse_input(input)?;
+    
+    // Collect all unique letters
+    let mut all_letters: Vec<char> = Vec::new();
+    let mut letter_set: HashSet<char> = HashSet::new();
+    
+    for word in &left_words {
+        for c in word.chars() {
+            if letter_set.insert(c) {
+                all_letters.push(c);
+            }
+        }
+    }
+    for c in right_word.chars() {
+        if letter_set.insert(c) {
+            all_letters.push(c);
+        }
+    }
+    
+    let n = all_letters.len();
+    
+    // Check if we have too many letters (more than 10 digits)
+    if n > 10 {
+        return None;
+    }
+    
+    // Determine which letters cannot be zero (leading letters of multi-digit words)
+    let mut non_zero_letters: HashSet<char> = HashSet::new();
+    for word in &left_words {
+        if word.len() > 1 {
+            non_zero_letters.insert(word.chars().next().unwrap());
+        }
+    }
+    if right_word.len() > 1 {
+        non_zero_letters.insert(right_word.chars().next().unwrap());
+    }
+    
+    // Build coefficient map for each letter
+    // The equation is: sum(left_words) = right_word
+    // Which means: sum(left_words) - right_word = 0
+    // For each letter, we compute its coefficient in this equation
+    
+    let mut coefficients: HashMap<char, i64> = HashMap::new();
+    
+    for word in &left_words {
+        let multiplier: i64 = 1;
+        let len = word.len();
+        for (i, c) in word.chars().enumerate() {
+            let power = len - 1 - i;
+            let coeff = multiplier * 10i64.pow(power as u32);
+            *coefficients.entry(c).or_insert(0) += coeff;
+        }
+    }
+    
+    let multiplier: i64 = -1;
+    let len = right_word.len();
+    for (i, c) in right_word.chars().enumerate() {
+        let power = len - 1 - i;
+        let coeff = multiplier * 10i64.pow(power as u32);
+        *coefficients.entry(c).or_insert(0) += coeff;
+    }
+    
+    // Now we need to assign digits 0-9 to letters such that:
+    // sum(coefficients[letter] * digit[letter]) == 0
+    // All digits are distinct
+    // Leading letters of multi-digit words are not zero
+    
+    let mut assignment: HashMap<char, u8> = HashMap::new();
+    let mut used_digits: [bool; 10] = [false; 10];
+    
+    // Sort letters for consistent ordering (optional but helps with debugging)
+    let mut sorted_letters: Vec<char> = all_letters.clone();
+    sorted_letters.sort();
+    
+    // Use backtracking to find a valid assignment
+    if backtrack(0, &sorted_letters, &coefficients, &non_zero_letters, &mut assignment, &mut used_digits) {
+        Some(assignment)
+    } else {
+        None
+    }
+}
+
+fn backtrack(
+    idx: usize,
+    letters: &[char],
+    coefficients: &HashMap<char, i64>,
+    non_zero_letters: &HashSet<char>,
+    assignment: &mut HashMap<char, u8>,
+    used_digits: &mut [bool; 10],
+) -> bool {
+    if idx == letters.len() {
+        // Check if the assignment is valid
+        let mut sum: i64 = 0;
+        for &letter in letters {
+            let digit = assignment[&letter] as i64;
+            let coeff = coefficients[&letter];
+            sum += coeff * digit;
+        }
+        sum == 0
+    } else {
+        let letter = letters[idx];
+        for digit in 0..=9 {
+            // Leading letters of multi-digit words cannot be zero
+            if digit == 0 && non_zero_letters.contains(&letter) {
+                continue;
+            }
+            if used_digits[digit] {
+                continue;
+            }
+            
+            used_digits[digit] = true;
+            assignment.insert(letter, digit as u8);
+            
+            if backtrack(idx + 1, letters, coefficients, non_zero_letters, assignment, used_digits) {
+                return true;
+            }
+            
+            assignment.remove(&letter);
+            used_digits[digit] = false;
+        }
+        false
+    }
+}
+
+fn parse_input(input: &str) -> Option<(Vec<String>, String)> {
+    // Parse input like "SEND + MORE == MONEY" or "A == A"
+    let input = input.trim();
+    
+    // Split by "==" to get left and right sides
+    let parts: Vec<&str> = input.split("==").collect();
+    if parts.len() != 2 {
+        return None;
+    }
+    
+    let left_side = parts[0].trim();
+    let right_side = parts[1].trim();
+    
+    // Parse left side: words separated by " + "
+    let left_words: Vec<String> = left_side
+        .split("+")
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .collect();
+    
+    if left_words.is_empty() {
+        return None;
+    }
+    
+    let right_word = right_side.to_string();
+    if right_word.is_empty() {
+        return None;
+    }
+    
+    Some((left_words, right_word))
+}
+
+// FILE: Cargo.toml
+[package]
+edition = "2021"
+name = "alphametics"
+version = "1.3.0"

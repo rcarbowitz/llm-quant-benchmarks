@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0066",
+  "template": "pension-annual-statement",
+  "jurisdiction": "uk",
+  "variant": "salary_sacrifice",
+  "ground_truth": {
+    "member_name": "Ava Khan",
+    "ni_number": "ZG405326A",
+    "plan_year": 2022,
+    "scheme_name": "Aviva Workplace Pension",
+    "provider_name": "Hargreaves Lansdown",
+    "member_ref": "9X35EZHF",
+    "retirement_age": 60,
+    "employee_contrib_gbp": 3181.89,
+    "employer_contrib_gbp": 1081.11,
+    "salary_sacrifice_gbp": 7446.2,
+    "total_contrib_gbp": 11709.2,
+    "opening_pot_gbp": 112911.28,
+    "growth_gbp": 7195.03,
+    "charges_gbp": 125.95,
+    "closing_pot_gbp": 131689.56,
+    "projected_pot_gbp": 180226.26
+  }
+}

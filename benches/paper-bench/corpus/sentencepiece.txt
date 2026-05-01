@@ -1,0 +1,1235 @@
+                                         Under review as a conference paper at ICLR 2019
+
+
+
+
+                                         T HREE M ECHANISMS OF
+                                         W EIGHT D ECAY R EGULARIZATION
+                                          Guodong Zhang, Chaoqi Wang, Bowen Xu, Roger Grosse
+                                          University of Toronto, Vector Institute
+                                          {gdzhang, cqwang, bowenxu, rgrosse}@cs.toronto.edu
+
+
+
+                                                                                     A BSTRACT
+arXiv:1810.12281v1 [cs.LG] 29 Oct 2018
+
+
+
+
+                                                  Weight decay is one of the standard tricks in the neural network toolbox, but the
+                                                  reasons for its regularization effect are poorly understood, and recent results have
+                                                  cast doubt on the traditional interpretation in terms of L2 regularization. Literal
+                                                  weight decay has been shown to outperform L2 regularization for optimizers for
+                                                  which they differ. We empirically investigate weight decay for three optimization
+                                                  algorithms (SGD, Adam, and K-FAC) and a variety of network architectures. We
+                                                  identify three distinct mechanisms by which weight decay exerts a regularization
+                                                  effect, depending on the particular optimization algorithm and architecture: (1)
+                                                  increasing the effective learning rate, (2) approximately regularizing the input-
+                                                  output Jacobian norm, and (3) reducing the effective damping coefficient for
+                                                  second-order optimization. Our results provide insight into how to improve the
+                                                  regularization of neural networks.
+
+
+                                         1    I NTRODUCTION
+                                         Weight decay has long been a standard trick to improve the generalization performance of neural
+                                         networks (Krogh & Hertz, 1992; Bos & Chug, 1996) by encouraging the weights to be small in
+                                         magnitude. It is widely interpreted as a form of L2 regularization because it can be derived from the
+                                         gradient of the L2 norm of the weights in the gradient descent setting. However, several findings cast
+                                         doubt on this interpretation:
+                                              • Weight decay has sometimes been observed to improve training accuracy, not just generaliza-
+                                                tion performance (e.g. Krizhevsky et al. (2012)).
+                                              • Loshchilov & Hutter (2017) found that when using Adam (Kingma & Ba, 2014) as the
+                                                optimizer, literally applying weight decay (i.e. scaling the weights by a factor less than 1 in
+                                                each iteration) enabled far better generalization than adding an L2 regularizer to the training
+                                                objective.
+                                              • Weight decay is widely used in networks with Batch Normalization (BN) (Ioffe & Szegedy,
+                                                2015). In principle, weight decay regularization should have no effect in this case, since one
+                                                can scale the weights by a small factor without changing the network’s predictions. Hence, it
+                                                does not meaningfully constrain the network’s capacity.
+                                         The effect of weight decay remains poorly understood, and we lack clear guidelines for which tasks
+                                         and architectures it is likely to help or hurt. A better understanding of the role of weight decay would
+                                         help us design more efficient and robust neural network architectures.
+                                         In order to better understand the effect of weight decay, we experimented with both weight decay
+                                         and L2 regularization applied to image classifiers using three different optimization algorithms:
+                                         SGD, Adam, and Kronecker-Factored Approximate Curvature (K-FAC) (Martens & Grosse, 2015).
+                                         Consistent with the observations of Loshchilov & Hutter (2017), we found that weight decay
+                                         consistently outperformed L2 regularization in cases where they differ. Weight decay gave an
+                                         especially strong performance boost to the K-FAC optimizer, and closed most of the generalization
+                                         gaps between first- and second-order optimizers, as well as between small and large batches. We
+                                         then investigated the reasons for weight decay’s performance boost. Surprisingly, we identified three
+                                         distinct mechanisms by which weight decay has a regularizing effect, depending on the particular
+                                         algorithm and architecture:
+
+
+                                                                                            1
+Under review as a conference paper at ICLR 2019
+
+
+                                                                   L2            Baseline          Weight Decay
+                  CIFAR10-ResNet32                 CIFAR10-ResNet32 (BN+Aug)                   CIFAR100-VGG16 (BN+Aug)                   CIFAR100-ResNet32 (BN+Aug)
+
+KFAC-G
+
+
+KFAC-F
+
+
+ ADAM
+
+
+    SGD
+
+           0.84     0.86     0.88    0.90   0.92       0.93        0.94   0.95          0.60        0.65              0.70   0.75 0.72        0.74         0.76   0.78
+                      accuracy                                accuracy                                     accuracy                                  accuracy
+
+
+Figure 1: Comparison of test accuracy of the networks trained with different optimizers on both CIFAR10
+and CIFAR100. We compare Weight Decay regularization to L2 regularization and the Baseline (which used
+neither). Here, BN+Aug denotes the use of BN and data augmentation. K-FAC-G and K-FAC-F denote K-FAC
+using Gauss-Newton and Fisher matrices as the preconditioner, respectively. The results suggest that weight
+decay leads to improved performance across different optimizers and settings.
+      1. In our experiments with first-order optimization methods (SGD and Adam) on networks with
+         BN, we found that it acts by way of the effective learning rate. Specifically, weight decay
+         reduces the scale of the weights, increasing the effective learning rate, thereby increasing
+         the regularization effect of gradient noise (Neelakantan et al., 2015; Keskar et al., 2016). As
+         evidence, we found that almost all of the regularization effect of weight decay was due to
+         applying it to layers with BN (for which weight decay is meaningless). Furthermore, when we
+         computed the effective learning rate for the network with weight decay, and applied the same
+         effective learning rate to a network without weight decay, this captured the full regularization
+         effect.
+      2. We show that when K-FAC is applied to a linear network using the Gauss-Newton metric
+         (K-FAC-G), weight decay is equivalent to regularizing the squared Frobenius norm of the
+         input-output Jacobian (which was shown by Novak et al. (2018) to improve generalization).
+         Empirically, we found that even for (nonlinear) classification networks, the Gauss-Newton
+         norm (which K-FAC with weight decay is implicitly regularizing) is highly correlated with the
+         Jacobian norm, and that K-FAC with weight decay significantly reduces the Jacobian norm.
+      3. Because the idealized, undamped version of K-FAC is invariant to affine reparameterizations,
+         the implicit learning rate effect described above should not apply. However, in practice the
+         approximate curvature matrix is damped by adding a multiple of the identity matrix, and
+         this damping is not scale-invariant. We show that without weight decay, the weights grow
+         large, causing the effective damping term to increase. If the effective damping term grows
+         large enough to dominate the curvature term, it effectively turns K-FAC into a first-order
+         optimizer. Weight decay keeps the effective damping term small, enabling K-FAC to retain its
+         second-order properties, and hence improving generalization.
+
+Hence, we have identified three distinct mechanisms by which weight decay improves generalization,
+depending on the optimization algorithm and network architecture. Our results underscore the
+subtlety and complexity of neural network training: the final performance numbers obscure a variety
+of complex interactions between phenomena. While more analysis and experimentation is needed to
+understand how broadly each of our three mechanisms applies (and to find additional mechanisms!),
+our work provides a starting point for understanding practical regularization effects in neural network
+training.
+
+2         P RELIMINARIES
+Supervised learning. Given a training set S consisting of training pairs {x, y}, and a neural network
+fθ (x) with parameters θ (including weights and biases), our goal isPto minimize the emprical risk
+expressed as an average of a loss ` over the training set: L(θ) ≡ N1 (x,y)∼S ` (y, fθ (x)).
+Stochastic Gradient Descent. To minimize the empirical risk L(θ), stochastic gradient descent
+(SGD) is used extensively in deep learning community. Typically, gradient descent methods can
+be derived from the framework of steepest descent with respect to standard Euclidean metric in
+parameter space. Specifically, gradient descent minimizes the following surrogate objective in each
+iteration:
+                           h(θ) = ∆θ > ∇θ L(θ) + 1/ηD(θ, θ + ∆θ),                                (1)
+where the distance (or dissimilarity) function D(θ, θ + ∆θ) is chosen as 12 k∆θk22 . In this case,
+solving equation 1 yields ∆θ = −η∇θ L(θ), where η is the learning rate.
+
+
+                                                                                  2
+Under review as a conference paper at ICLR 2019
+
+
+
+
+Natural gradient. Though popular, gradient descent methods often struggle to navigate “valleys” in
+the loss surface with ill-conditioned curvature (Martens, 2010). Natural gradient descent, as a variant
+of second-order methods (Martens, 2014), is able to make more progress per iteration by taking into
+account the curvature information. One way to motivate natural gradient descent is to show that it
+can be derived by adapting steepest descent formulation, much like gradient descnet, except using an
+alternative local distance. The distance function which leads to natural gradient is the KL divergence
+on the model’s predictive distribution DKL (pθ k pθ+∆θ ) ≈ 12 ∆θ > F∆θ, where F(θ) is the Fisher
+information matrix1 (Amari, 1998):
+                             F = E ∇θ log p(y|x, θ)∇θ log p(y|x, θ)> .
+                                                                        
+                                                                                                    (2)
+Applying this distance function to equation 1, we have θ t+1 ← θ t − ηF−1 ∇θ L(θ).
+Gauss-Newton algorithm. Another sensible distance function in equation 1 is the L2 distance on the
+output (logits) of the neural network, i.e. 12 kfθ+∆θ − fθ k22 . This leads to the classical Gauss-Newton
+algorithm which updates the parameters by θ t+1 ← θ t − ηG−1 ∇θ L(θ), where the Gauss-Newton
+(GN) matrix is defined as
+                                              G = E J>
+                                                           
+                                                       θ Jθ ,                                         (3)
+and Jθ is the Jacobian of fθ (x) w.r.t θ. The Gauss-Newton algorithm, much like natural gradient
+descent, is also invariant to the specific parameterization of neural network function fθ .
+Two curvature matrices. It has been shown that the GN matrix is equivalent to the Fisher matrix in
+the case of regression task with squared error loss (Heskes, 2000). However, they are not identical
+for the case of classification, where cross-entropy loss is commonly used. Nevertheless, Martens
+(2014) showed that the Fisher matrix is equivalent to generalized GN matrix when model prediction
+p(y|x, θ) corresponds to exponential family model with natural parameters given by fθ (x), where
+the generalized GN matrix is given by
+                                         G = E J>
+                                                          
+                                                   θ H` Jθ ,                                    (4)
+and H` is the Hessian of `(y, z) w.r.t z, evaluated at z = fθ (x). In regression with squared error loss,
+the Hessian H` happens to be identity matrix.
+Preconditioned gradient descent. Given the fact that both natural gradient descent and Gauss-
+Newton algorithm precondition the gradient with an extra curvature matrix C(θ) (including the
+Fisher matrix and GN matrix), we also term them preconditioned gradient descent for convenience.
+K-FAC. As modern neural networks may contain millions of parameters, computing and storing
+the exact curvature matrix and its inverse is impractical. Kronecker-factored approximate curvature
+(K-FAC) Martens & Grosse (2015) uses a Kronecker-factored approximation to the curvature matrix
+to perform efficient approximate natural gradient updates. As shown by Luk & Grosse (2018), K-FAC
+can be applied to general pullback metric, including Fisher metric and the Gauss-Newton metric. For
+more details, we refer reader to Appendix F or Martens & Grosse (2015).
+Batch Normalization. Beyond sophisticated optimization algorithms, Batch Normalization (BN)
+plays an indispensable role in modern neural networks. Broadly speaking, BN is a mechanism that
+aims to stabilize the distribution (over a mini-batch) of inputs to a given network layer during training.
+This is achieved by augmenting the network with additional layers that subtract the mean µ and divide
+by the standard deviation σ. Typically, the normalized inputs are also scaled and shifted based on
+trainable parameters γ and β:
+                                                   x−µ
+                                        BN(x) =            · γ + β.                                    (5)
+                                                     σ
+For clarity, we ignore the parameters γ and β, which do not impact the performance in practice. We
+further note that BN is applied before the activation function and not used in the output layer.
+
+3    T HE E FFECTIVENESS OF W EIGHT D ECAY
+Our goal is to understand weight decay regularization in the context of training deep neural networks.
+Towards this, we first discuss the relationship between L2 regularization and weight decay in different
+optimizers.
+   1
+     The underlying distribution for the expectation in equation 2 has been left ambiguous. Throughout the
+experiments, we sample the targets from the model’s predictions, as done in Martens & Grosse (2015)
+
+
+                                                    3
+Under review as a conference paper at ICLR 2019
+
+
+Table 1: Classification results on CIFAR-10 and CIFAR-100. B denotes BN while D denotes data augmentation,
+including horizontal flip and random crop. WD denotes weight decay regularization. Weight decay regularization
+improves the generalization consistently. Interestingly, we observe that weight decay gives an especially strong
+performance boost to the K-FAC optimizer when BN is turned off.
+
+                                              SGD              ADAM              K-FAC-F           K-FAC-G
+ Dataset         Network      B     D
+                                                 WD               WD                  WD                WD
+                                         83.20    84.87    83.16     84.12    85.58    89.60    83.85    89.81
+ CIFAR-10         VGG16       X          86.99    88.85    88.45     88.72    87.97    89.02    88.17    89.77
+                              X     X    91.71    93.39    92.89     93.62    93.12    93.90    93.19    93.80
+                                         85.47    86.63    84.43     87.54    86.82    90.22    85.24    90.64
+ CIFAR-10        ResNet32     X          86.13    90.65    89.46     90.61    89.78    91.24    89.94    90.91
+                              X     X    92.95    95.14    93.63     94.66    93.80    95.35    93.44    95.04
+ CIFAR-100        VGG16       X     X    68.42    73.31    69.88     74.22    71.05    73.36    67.46    73.57
+ CIFAR-100       ResNet32     X     X    73.61    77.73    73.60     77.40    74.49    78.01    73.70    78.02
+
+
+Gradient descent with weight decay is defined by the following update rule: θ t+1 ← (1 − ηβ)θ t −
+η∇L(θ t ), where β defines the rate of the weight decay per step and η is the learning rate. In this case,
+weight decay is equivalent to L2 regularization. However, the two differ when the gradient update is
+preconditioned by a matrix C−1 , as in Adam or K-FAC. The preconditioned gradient descent update
+with L2 regularization is given by
+                               θ t+1 ← (I − ηβC−1 )θ t − ηC−1 ∇θ L(θ t ),                                   (6)
+whereas the weight decay update is given by
+                                  θ t+1 ← (1 − ηβ)θ t − ηC−1 ∇θ L(θ t ).                                    (7)
+                                                                                          t
+The difference between these updates is whether the preconditioner is applied to θ . The latter update
+can be interpreted as the preconditioned gradient descent update on a regularized objective where
+the regularizer is the squared C-norm kθk2C = θ > Cθ. If C is adapted based on statistics collected
+during training, as in Adam or K-FAC, this interpretation holds only approximately because gradient
+descent on kθk2C would require differentiating through C. However, this approximate regularization
+term can still yield insight into the behavior of weight decay. (As we discuss later, this observation
+informs some, but not all, of the empirical phenomena we have observed.) Though the difference
+between the two updates may appear subtle, we find that it makes a substantial difference in terms of
+generalization performance.
+
+Initial Experiments. We now present some empirical findings about the effectiveness of weight
+decay which the rest of the paper is devoted to explaining. Our experiments were carried out on two
+different datasets: CIFAR-10 and CIFAR-100 (Krizhevsky & Hinton, 2009) with varied batch sizes.
+We test VGG16 (Simonyan & Zisserman, 2014) and ResNet32 (He et al., 2016) on both CIFAR-10
+and CIFAR-100 (for more details, see Appendix A). In particular, we investigate three different
+optimization algorithms: SGD, Adam and K-FAC. We consider two versions of K-FAC, which use
+the Gauss-Newton matrix (K-FAC-G) and Fisher information matrix (K-FAC-F).
+Figure 1 shows the comparison between weight decay, L2 regularization and the baseline. We also
+compare weight decay to the baseline on more settings and report the final test accuracies in Table 1.
+Finally, the results for large-batch training are summarized in Table 3. Based on these results, we
+make the following observations regarding weight decay:
+
+    1. In all experiments, weight decay regularization consistently improved the performance and
+       was more effective than L2 regularization in cases where they differ (See Figure 1).
+    2. Weight decay closed most of the generalization gaps between first- and second-order optimiz-
+       ers, as well as between small and large batches (See Table 1 and Table 3).
+    3. Weight decay significantly improved performance even for BN networks (See Table 1), where
+       it does not meaningfully constrain the networks’ capacity.
+    4. Finally, we notice that weight decay gave an especially strong performance boost to the K-FAC
+       optimizer when BN was disabled (see the first and fourth rows in Table 1).
+
+In the following section, we seek to explain these phenomena. With further testing, we find that
+weight decay can work in unexpected ways, especially in the presence of BN.
+
+
+                                                       4
+Under review as a conference paper at ICLR 2019
+
+
+                                                                                            SGD                                                  ADAM
+                                               0.8
+
+
+
+
+                              Acc (VGG16)
+                                               0.6
+
+
+                                               0.4
+
+                                               0.8
+                              Acc (ResNet32)
+                                                                                                                                                                        baseline
+                                               0.6                                                                                                                      wd-conv
+                                                                                                                                                                        wd-all
+                                                                                                                                                                        wd-fc
+                                               0.4
+                                                     0        25     50          75          100    125     150     175   200 0   25   50   75    100       125   150   175        200
+                                                                                            epoch                                                epoch
+
+Figure 2: Test accuracy as a function of training epoch for SGD and Adam on CIFAR-100 with different weight
+decay regularization schemes. baseline is the model without weight decay; wd-conv is the model with weight
+decay applied to all convolutional layers; wd-all is the model with weight decay applied to all layers; wd-fc is
+the model with weight decay applied to the last layer (fc). Most of the generalization effect of weight decay is
+due to applying it to layers with BN.
+
+4                     T HREE M ECHANISMS OF W EIGHT D ECAY R EGULARIZATION
+4.1                           M ECHANISM I: H IGHER E FFECTIVE L EARNING R ATE
+
+As discussed in Section 3, when SGD is used as the optimizer, weight decay can be interpreted as
+penalizing the L2 norm of the weights. Classically, this was believed to constrain the model by
+penalizing explanations with large weight norm. However, for a network with Batch Normalization
+(BN), an L2 penalty does not meaningfully constrain the reprsentation, because the network’s
+predictions are invariant to rescaling of the weights and biases. More precisely, if BN(x; θl ) denotes
+the output of a layer with parameters θl in which BN is applied before the activation function, then
+                                                                                                          BN(x; αθl ) = BN(x; θl ),                                                      (8)
+for any α > 0. By choosing small α, one can make the L2 norm arbitrarily small without changing
+the function computed by the network. Hence, in principle, adding weight decay to layers with BN
+should have no effect on the optimal solution. But empirically, weight decay appears to significantly
+improve generalization for BN networks (e.g. see Figure 1).
+van Laarhoven (2017) observed that weight decay, by reducing the norm of the weights, increases
+the effective learning rate. Since higher learning rates lead to larger gradient noise, which has been
+shown to act as a stochastic regularizer (Neelakantan et al., 2015; Keskar et al., 2016), this means
+weight decay can indirectly exert a regularizing effect through the effective learning rate. In this
+section, we provide additional evidence supporting the hypothesis of van Laarhoven (2017). For
+simplicity, this section focuses on SGD, but we’ve observed similar behavior when Adam is used as
+the optimizer.
+
+                     −3
+                                                                                                             Due to its invariance to the scaling of the weights, the key
+                10
+                                                                                                             property of the weight vector is its direction. As shown
+                     −4
+ effective lr
+
+
+
+
+                10
+                                                                                                             by Hoffer et al. (2018), the weight direction θ̂l = θl /kθl k2
+                10
+                     −5
+                                                                                                             is updated according to
+                     −6                                                                                                                                 >
+                10                              w/o weight decay
+                                                w weight decay                                                    θ̂lt+1 ← θ̂lt − ηkθlt k−2       t t            t       2
+                                                                                                                                         2 (I − θ̂l θ̂l )∇θl L(θ̂ ) + O(η ). (9)
+                     −7
+                10
+                          0               25             50   75    100    125        150     175   200
+                                             Therefore, the effective learning rate is approximately pro-
+                                                                   epoch
+
+Figure 3: Effective learning rate of the
+                                             portional to η/kθl k22 . Which means that by decreasing the
+first layer of ResNet32 trained with SGD scale of the weights, weight decay regularization increases
+on CIFAR-100. Without weight decay reg- the effective learning rate.
+ularization, the effective learning rate de- Figure 3 shows the effective learning rate over time for two
+creases quickly in the beginning.
+                                             BN networks trained with SGD (the results for Adam are
+similar), one with weight decay and one without it. Each network is trained with a typical learning
+rate decay schedule, including 3 factor-of-10 reductions in the learning rate parameter, spaced 60
+epochs apart. Without weight decay, the normalization effects cause an additional effective learning
+rate decay (due to the increase of weight norm), which reduces the effective learning rate by a factor
+of 10 over the first 50 epochs. By contrast, when weight decay is applied, the effective learning rate
+remains more or less constant in each stage.
+
+
+                                                                                                                          5
+Under review as a conference paper at ICLR 2019
+
+
+
+
+                                                                                                   baseline                 wn-conv
+We now show that the effective learning rate schedule                                              wd-all                   wd-fc+wn-conv
+                                                                               0.8
+explains nearly the entire generalization effect of weight
+                                                                               0.7
+decay. First, we independently varied whether weight de-
+cay was applied to the top layer of the network, and to
+
+
+
+
+                                                                    accuracy
+                                                                               0.6                                   0.77
+
+                                                                                                                     0.76
+the remaining layers. Since all layers except the top one                      0.5                                   0.75
+
+
+used BN, it’s only in the top layer that weight decay would                    0.4
+                                                                                                                     0.74
+                                                                                                                        160       170     180    190
+
+constrain the model. Training curves for SGD and Adam
+                                                                               0.3
+under all four conditions are shown in Figure 2. In all                              0   25   50        75     100          125         150     175    200
+                                                                                                              epoch
+cases, we observe that whether weight decay was applied
+to the top (fully connected) layer did not appear to mat-          Figure 4: The curves of test accuracies of
+ter; whether it was applied to the reamining (convolution)         ResNet32 on CIFAR-100. To be noted, we
+layers explained most of the generalization effect. This           use wd and wn to denote weight decay and
+supports the effective learning rate hypothesis.                   weight normalization respectively.
+
+We further tested this hypothesis using a simple experimental manipulation. Specifically, we trained
+a BN network without weight decay, but after each epoch, rescaled the weights in each layer to
+match that layer’s norm from the corresponding epoch for the network with weight decay. This
+rescaling does not affect the network’s predictions, and is equivalent to setting the effective learning
+rate to match the second network. As shown in Figure 4, this effective learning rate transfer scheme
+(wn-conv) eliminates almost the entire generalization gap; it is fully closed by also adding weight
+decay to the top layer (wd-fc+wn-conv). Hence, we conclude that for BN networks trained with SGD
+or Adam, weight decay achieves its regularization effect primarily through the effective learning rate.
+
+4.2      M ECHANISM II: A PPROXIMATE JACOBIAN R EGULARIZATION
+
+In Section 3, we observed that when BN is disabled, weight decay has the strongest regularization
+effect when K-FAC is used as the optimizer. Hence, in this section we analyze the effect of weight
+decay for K-FAC with networks without BN. First, we show that in a certain idealized setting,
+K-FAC with weight decay regularizes the input-output Jacobian of the network. We then empirically
+investigate whether it behaves similarly for practical networks.
+As discussed in Section 3, when the gradient updates are preconditioned by a matrix C, weight decay
+can be viewed as approximate preconditioned gradient descent on the norm kθk2C = θ > Cθ. This
+interpretation is only approximate because the exact gradient update requires differentiating through
+C.2 When C is taken to be the (exact) Gauss-Newton (GN) matrix G, we obtain the Gauss-Newton
+norm kθk2G = θ > G(θ)θ. Similarly, when C is taken to be the K-FAC approximation to G, we
+obtain what we term the K-FAC Gauss-Newton norm.
+These norms are interesting from a regularization perspective. First, under certain conditions, they
+are proportional to the average L2 norm of the network’s outputs. Hence, the regularizer ought to
+make the network’s predictions less extreme. This is summarized by the following results:
+Lemma 1 (Gradient structure). For a feed-forward neural network of depth L with ReLU activation
+function and no biases, the network’s outputs are related to the input-output Jacobian and parameter-
+output Jacobian as follows:
+                                 fθ (x) = ∇x fθ (x)> x = Jx x
+                                           1                     1                                                                                     (10)
+                                        =        ∇θ fθ (x)> θ =     Jθ θ.
+                                          L+1                   L+1
+Lemma 2 (K-FAC Gauss-Newton Norm). For a linear feed-forward network of depth L without
+biases 3 , we have:
+                       kθk2GK−FAC = (L + 1)E kfθ (x)k2 .
+                                                        
+                                                                                   (11)
+
+Using these results, we show that for linear networks with whitened inputs, the K-FAC Gauss-Newton
+norm is proportional to the squared Frobenius norm of the input-output Jacobian. This is interesting
+from a regularization perspective, since Novak et al. (2018) found the norm of the input-output
+Jacobian to be consistently coupled to generalization performance.
+   2
+       We show in Appendix E that this interpretation holds exactly in the case of Gauss-Newton norm.
+   3
+       For exact Gauss-Newton norm, the result also holds for deep rectified networks (see Appendix C).
+
+
+                                                       6
+Under review as a conference paper at ICLR 2019
+
+
+                                            MNIST                                                    MNIST                                                 CIFAR-10                                       CIFAR-10
+                          6                                                  6
+                     10                                                 10
+                                                                                                                                           5                                                5
+
+
+
+
+ Gauss-Newton norm
+                                                                                                                                      10                                               10
+
+
+                          5                                                  5
+                     10                                                 10
+                                                                                                                                           4                                                4
+                                                                                                                                      10                                               10
+
+
+                          4                                                  4
+                     10                                                 10
+                                                                                                                                           3                                                3
+                                                                                                                                      10                                               10
+
+
+                          3                                                  3
+                     10                                                 10
+                                                                                                                                           2                                                2
+                                                                                                                                      10                                               10
+
+                                                                                      1        2            3        4        5                                                                      1          2        3        4
+                              0.05   0.10   0.15   0.20   0.25   0.30            10       10           10       10       10                    0.5   1.0    1.5   2.0      2.5   3.0            10         10       10       10
+                                     Generalization gap                                            Jacobian norm                                      Generalization gap                                 Jacobian norm
+
+
+
+Figure 5: Relationship between K-FAC GN norm and Jacobian norm for practical deep neural networks. Each
+point corresponds to a network trained to 100% training accuracy. Even for (nonlinear) classification networks,
+the K-FAC GN norm is highly correlated with both the squared Frobenius norm of the input-output Jacobian and
+the generalization gap.
+
+Theorem 1 (Approximate Jacobian norm). For a linear feed-forward network of depth L without
+biases, if we further assume that E[x] = 0 and Cov(x) = I, then:
+                                                                                           kθk2GK−FAC = (L + 1)kJx k2Frob                                                                                                     (12)
+                                                            
+Proof. From Lemma 2, we have kθk2GK−FAC = (L + 1) E kfθ (x)k2 . From Lemma 1,
+
+                   E kfθ (x)k2 = E x> J>                 >       >
+                                                              
+                                         x Jx x = E tr Jx Jx xx      .
+When the network is linear, the input-output Jacobian Jx is independent of the input x. Then we use
+the assumption of whitened inputs:
+     kθk2GK−FAC = (L + 1) E tr J>           >
+                                                = (L + 1) tr J>        >                  2
+                                             
+                                    x Jx xx                   x Jx E[xx ] = (L + 1)kJx kFrob .
+
+
+
+While the equivalence between the K-FAC GN norm and the Jacobian norm holds only for linear
+networks, we note that linear networks have been useful for understanding the dynamics of neural net
+training more broadly (e.g. Saxe et al. (2013)). Hence, Jacobian regularization may help inform our
+understanding of weight decay in practical (nonlinear) networks.
+To test whether the K-FAC GN norm correlates with the Jacobian norm for practical networks, we
+trained feed-forward networks with a variety optimizers on both MNIST and CIFAR-10. For MNIST,
+we used simple fully-connected networks with different depth and width. For CIFAR-10, we adopted
+the VGG family (From VGG11 to VGG19). We defined the generalization gap to be the difference
+between training and test loss. Figure 5 shows the relationship of the Jacobian norm to the K-FAC
+GN norm and to generalization gap for these networks. We observe that the Jacobian norm correlates
+strongly with the generalization gap (consistent with Novak et al. (2018)) and also with the K-FAC
+GN norm. Hence, Remark 1 can inform the regularization of nonlinear networks.
+Table 2: Squared Frobenius norm of the input-output To test if K-FAC with weight decay reduces the Ja-
+Jacobian matrix. K-FAC-G with weight decay signifi- cobian norm, we compared the Jacobian norms at
+cantly reduces the Jacobian norm.                   the end of training for networks with and without
+    Optimizer
+                     VGG16          ResNet32        weight  decay. As shown in Table 2, weight decay
+                          WD              WD        reduced the Jacboian norm by a much larger factor
+    SGD            564    142     2765    1074      when K-FAC was used as the optimizer than when
+    K-FAC-G        498 51.44 2115 64.16             SGD was used as the optimizer.
+Our discussion so far as focused on the GN version of K-FAC. Recall that, in many cases, the Fisher
+information matrix differs from the GN matrix only in that it accounts for the output layer Hessian.
+Hence, this analysis may help inform the behavior of K-FAC-F as well. We also note that kθk2F ,
+the Fisher-Rao norm, has been proposed as a complexity measure for neural networks (Liang et al.,
+2017). Hence, unlike in the case of SGD and Adam for BN networks, we interpret K-FAC with
+weight decay as constraining the capacity of the network.
+
+4.3                           M ECHANISM III: S MALLER E FFECTIVE DAMPING PARAMETER
+
+We now return our attention to the setting of architectures with BN. The Jacobian regularization
+mechanism from Section 4.2 does not apply in this case, since rescaling the weights results in an
+
+
+                                                                                                                                  7
+Under review as a conference paper at ICLR 2019
+
+
+                                                    KFAC-F                                              KFAC-G
+                        0.8
+
+
+
+
+       Acc (VGG16)
+                        0.6
+
+
+                        0.4
+
+                        0.8
+
+       Acc (ResNet32)                                                                                                                    baseline
+                        0.6                                                                                                              wd-conv
+                                                                                                                                         wd-all
+                                                                                                                                         wd-fc
+                        0.4
+                              0       20       40            60        80    100 0        20           40           60             80               100
+                                                    epoch                                                   epoch
+
+Figure 6: Test accuracy as a function of training epoch for K-FAC on CIFAR-100 with different weight decay
+regularization schemes. baseline is the model without weight decay regularization; wd-conv is the model with
+weight decay applied to all convolutional layers; wd-all is the model with weight decay applied to all layers;
+wd-fc is the model with weight decay applied to the last layer (fc).
+
+equivalent network, and therefore does not affect the input-output Jacobian. Similarly, if the network
+is trained with K-FAC, then the effective learning rate mechanism from Section 4.1 also does not
+apply because the K-FAC update is invariant to affine reparameterization (Luk & Grosse, 2018) and
+therefore not affected by the scaling of the weights. More precisely, for a layer with BN, the curvature
+matrix C (either the Fisher matrix or the GN matrix) has the following property:
+                                                                               1
+                                                                  C(θl ) =           C(θ̂l ),                                                             (13)
+                                                                             kθl k22
+where θ̂l = θl /kθl k2 as in Section 4.1. Hence, the kθl k22 factor in the preconditioner counteracts the
+kθl k−2
+     2 factor in the effective learning rate, resulting in an equivlaent effective learning rate regardless
+of the norm of the weights.
+These observations raise the question of whether it is still useful to apply weight decay to BN layers
+when using K-FAC. To answer this question, we repeated the experiments in Figure 2 (applying
+weight decay to subsets of the layers), but with K-FAC as the optimizer. The results are summarized
+in Figure 6. Applying it to the non-BN layers had the largest effect, consistent with the Jacobian
+regularization hypothesis. However, applying weight decay to the BN layers also led to significant
+gains, especially for K-FAC-F.
+The reason this does not contradict the K-FAC invariance property is that practical K-FAC implemen-
+tations (like many second-order optimizers) dampen the updates by adding a multiple of the identity
+matrix to the curvature before inversion. According to Equation 13, as the norm of the weights gets
+larger, C gets smaller, and hence the damping term comes to dominate the preconditioner. Mathemat-
+ically, we can understand this effect by deriving the following update rule for the normalized weights
+θ̂ (see Appendix D for proof):
+                                                                   >
+                                  θ̂lt+1 ← θ̂lt − η(I − θ̂lt θ̂lt )(C(θ̂lt ) + kθlt k22 λI)−1 ∇θl L(θ̂ t ) + O(η 2 ),                                     (14)
+where λ is the damping parameter. Hence, for large C(θ̂lt ) or small kθl k, the update is close to
+the idealized second-order update, while for small enough C(θ̂lt ) or large enough kθl k, K-FAC
+effectively becomes a first-order optimizer. Hence, by keeping the weights small, weight decay helps
+K-FAC to retain its second-order properties.
+                                                                                               6                         Trace norm
+Most implementations of K-FAC keep the damping pa-                                        10
+
+rameter λ fixed throughout training. Therefore, it would                                  10
+                                                                                               5
+
+
+
+be convenient if C(θ̂lt ) and kθl k do not change too much                                10
+                                                                                               4
+
+                                                                                                                                        Fisher Matrix
+during training, so that a single value of λ can work well                                10
+                                                                                               3
+                                                                                                                                        Gauss-Newton Matrix
+throughout training. Interestingly, the norm of the GN                                    10
+                                                                                               2
+
+matrix appears to be much more stable than the norm                                            1
+                                                                                          10
+of the Fisher matrix. Figure 7 shows the norms of the
+                                                                                                   0    20           40             60               80       100
+Fisher matrix F(θ̂l ) and GN matrix G(θ̂l ) of the normal-                                                                 epoch
+ized weights for the first layer of a CIFAR-10 network
+                                                                                        Figure 7: Trace norm of Fisher matrix and
+throughout training. While the norm of F(θ̂l ) decays by
+                                                                                        Gauss-Newton matrix of the first layer (Nor-
+4 orders of magnitude over the first 50 epochs, the norm                                malized) of ResNet32. The model was trained
+of G(θ̂l ) increases by only a factor of 2.                                             on CIFAR-10 with K-FAC-F and BN.
+
+
+                                                                              8
+Under review as a conference paper at ICLR 2019
+
+
+
+
+The explanation for this is as follows: in a classification task with cross-entropy loss, the Fisher
+matrix is equivalent to the generalized GN matrix E[J>   θ H` Jθ ] (see Section 2). This differs from the
+GN matrix E[J>    J
+                θ θ  ] only in that it incudes the output layer Hessian H` = diag(p) − pp> , where
+p is the vector of estimated class probabilities. It is easy to see that H` goes to zero as p collapses
+to one class, as is the case for tasks such as CIFAR-10 and CIFAR-100 where networks typically
+achieve perfect training accuracy. Hence, we would expect F to get much smaller over the course of
+training, consistent with Figure 7.
+To summarize, when K-FAC is applied to BN networks, it can be advantageous to apply weight decay
+even to layers with BN, even though this appears unnecessary based on invariance considerations. The
+reason is that weight decay reduces the effective damping, helping K-FAC to retain its second-order
+properties. This effect is stronger for K-FAC-F than for K-FAC-G because the Fisher matrix shrinks
+dramatically over the course of training.
+
+
+5    D ISCUSSION
+
+Despite its long history, weight decay regularization remains poorly understood. We’ve identified three
+distinct mechanisms by which weight decay improves generalization, depending on the architecture
+and optimization algorithm: increasing the effective learning rate, reducing the Jacobian norm, and
+reducing the effective damping parameter. We would not be surprised if there remain additional
+mechanisms we have not found.
+The dynamics of neural net training is incredibly complex, and it can be tempting to simply do
+what works and not look into why. But we think it is important to at least sometimes dig deeper
+to determine exactly why an algorithm has the effect that it does. Some of our analysis may seem
+mundane, or even tedious, as the interactions between different hyperparameters are not commonly
+seen as a topic worthy of detailed scientific study. But our experiments highlight that the dynamics of
+the norms of weights and curvature matrices, and their interaction with optimization hyperparameters,
+can have a substantial impact on generalization. We believe these effects deserve more attention,
+and would not be surprised if they can help explain the apparent success or failure of other neural
+net design choices. We also believe our results highlight the need for automatic adaptation of
+optimization hyperparameters, to eliminate potential experimental confounds and to allow researchers
+and practitioners to focus on higher level design issues.
+
+
+6    ACKNOWLEDGEMENT
+
+We thank Jimmy Ba, Kevin Luk, Maxime Gazeau, and Behnam Neyshabur for helpful discussions,
+and Tianqi Chen and Shengyang Sun for their feedback on early drafts. GZ was funded by an MRIS
+Early Researcher Award.
+
+
+R EFERENCES
+Shun-Ichi Amari. Natural gradient works efficiently in learning. Neural computation, 10(2):251–276,
+  1998.
+
+Jimmy Ba, Roger Grosse, and James Martens. Distributed second-order optimization using kronecker-
+  factored approximations. 2016.
+
+Siegfried Bos and E Chug. Using weight decay to optimize the generalization ability of a perceptron.
+  In Neural Networks, 1996., IEEE International Conference on, volume 1, pp. 241–246. IEEE,
+  1996.
+
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image
+  recognition. In Proceedings of the IEEE conference on computer vision and pattern recognition,
+  pp. 770–778, 2016.
+
+Tom Heskes. On “natural” learning and pruning in multilayered perceptrons. Neural Computation,
+  12(4):881–901, 2000.
+
+
+                                                   9
+Under review as a conference paper at ICLR 2019
+
+
+
+
+Elad Hoffer, Itay Hubara, and Daniel Soudry. Train longer, generalize better: closing the generaliza-
+  tion gap in large batch training of neural networks. In Advances in Neural Information Processing
+  Systems, pp. 1731–1741, 2017.
+Elad Hoffer, Ron Banner, Itay Golan, and Daniel Soudry. Norm matters: efficient and accurate
+  normalization schemes in deep networks. arXiv preprint arXiv:1803.01814, 2018.
+Sergey Ioffe and Christian Szegedy. Batch normalization: Accelerating deep network training by
+  reducing internal covariate shift. arXiv preprint arXiv:1502.03167, 2015.
+Nitish Shirish Keskar, Dheevatsa Mudigere, Jorge Nocedal, Mikhail Smelyanskiy, and Ping Tak Peter
+  Tang. On large-batch training for deep learning: Generalization gap and sharp minima. arXiv
+  preprint arXiv:1609.04836, 2016.
+Diederik P Kingma and Jimmy Ba. Adam: A method for stochastic optimization. arXiv preprint
+  arXiv:1412.6980, 2014.
+Alex Krizhevsky and Geoffrey Hinton. Learning multiple layers of features from tiny images.
+  Technical report, Citeseer, 2009.
+Alex Krizhevsky, Ilya Sutskever, and Geoffrey E Hinton. Imagenet classification with deep convolu-
+  tional neural networks. In Advances in neural information processing systems, pp. 1097–1105,
+  2012.
+Anders Krogh and John A Hertz. A simple weight decay can improve generalization. In Advances in
+  neural information processing systems, pp. 950–957, 1992.
+Yann LeCun, Léon Bottou, Yoshua Bengio, and Patrick Haffner. Gradient-based learning applied to
+  document recognition. Proceedings of the IEEE, 86(11):2278–2324, 1998.
+Tengyuan Liang, Tomaso Poggio, Alexander Rakhlin, and James Stokes. Fisher-rao metric, geometry,
+  and complexity of neural networks. arXiv preprint arXiv:1711.01530, 2017.
+Ilya Loshchilov and Frank Hutter. Fixing weight decay regularization in adam. arXiv preprint
+   arXiv:1711.05101, 2017.
+Kevin Luk and Roger Grosse. A coordinate-free construction of scalable natural gradient. arXiv
+  preprint arXiv:1808.10340, 2018.
+James Martens. Deep learning via hessian-free optimization. 2010.
+James Martens. New insights and perspectives on the natural gradient method. arXiv preprint
+  arXiv:1412.1193, 2014.
+James Martens and Roger Grosse. Optimizing neural networks with kronecker-factored approximate
+  curvature. In International conference on machine learning, pp. 2408–2417, 2015.
+Arvind Neelakantan, Luke Vilnis, Quoc V Le, Ilya Sutskever, Lukasz Kaiser, Karol Kurach, and
+  James Martens. Adding gradient noise improves learning for very deep networks. arXiv preprint
+  arXiv:1511.06807, 2015.
+Roman Novak, Yasaman Bahri, Daniel A Abolafia, Jeffrey Pennington, and Jascha Sohl-
+  Dickstein. Sensitivity and generalization in neural networks: an empirical study. arXiv preprint
+  arXiv:1802.08760, 2018.
+Andrew M Saxe, James L McClelland, and Surya Ganguli. Exact solutions to the nonlinear dynamics
+  of learning in deep linear neural networks. arXiv preprint arXiv:1312.6120, 2013.
+Karen Simonyan and Andrew Zisserman. Very deep convolutional networks for large-scale image
+  recognition. arXiv preprint arXiv:1409.1556, 2014.
+Twan van Laarhoven. L2 regularization versus batch and weight normalization. arXiv preprint
+  arXiv:1706.05350, 2017.
+
+
+                                                10
+Under review as a conference paper at ICLR 2019
+
+
+
+
+Yuhuai Wu, Elman Mansimov, Roger B Grosse, Shun Liao, and Jimmy Ba. Scalable trust-region
+  method for deep reinforcement learning using kronecker-factored approximation. In Advances in
+  neural information processing systems, pp. 5279–5288, 2017.
+Sergey Zagoruyko and Nikos Komodakis. Wide residual networks. arXiv preprint arXiv:1605.07146,
+  2016.
+Guodong Zhang, Shengyang Sun, David Duvenaud, and Roger Grosse. Noisy natural gradient as
+ variational inference. arXiv preprint arXiv:1712.02390, 2017.
+
+
+A    E XPERIMENTS D ETAILS
+
+Throughout the paper, we perform experiments on image classification with three different datasets,
+MNIST (LeCun et al., 1998), CIFAR-10 and CIFAR-100 (Krizhevsky & Hinton, 2009). For MNIST,
+we use simple fully-connected networks with different depth and width. For CIFAR-10 and CIFAR-
+100, we use VGG16 (Simonyan & Zisserman, 2014) and ResNet32 (He et al., 2016). To make the
+network more flexible, we widen all convolutional layers in ResNet32 by a factor of 4, according
+to Zagoruyko & Komodakis (2016).
+We investigate three different optimization methods, including Stochastic Gradient Descent (SGD),
+Adam (Kingma & Ba, 2014) and K-FAC (Martens & Grosse, 2015). In K-FAC, two different
+curvature matrices are studied, including Fisher information matrix and Gauss-Newton matrix.
+In default, batch size 128 is used unless stated otherwise. In SGD and Adam, we train the networks
+with a budge of 200 epochs and decay the learning rate by a factor of 10 every 60 epochs for batch
+sizes of 128 and 640, and every 80 epochs for the batch size of 2K. Whereas we train the networks
+only with 100 epochs and decay the learning rate every 40 epochs in K-FAC. Additionally, the
+curvature matrix is updated by running average with re-estimation every 10 iterations and the inverse
+operator is amortized to 100 iterations. For K-FAC, we use fixed damping term 1e−3 unless state
+otherwise. For each algorithm, best hyperparameters (learning rate and regularization factor) are
+selected using grid search on held-out 5k validation set. For the large batch setting, we adopt the
+same strategies in Hoffer et al. (2017) for adjusting the search range of hyperparameters. Finally, we
+retrain the model with both training data and validation data.
+
+B    G RADIENT S TRUCTURE IN N EURAL N ETWORKS (L EMMA 1)
+
+Claim. For a feed-forward neural network of depth L with ReLU activation function and no biases,
+one has the following property:
+                              fθ (x) = ∇x fθ (x)> x = Jx x
+                                        1                     1                                     (15)
+                                     =        ∇θ fθ (x)> θ =     Jθ θ
+                                       L+1                   L+1
+
+The key observation of Lemma 1 is that rectified neural networks are piecewise linear up to the output
+fθ (x). And ReLU activation function satisfies the property σ(z) = σ 0 (z)z.
+
+Proof. For convenience, we introduce some notations here. Let zL+1 denotes output logits fθ (x), zl
+the output l-th layer. Similarly, we define al = σ(zl ) and a0 = x. By definition, it is easy to see that
+                                                       ∂zl+1
+                                       zl+1 = Wl al =        al
+                                                        ∂a>l
+                                              ∂zl+1 ∂al
+                                            =            z
+                                                       > l
+                                               ∂a>
+                                                 l ∂zl
+                                              ∂zl+1
+                                            =       zl
+                                               ∂z>
+                                                 l
+
+By induction, we conclude that fθ (x) = ∇x fθ (x)> x = Jx x.
+
+
+                                                   11
+Under review as a conference paper at ICLR 2019
+
+
+
+
+On the other side, we have
+                                                      X ∂zl+1
+                                  zl+1 = Wl al =               i,j
+                                                                     Wli,j
+                                                         i,j ∂Wl
+
+According to equation B, zL+1 = ∂zL+1 >
+                                ∂zl+1 zl+1 , therefore we get
+                                                  X ∂zL+1
+                                        zL+1 =           i,j
+                                                               Wli,j
+                                                   i,j ∂Wl
+
+Summing over all the layers, we conclude the following equation eventually:
+                                   X X ∂zL+1 i,j
+                  (L + 1)fθ (x) =               i,j
+                                                    Wl = ∇θ fθ (x)> θ = Jθ θ
+                                    l i,j
+                                           ∂W   l
+
+
+
+
+C    P ROOF OF L EMMA 2
+Claim. For a feed-forward neural network of depth L with ReLU activation function and no biases,
+we observe:
+                                kθk2G = (L + 1)2 E kfθ (x)k2 .
+                                                            
+                                                                                           (16)
+Furthermore, if we assume the network is linear, we have K-FAC Gauss-Newton norm as follows
+                             kθk2GK−FAC = (L + 1)E kfθ (x)k2 .
+                                                               
+                                                                                           (17)
+                                                                
+Proof. We first prove the equaility kθk2G = (L + 1)2 E kfθ (x)k2 . Using the definition of the
+Gauss-Newton norm, we have
+                             kθk2G = E θ > J>                  2
+                                                              
+                                            θ Jθ θ = E kJθ θk
+
+By Lemma 1,
+                              Jθ θ = (L + 1)fθ (x) = (L + 1)Jx x
+Combining above equalities, we arrive at the conclusion.
+                                                  
+For second part kθk2GK−FAC = (L + 1)E kfθ (x)k2 , we note that kronecker-product is exact under
+the condition that the network is linear, which means GK−FAC is the diagonal block version of
+Gauss-Newton matrix G. Therefore
+                                               X 
+                               kθk2GK−FAC =       E θl> J>
+                                                                   
+                                                         θl Jθl θl
+                                                     l
+
+According to Lemma 1, we have E θl> J>
+                                                        2
+                                                             
+                                     θl Jθl θl = E kfθ (x)k , therefore we conclude that
+
+                            kθk2GK−FAC = (L + 1)E kfθ (x)k2
+                                                              
+
+
+
+
+D    D ERIVATION OF EQUATION 14
+
+Claim. During training, the weight direction θ̂lt = θlt /kθlt k2 is updated according to
+                 θ̂t+1 ← θ̂t − η(I − θ̂t θ̂t> )(C(θ̂t ) + kθt k22 λI)−1 ∇L(θ̂t ) + O(η 2 )
+
+Proof. Natural gradient update is given by
+                                θt+1 ← θt − η(C(θt ) + λI)−1 ∇L(θt )
+Denote ρt = kθt k2 . Then we have
+      ρ2t+1 = ρ2t − 2ηρ2t θ̂t> (C(θ̂t ) + λρ2t I)−1 ∇L(θ̂t ) + η 2 ρ2t k(C(θ̂t ) + λρ2t I)−1 ∇L(θ̂t )k22
+
+
+                                                     12
+Under review as a conference paper at ICLR 2019
+
+
+
+
+and therefore      q
+       ρt+1 = ρt       1 − 2η θ̂t> (C(θ̂t ) + λρ2t I)−1 ∇L(θ̂t ) + η 2 k(C(θ̂t ) + λρ2t I)−1 ∇L(θ̂t )k22
+            = ρt (1 − η θ̂t> (C(θ̂t ) + λρ2t I)−1 ∇L(θ̂t )) + O(η 2 )
+Additionally, we can rewrite the natural gradient update as follows
+                            ρt+1 θ̂t+1 = ρt θ̂t − ηρt (C(θ̂t ) + λρ2t I)−1 ∇L(θ̂t )
+And therefore,
+             ρt                                      
+  θ̂t+1 =         θ̂t − η(C(θ̂t ) + λρ2t I)−1 ∇L(θ̂t )
+           ρt+1
+                                                                                    
+        = 1 + η θ̂t> (C(θ̂t ) + λρ2t I)−1 ∇L(θ̂t ) θ̂t − η(C(θ̂t ) + λρ2t I)−1 ∇L(θ̂t ) + O(η 2 )
+
+         = θ̂t − η(I − θ̂t θ̂t> )(C(θ̂t ) + kθt k22 λI)−1 ∇L(θ̂t ) + O(η 2 )
+
+
+
+E     T HE G RADIENT OF G AUSS -N EWTON N ORM
+For Gauss-Newton norm kθk2G = (L + 1)2 Ex [hfθ (x), fθ (x)i], its gradient has the following form:
+                                  ∂kθk2G
+                                          = 2(L + 1)2 E J>
+                                                                    
+                                                            θ fθ (x)                          (18)
+                                    ∂θ
+                                             1
+According to Lemma 1, we have fθ (x) = L+1      Jθ θ, therefore we can rewrite equation 18
+                                        2
+                                   ∂kθkG
+                                            = 2(L + 1)E J>
+                                                                  
+                                                            θ Jθ θ
+                                     ∂θ                                                       (19)
+                                            = 2(L + 1)Gθ
+Surprisingly, the resulting gradient has the same form as the case where we take Gauss-Newton
+matrix as a constant of θ up to a constant (L + 1).
+
+F     K RONECKER - FACTORED APPROXIMATE CURVATURE (K-FAC)
+Martens & Grosse (2015) proposed K-FAC for performing efficient natural gradient optimization in
+deep neural networks. Following on that work, K-FAC has been adopted in many tasks (Wu et al.,
+2017; Zhang et al., 2017) to gain optimization benefits, and was shown to be amendable to distributed
+computation (Ba et al., 2016).
+
+F.1   BASIC IDEA OF K-FAC
+
+As shown by Luk & Grosse (2018), K-FAC can be applied to general pullback metric, including
+Fisher metric and the Gauss-Newton metric. For convenience, we introduce K-FAC here using the
+Fisher metric.
+Considering l-th layer in the neural network whose input activations are al ∈ Rn1 , weight Wl ∈
+Rn1 ×n2 , and output sl ∈ Rn2 , we have sl = Wl> al . Therefore, weight gradient is ∇Wl L =
+al (∇sl L)> . With this gradient formula, K-FAC decouples this layer’s fisher matrix Fl using mild
+approximations,
+               Fl = E vec{∇Wl L}vec{∇Wl L}> = E {∇sl L}{∇sl L}> ⊗ al a>
+                                                                                 
+                                                                                  l
+                                                                                              (20)
+                  ≈ E {∇sl L}{∇sl L}> ⊗ E al a>
+                                                     
+                                                     l    = Sl ⊗ Al
+Where Al = E aa> and Sl = E {∇s L}{∇s L}> . The approximation above assumes indepen-
+                                                   
+dence between a and s, which proves to be accurate in practice. Further, assuming between-layer
+independence, the whole fisher matrix F can be approximated as block diagonal consisting of layer-
+wise fisher matrices Fl . Decoupling Fl into Al and Sl not only avoids the memory issue saving Fl ,
+but also provides efficient natural gradient computation.
+               F−1                     −1      −1
+                 l vec{∇Wl L} = Sl ⊗ Al vec{∇Wl L} = vec[Al ∇Wl LSl ]
+                                                                      −1        −1
+                                                                                              (21)
+As shown by equation 21, computing natural gradient using K-FAC only consists of matrix transfor-
+mations comparable to size of Wl , making it very efficient.
+
+
+                                                      13
+Under review as a conference paper at ICLR 2019
+
+
+
+
+F.2   P SEUDO CODE OF K-FAC
+
+Algorithm 1 K-FAC with L2 regularization and K-FAC with weight decay. Subscript l denotes
+layers, wl = vec(Wl ). We assume zero momentum for simplicity.
+Require: η: stepsize
+Require: β: weight decay
+Require: stats and inverse update intervals Tstats and Tinv
+  k ← 0 and initialize {Wl }L           L           L
+                             l=1 , {Sl }l=1 , {Al }l=1
+  while stopping criterion not met do
+    k ←k+1
+    if k ≡ 0 (mod Tstats ) then
+                                          L−1
+       Update the factors {Sl }L
+                               l=1 , {Al }l=0 with moving average
+    end if
+    if k ≡ 0 (mod Tinv ) then
+                                                    −1 L−1
+       Calculate the inverses {[Sl ]−1 }L
+                                        l=1 , {[Al ]  }l=0
+    end if
+    Vl = ∇Wl log p(y|x, w)+β · Wl
+    Wl ← Wl − η[Al ]−1 Vl [Sl ]−1 +β · Wl
+                                                  
+  end while
+
+
+
+G     A DDITIONAL R ESULTS
+
+G.1    L ARGE -BATCH T RAINING
+
+It has been shown that K-FAC scales very favorably to larger mini-batches compared to SGD, enjoying
+a nearly linear relationship between mini-batch size and per-iteration progress for medium-to-large
+sized mini-batches (Martens & Grosse, 2015; Ba et al., 2016). However, Keskar et al. (2016) showed
+that large-batch methods converge to sharp minima and generalize worse. In this subsection, we
+measure the generalization performance of K-FAC with large batch training and analyze the effect of
+weight decay.
+In Table 3, we compare K-FAC with SGD using different batch sizes. In particular, we interpolate
+between small-batch (BS128) and large-batch (BS2000). We can see that in accordance with previous
+works (Keskar et al., 2016; Hoffer et al., 2017) the move from a small-batch to a large-batch indeed
+incurs a substantial generalization gap. However, adding weight decay regularization to K-FAC
+almost close the gap on CIFAR-10 and cause much of the gap diminish on CIFAR-100. Surprisingly,
+the generalization gap of SGD also disappears with well-tuned weight decay regularization. Moreover,
+we observe that the training loss cannot decrease to zero if weight decay is not used, indicating weight
+decay may also speed up the training.
+
+Table 3: Classification results with different batch sizes. WD denotes weight decay regularization. We tune
+weight decay factor and learning rate using held-out validation set.
+
+                                                    BS128             BS640            BS2000
+         Dataset       Network      Method
+                                                        WD                WD                WD
+                                     SGD        91.71    93.39    90.46    93.09   88.50    92.24
+         CIFAR10       VGG16       K-FAC-F      93.12    93.90    92.93    93.55   92.17    93.31
+                                   K-FAC-G      93.19    93.80    92.98    93.74   90.78    93.46
+                                     SGD        92.95    95.14    91.68    94.45   89.70    94.68
+         CIFAR10      ResNet32     K-FAC-F      93.80    95.35    92.30    94.79   91.15    94.43
+                                   K-FAC-G      93.44    95.04    91.80    94.73   90.02    94.85
+                                     SGD        73.61    77.73    71.74    76.67   65.38    76.87
+         CIFAR100     ResNet32     K-FAC-F      74.49    78.01    73.54    77.34   71.64    77.13
+                                   K-FAC-G      73.70    78.02    71.13    77.40   65.41    76.93
+
+
+
+
+                                                    14
+Under review as a conference paper at ICLR 2019
+
+
+
+                                       SGD                                                Adam                                     KFAC-F                        KFAC-G
+
+
+
+
+                                                                                                                                                                                            CIFAR10-ResNet32
+           0.90
+
+
+
+
+accuracy
+           0.85
+
+
+           0.80
+
+
+           0.75
+
+
+
+
+                                                                                                                                                                                            CIFAR10-ResNet32+
+              0.9
+   accuracy
+
+
+
+
+              0.8
+
+
+
+              0.7
+
+              0.8
+
+
+
+
+                                                                                                                                                                                            CIFAR100-VGG16+
+              0.7
+   accuracy
+
+
+
+
+              0.6
+
+              0.5
+
+              0.4
+
+              0.8
+
+
+
+
+                                                                                                                                                                                            CIFAR100-ResNet32+
+              0.7
+   accuracy
+
+
+
+
+              0.6
+                                                                                                                                                                           baseline
+              0.5
+                                                                                                                                                                           L2
+                                                                                                                                                                           wd
+              0.4
+                    0   25   50   75    100    125   150   175   200   0   25   50   75    100    125   150   175   200   0   20   40   60   80   100   0   20   40   60   80         100
+                                       epoch                                              epoch                                     epoch                         epoch
+
+
+
+Figure 8: Test accuracy as a function of training epoch. We plot baseline vs L2 regularization vs weight decay
+regularization on CIFAR-10 and CIFAR-100 datasets. The ’+’ denotes with BN and data augmentation. Note
+that training accuracies of all the models are 100% in the end of the training. We smooth all the curves for visual
+clarity.
+
+
+G.2                     T HE CURVES OF TEST ACCURACIES
+
+G.3                     O PTIMIZATION PERFORMANCE OF DIFFERENT OPTIMIZERS
+
+While this paper mostly focus on generalization, we also report the convergence speed of different
+optimizers in deep neural networks; we report both per-epoch performance and wall-clock time
+performance.
+We consider the task of image classification on CIFAR-10 (Krizhevsky & Hinton, 2009) dataset. The
+models we use consist of VGG16 (Simonyan & Zisserman, 2014) and ResNet32 (He et al., 2016).
+We compare our K-FAC-G, K-FAC-F with SGD, Adam (Kingma & Ba, 2014).
+We experiment with constant learning for K-FAC-G and K-FAC-F. For SGD and Adam, we set batch
+size as 128. For K-FAC, we use batch size of 640, as suggested by Martens & Grosse (2015).
+In Figure 9, we report the training curves of different algorithms. Figure 9a show that K-FAC-G yields
+better optimization than other baselines in training loss per epoch. We highlight that the training loss
+decreases to 1e-4 within 10 epochs with K-FAC-G. Although K-FAC based algorithms take more
+time for each epoch, Figure 9b still shows wall-clock time improvements over the baselines.
+In Figure 9c and 9d, we report similar results on the ResNet32. Note that we make the network wider
+with a widening factor of 4 according to Zagoruyko & Komodakis (2016). K-FAC-G outperforms
+both K-FAC-F and other baselines in term of optimization per epoch, and compute time.
+
+
+
+
+                                                                                                                    15
+Under review as a conference paper at ICLR 2019
+
+
+
+
+                          100                                                                         100                                                      SGD
+                                                                                                                                                               SGD/BN
+                         10−1                                                                       10−1
+                                                                                                                                                               Adam/BN
+         training loss
+
+
+
+
+                                                                                    training loss
+                         10−2                                                                       10−2                                                       KFAC-G
+                                                                                                                                                               KFAC-F
+                         10−3                                                                       10−3
+
+                              −4
+                         10                                                                         10−4
+
+                         10−5                                                                       10−5
+
+                         10−6                                                                       10−6
+
+                                   0       20     40           60   80   100                                0       500    1000    1500    2000     2500     3000   3500
+                                                       epoch                                                                compute time (in second)
+
+
+                                        (a) Training loss (VGG16)                                               (b) Wall-Clock Time (VGG16)
+                              0                                                                             0
+                         10                                                                            10
+
+                       10−1                                                                           10−1
+
+                       10−2                                                                           10−2
+       training loss
+
+
+
+
+                                                                                      training loss
+
+
+
+
+                       10−3                                                                           10−3
+
+                       10−4                                                                           10−4
+
+                       10−5                                                                           10−5
+
+                       10−6                                                                           10−6
+
+                       10−7                                                                           10−7
+                                  0        20     40           60   80   100                                    0   1000    2000    3000     4000     5000     6000    7000
+                                                       epoch                                                                 compute time (in second)
+
+
+                                       (c) Training loss (ResNet32)                                             (d) Wall-Clock Time (ResNet32)
+
+                                                         Figure 9: CIFAR-10 image classification task.
+
+
+
+
+                                                                               16
+

@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0021",
+  "template": "pension-annual-statement",
+  "jurisdiction": "uk",
+  "variant": "mid_year_join",
+  "ground_truth": {
+    "member_name": "Noah Wilson",
+    "ni_number": "PN150556A",
+    "plan_year": 2023,
+    "scheme_name": "Royal London Pension Plan",
+    "provider_name": "Hargreaves Lansdown",
+    "member_ref": "SQXEZYEX",
+    "retirement_age": 62,
+    "employee_contrib_gbp": 9190.05,
+    "employer_contrib_gbp": 7732.02,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 16922.07,
+    "opening_pot_gbp": 0.0,
+    "growth_gbp": 419.13,
+    "charges_gbp": 49.94,
+    "closing_pot_gbp": 17291.26,
+    "projected_pot_gbp": 32386.21
+  }
+}

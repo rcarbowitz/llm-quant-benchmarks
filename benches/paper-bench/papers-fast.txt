@@ -1,0 +1,33 @@
+# arXiv ID    slug              domain
+# --- LLM core architecture / scaling ---
+1706.03762    transformer       llm-arch
+1810.04805    bert              llm-arch
+1910.10683    t5                llm-arch
+2005.14165    gpt3              llm
+2010.11929    vit               vision
+2104.09864    rope              ml-theory
+2205.14135    flashattention    systems
+2302.13971    llama             llm
+2307.09288    llama2            llm
+2310.06825    mistral7b         llm
+2401.04088    mixtral           llm-moe
+2203.15556    chinchilla        scaling
+# --- Alignment / instruction tuning ---
+2106.09685    lora              fine-tuning
+2203.02155    instructgpt       alignment
+2305.18290    dpo               alignment
+# --- Reasoning / agents / retrieval ---
+2201.11903    cot               reasoning
+2210.03629    react             agents
+2005.11401    rag               retrieval
+# --- Multimodal / vision ---
+2103.00020    clip              multimodal
+# --- Generative models ---
+1406.2661     gan               generative
+2006.11239    ddpm              diffusion
+2112.10752    ldm               diffusion
+# --- Foundations ---
+1412.6980     adam              optimization
+1512.03385    resnet            vision
+# --- RL ---
+1707.06347    ppo               rl

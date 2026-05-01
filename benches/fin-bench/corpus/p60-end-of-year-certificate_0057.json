@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0057",
+  "template": "p60-end-of-year-certificate",
+  "jurisdiction": "uk",
+  "variant": "scottish_tax_code",
+  "ground_truth": {
+    "employee_name": "George Brown",
+    "ni_number": "TJ817181C",
+    "tax_code": "S1238L",
+    "payroll_number": "7727372",
+    "employer_name": "Sainsbury's Supermarkets",
+    "paye_reference": "946/I459D",
+    "tax_year": "2025-26",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 62968.13,
+    "total_pay_gbp": 62968.13,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 15637.45,
+    "total_tax_gbp": 15637.45,
+    "ni_employee_gbp": 4031.85,
+    "student_loan_gbp": null
+  }
+}

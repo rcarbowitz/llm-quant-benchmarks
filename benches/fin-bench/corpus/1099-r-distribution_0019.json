@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0019",
+  "template": "1099-r-distribution",
+  "jurisdiction": "us",
+  "variant": "code_g_rollover",
+  "ground_truth": {
+    "recipient_name": "William Johnson",
+    "ssn_last4": "5707",
+    "payer_name": "Fidelity Investments",
+    "payer_tin": "88-4326756",
+    "account_number": "JVQTIA4D5R",
+    "tax_year": 2022,
+    "gross_distribution_usd": 106912.9,
+    "taxable_amount_usd": 0.0,
+    "federal_withheld_usd": 0.0,
+    "employee_contrib_usd": null,
+    "distribution_code": "G",
+    "state_withheld_usd": 0.0,
+    "state_code": "NY",
+    "corrected": false
+  }
+}

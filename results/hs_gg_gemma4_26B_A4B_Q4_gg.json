@@ -1,0 +1,1826 @@
+{
+  "summary": {
+    "tag": "gemma4_26B_A4B_Q4_gg",
+    "tasks": 200,
+    "correct": 146,
+    "accuracy": 0.73,
+    "ci95": [
+      0.6684703583628183,
+      0.7915296416371816
+    ],
+    "parsed": 154,
+    "parse_rate": 0.77,
+    "by_letter_predicted": {
+      "A": 35,
+      "B": 40,
+      "C": 42,
+      "D": 37
+    },
+    "elapsed_seconds": 3191.0,
+    "seed": 1337,
+    "server": "http://127.0.0.1:8080",
+    "hs_file": "hellaswag_val_full.txt"
+  },
+  "records": [
+    {
+      "idx": 1,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 23.81,
+      "reply_len": 838,
+      "error": null
+    },
+    {
+      "idx": 2,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.1,
+      "reply_len": 129,
+      "error": null
+    },
+    {
+      "idx": 3,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.41,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 4,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.77,
+      "reply_len": 120,
+      "error": null
+    },
+    {
+      "idx": 5,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 2.21,
+      "reply_len": 88,
+      "error": null
+    },
+    {
+      "idx": 6,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 5.7,
+      "reply_len": 214,
+      "error": null
+    },
+    {
+      "idx": 7,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.13,
+      "reply_len": 187,
+      "error": null
+    },
+    {
+      "idx": 8,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 5.22,
+      "reply_len": 467,
+      "error": null
+    },
+    {
+      "idx": 9,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.11,
+      "reply_len": 151,
+      "error": null
+    },
+    {
+      "idx": 10,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.42,
+      "reply_len": 212,
+      "error": null
+    },
+    {
+      "idx": 11,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.56,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 12,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.7,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 13,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 2.91,
+      "reply_len": 545,
+      "error": null
+    },
+    {
+      "idx": 14,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 2.85,
+      "reply_len": 212,
+      "error": null
+    },
+    {
+      "idx": 15,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 4.88,
+      "reply_len": 759,
+      "error": null
+    },
+    {
+      "idx": 16,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 6.95,
+      "reply_len": 180,
+      "error": null
+    },
+    {
+      "idx": 17,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.76,
+      "reply_len": 227,
+      "error": null
+    },
+    {
+      "idx": 18,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 4.06,
+      "reply_len": 683,
+      "error": null
+    },
+    {
+      "idx": 19,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.13,
+      "reply_len": 169,
+      "error": null
+    },
+    {
+      "idx": 20,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.06,
+      "reply_len": 208,
+      "error": null
+    },
+    {
+      "idx": 21,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 2.99,
+      "reply_len": 155,
+      "error": null
+    },
+    {
+      "idx": 22,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 1.99,
+      "reply_len": 80,
+      "error": null
+    },
+    {
+      "idx": 23,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 4.1,
+      "reply_len": 239,
+      "error": null
+    },
+    {
+      "idx": 24,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.56,
+      "reply_len": 669,
+      "error": null
+    },
+    {
+      "idx": 25,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 2.08,
+      "reply_len": 190,
+      "error": null
+    },
+    {
+      "idx": 26,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.05,
+      "reply_len": 322,
+      "error": null
+    },
+    {
+      "idx": 27,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.62,
+      "reply_len": 483,
+      "error": null
+    },
+    {
+      "idx": 28,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 10.82,
+      "reply_len": 794,
+      "error": null
+    },
+    {
+      "idx": 29,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.54,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 30,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.8,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 31,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.82,
+      "reply_len": 213,
+      "error": null
+    },
+    {
+      "idx": 32,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.86,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 33,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.69,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 34,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.08,
+      "reply_len": 136,
+      "error": null
+    },
+    {
+      "idx": 35,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 20.52,
+      "reply_len": 926,
+      "error": null
+    },
+    {
+      "idx": 36,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.37,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 37,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.58,
+      "reply_len": 382,
+      "error": null
+    },
+    {
+      "idx": 38,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.21,
+      "reply_len": 168,
+      "error": null
+    },
+    {
+      "idx": 39,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.14,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 40,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 2.31,
+      "reply_len": 125,
+      "error": null
+    },
+    {
+      "idx": 41,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.8,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 42,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 14.15,
+      "reply_len": 995,
+      "error": null
+    },
+    {
+      "idx": 43,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.3,
+      "reply_len": 269,
+      "error": null
+    },
+    {
+      "idx": 44,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.01,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 45,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.35,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 46,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 2.13,
+      "reply_len": 35,
+      "error": null
+    },
+    {
+      "idx": 47,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 5.03,
+      "reply_len": 510,
+      "error": null
+    },
+    {
+      "idx": 48,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.93,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 49,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.65,
+      "reply_len": 253,
+      "error": null
+    },
+    {
+      "idx": 50,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.65,
+      "reply_len": 265,
+      "error": null
+    },
+    {
+      "idx": 51,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.61,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 52,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.98,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 53,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 5.1,
+      "reply_len": 895,
+      "error": null
+    },
+    {
+      "idx": 54,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.72,
+      "reply_len": 572,
+      "error": null
+    },
+    {
+      "idx": 55,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 5.54,
+      "reply_len": 964,
+      "error": null
+    },
+    {
+      "idx": 56,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.19,
+      "reply_len": 198,
+      "error": null
+    },
+    {
+      "idx": 57,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "gen_seconds": 39.36,
+      "reply_len": 953,
+      "error": null
+    },
+    {
+      "idx": 58,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 5.56,
+      "reply_len": 717,
+      "error": null
+    },
+    {
+      "idx": 59,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 7.52,
+      "reply_len": 1152,
+      "error": null
+    },
+    {
+      "idx": 60,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.73,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 61,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.72,
+      "reply_len": 189,
+      "error": null
+    },
+    {
+      "idx": 62,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 13.97,
+      "reply_len": 1090,
+      "error": null
+    },
+    {
+      "idx": 63,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.62,
+      "reply_len": 167,
+      "error": null
+    },
+    {
+      "idx": 64,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 2.05,
+      "reply_len": 59,
+      "error": null
+    },
+    {
+      "idx": 65,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.55,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 66,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.69,
+      "reply_len": 283,
+      "error": null
+    },
+    {
+      "idx": 67,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 4.23,
+      "reply_len": 190,
+      "error": null
+    },
+    {
+      "idx": 68,
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "gen_seconds": 18.96,
+      "reply_len": 1089,
+      "error": null
+    },
+    {
+      "idx": 69,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 11.31,
+      "reply_len": 728,
+      "error": null
+    },
+    {
+      "idx": 70,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.64,
+      "reply_len": 231,
+      "error": null
+    },
+    {
+      "idx": 71,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 2.9,
+      "reply_len": 211,
+      "error": null
+    },
+    {
+      "idx": 72,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 5.25,
+      "reply_len": 655,
+      "error": null
+    },
+    {
+      "idx": 73,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.15,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 74,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.96,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 75,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.92,
+      "reply_len": 234,
+      "error": null
+    },
+    {
+      "idx": 76,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.81,
+      "reply_len": 822,
+      "error": null
+    },
+    {
+      "idx": 77,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.56,
+      "reply_len": 171,
+      "error": null
+    },
+    {
+      "idx": 78,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.8,
+      "reply_len": 211,
+      "error": null
+    },
+    {
+      "idx": 79,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.33,
+      "reply_len": 198,
+      "error": null
+    },
+    {
+      "idx": 80,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.58,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 81,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.59,
+      "reply_len": 439,
+      "error": null
+    },
+    {
+      "idx": 82,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 10.45,
+      "reply_len": 75,
+      "error": null
+    },
+    {
+      "idx": 83,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 2.22,
+      "reply_len": 145,
+      "error": null
+    },
+    {
+      "idx": 84,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.05,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 85,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.41,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 86,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 4.79,
+      "reply_len": 872,
+      "error": null
+    },
+    {
+      "idx": 87,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 5.82,
+      "reply_len": 465,
+      "error": null
+    },
+    {
+      "idx": 88,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 1.93,
+      "reply_len": 55,
+      "error": null
+    },
+    {
+      "idx": 89,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.01,
+      "reply_len": 182,
+      "error": null
+    },
+    {
+      "idx": 90,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 11.21,
+      "reply_len": 782,
+      "error": null
+    },
+    {
+      "idx": 91,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.53,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 92,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 5.18,
+      "reply_len": 58,
+      "error": null
+    },
+    {
+      "idx": 93,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 7.27,
+      "reply_len": 614,
+      "error": null
+    },
+    {
+      "idx": 94,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 22.49,
+      "reply_len": 987,
+      "error": null
+    },
+    {
+      "idx": 95,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.39,
+      "reply_len": 210,
+      "error": null
+    },
+    {
+      "idx": 96,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.46,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 97,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 35.08,
+      "reply_len": 982,
+      "error": null
+    },
+    {
+      "idx": 98,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 30.58,
+      "reply_len": 860,
+      "error": null
+    },
+    {
+      "idx": 99,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 5.43,
+      "reply_len": 812,
+      "error": null
+    },
+    {
+      "idx": 100,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.03,
+      "reply_len": 233,
+      "error": null
+    },
+    {
+      "idx": 101,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 1.87,
+      "reply_len": 136,
+      "error": null
+    },
+    {
+      "idx": 102,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.89,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 103,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.63,
+      "reply_len": 423,
+      "error": null
+    },
+    {
+      "idx": 104,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.48,
+      "reply_len": 112,
+      "error": null
+    },
+    {
+      "idx": 105,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.66,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 106,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 7.3,
+      "reply_len": 752,
+      "error": null
+    },
+    {
+      "idx": 107,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 5.08,
+      "reply_len": 687,
+      "error": null
+    },
+    {
+      "idx": 108,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 6.77,
+      "reply_len": 145,
+      "error": null
+    },
+    {
+      "idx": 109,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.96,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 110,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 4.94,
+      "reply_len": 178,
+      "error": null
+    },
+    {
+      "idx": 111,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.4,
+      "reply_len": 202,
+      "error": null
+    },
+    {
+      "idx": 112,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.14,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 113,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.63,
+      "reply_len": 639,
+      "error": null
+    },
+    {
+      "idx": 114,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 34.1,
+      "reply_len": 1161,
+      "error": null
+    },
+    {
+      "idx": 115,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.85,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 116,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 20.57,
+      "reply_len": 816,
+      "error": null
+    },
+    {
+      "idx": 117,
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "gen_seconds": 40.41,
+      "reply_len": 1260,
+      "error": null
+    },
+    {
+      "idx": 118,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 4.01,
+      "reply_len": 305,
+      "error": null
+    },
+    {
+      "idx": 119,
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "gen_seconds": 34.81,
+      "reply_len": 1186,
+      "error": null
+    },
+    {
+      "idx": 120,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 5.1,
+      "reply_len": 944,
+      "error": null
+    },
+    {
+      "idx": 121,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 2.83,
+      "reply_len": 138,
+      "error": null
+    },
+    {
+      "idx": 122,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.66,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 123,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 2.04,
+      "reply_len": 30,
+      "error": null
+    },
+    {
+      "idx": 124,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.52,
+      "reply_len": 197,
+      "error": null
+    },
+    {
+      "idx": 125,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 2.11,
+      "reply_len": 106,
+      "error": null
+    },
+    {
+      "idx": 126,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 5.11,
+      "reply_len": 565,
+      "error": null
+    },
+    {
+      "idx": 127,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.06,
+      "reply_len": 229,
+      "error": null
+    },
+    {
+      "idx": 128,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.97,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 129,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.99,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 130,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.09,
+      "reply_len": 147,
+      "error": null
+    },
+    {
+      "idx": 131,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 5.83,
+      "reply_len": 402,
+      "error": null
+    },
+    {
+      "idx": 132,
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "gen_seconds": 28.21,
+      "reply_len": 1114,
+      "error": null
+    },
+    {
+      "idx": 133,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 2.62,
+      "reply_len": 155,
+      "error": null
+    },
+    {
+      "idx": 134,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.21,
+      "reply_len": 436,
+      "error": null
+    },
+    {
+      "idx": 135,
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "gen_seconds": 41.09,
+      "reply_len": 1240,
+      "error": null
+    },
+    {
+      "idx": 136,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.07,
+      "reply_len": 190,
+      "error": null
+    },
+    {
+      "idx": 137,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 31.09,
+      "reply_len": 1003,
+      "error": null
+    },
+    {
+      "idx": 138,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.76,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 139,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 30.39,
+      "reply_len": 1054,
+      "error": null
+    },
+    {
+      "idx": 140,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.66,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 141,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 11.69,
+      "reply_len": 1233,
+      "error": null
+    },
+    {
+      "idx": 142,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.02,
+      "reply_len": 132,
+      "error": null
+    },
+    {
+      "idx": 143,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 5.78,
+      "reply_len": 102,
+      "error": null
+    },
+    {
+      "idx": 144,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 26.53,
+      "reply_len": 1097,
+      "error": null
+    },
+    {
+      "idx": 145,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "gen_seconds": 23.42,
+      "reply_len": 540,
+      "error": null
+    },
+    {
+      "idx": 146,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.33,
+      "reply_len": 205,
+      "error": null
+    },
+    {
+      "idx": 147,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.26,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 148,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.68,
+      "reply_len": 195,
+      "error": null
+    },
+    {
+      "idx": 149,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.13,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 150,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.75,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 151,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.35,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 152,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 5.8,
+      "reply_len": 836,
+      "error": null
+    },
+    {
+      "idx": 153,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 2.47,
+      "reply_len": 184,
+      "error": null
+    },
+    {
+      "idx": 154,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.64,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 155,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.19,
+      "reply_len": 117,
+      "error": null
+    },
+    {
+      "idx": 156,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 17.68,
+      "reply_len": 892,
+      "error": null
+    },
+    {
+      "idx": 157,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 21.94,
+      "reply_len": 766,
+      "error": null
+    },
+    {
+      "idx": 158,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 24.78,
+      "reply_len": 1111,
+      "error": null
+    },
+    {
+      "idx": 159,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.29,
+      "reply_len": 81,
+      "error": null
+    },
+    {
+      "idx": 160,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 14.15,
+      "reply_len": 1051,
+      "error": null
+    },
+    {
+      "idx": 161,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 5.45,
+      "reply_len": 101,
+      "error": null
+    },
+    {
+      "idx": 162,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.09,
+      "reply_len": 111,
+      "error": null
+    },
+    {
+      "idx": 163,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.54,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 164,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 6.08,
+      "reply_len": 80,
+      "error": null
+    },
+    {
+      "idx": 165,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 8.95,
+      "reply_len": 878,
+      "error": null
+    },
+    {
+      "idx": 166,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "gen_seconds": 26.08,
+      "reply_len": 490,
+      "error": null
+    },
+    {
+      "idx": 167,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.63,
+      "reply_len": 205,
+      "error": null
+    },
+    {
+      "idx": 168,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.45,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 169,
+      "gold": "B",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.24,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 170,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 4.34,
+      "reply_len": 92,
+      "error": null
+    },
+    {
+      "idx": 171,
+      "gold": "C",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.61,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 172,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.32,
+      "reply_len": 630,
+      "error": null
+    },
+    {
+      "idx": 173,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 21.84,
+      "reply_len": 944,
+      "error": null
+    },
+    {
+      "idx": 174,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.38,
+      "reply_len": 172,
+      "error": null
+    },
+    {
+      "idx": 175,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.53,
+      "reply_len": 146,
+      "error": null
+    },
+    {
+      "idx": 176,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 25.28,
+      "reply_len": 785,
+      "error": null
+    },
+    {
+      "idx": 177,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.06,
+      "reply_len": 62,
+      "error": null
+    },
+    {
+      "idx": 178,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 4.73,
+      "reply_len": 926,
+      "error": null
+    },
+    {
+      "idx": 179,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.55,
+      "reply_len": 243,
+      "error": null
+    },
+    {
+      "idx": 180,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 4.56,
+      "reply_len": 748,
+      "error": null
+    },
+    {
+      "idx": 181,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.78,
+      "reply_len": 150,
+      "error": null
+    },
+    {
+      "idx": 182,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 4.81,
+      "reply_len": 838,
+      "error": null
+    },
+    {
+      "idx": 183,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 4.01,
+      "reply_len": 217,
+      "error": null
+    },
+    {
+      "idx": 184,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 3.61,
+      "reply_len": 135,
+      "error": null
+    },
+    {
+      "idx": 185,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.2,
+      "reply_len": 92,
+      "error": null
+    },
+    {
+      "idx": 186,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.5,
+      "reply_len": 49,
+      "error": null
+    },
+    {
+      "idx": 187,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 21.73,
+      "reply_len": 771,
+      "error": null
+    },
+    {
+      "idx": 188,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.06,
+      "reply_len": 102,
+      "error": null
+    },
+    {
+      "idx": 189,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.26,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 190,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.3,
+      "reply_len": 173,
+      "error": null
+    },
+    {
+      "idx": 191,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 3.4,
+      "reply_len": 198,
+      "error": null
+    },
+    {
+      "idx": 192,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 16.98,
+      "reply_len": 749,
+      "error": null
+    },
+    {
+      "idx": 193,
+      "gold": "A",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 42.19,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 194,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "gen_seconds": 26.05,
+      "reply_len": 1185,
+      "error": null
+    },
+    {
+      "idx": 195,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 3.87,
+      "reply_len": 133,
+      "error": null
+    },
+    {
+      "idx": 196,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "gen_seconds": 3.51,
+      "reply_len": 202,
+      "error": null
+    },
+    {
+      "idx": 197,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 2.82,
+      "reply_len": 240,
+      "error": null
+    },
+    {
+      "idx": 198,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "gen_seconds": 2.68,
+      "reply_len": 649,
+      "error": null
+    },
+    {
+      "idx": 199,
+      "gold": "D",
+      "pred": null,
+      "correct": false,
+      "gen_seconds": 41.54,
+      "reply_len": 0,
+      "error": null
+    },
+    {
+      "idx": 200,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "gen_seconds": 5.09,
+      "reply_len": 853,
+      "error": null
+    }
+  ]
+}

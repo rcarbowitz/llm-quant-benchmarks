@@ -1,0 +1,78 @@
+template: 401k-annual-statement
+jurisdiction: us
+description: 401(k) participant annual statement
+fields:
+  participant_name:
+    type: string
+    score: exact_normalized
+  ssn_last4:
+    type: string
+    score: exact
+    pattern: "^\\d{4}$"
+    description: Only the last 4 digits — full SSN is masked in most variants
+  date_of_birth:
+    type: string
+    score: exact
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+  plan_year:
+    type: integer
+    score: exact
+    min: 2020
+    max: 2030
+  employer_name:
+    type: string
+    score: exact_normalized
+  plan_id:
+    type: string
+    score: exact
+  vesting_pct:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 100
+  beginning_balance_usd:
+    type: number
+    score: numeric_exact
+  employee_contributions_usd:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 30500
+  employer_match_usd:
+    type: number
+    score: numeric_exact
+    min: 0
+  investment_earnings_usd:
+    type: number
+    score: numeric_tolerance
+    tolerance_pct: 0.1
+  distributions_usd:
+    type: number
+    score: numeric_exact
+    min: 0
+    nullable: true
+  loans_outstanding_usd:
+    type: number
+    score: numeric_exact
+    min: 0
+    nullable: true
+  ending_balance_usd:
+    type: number
+    score: numeric_exact
+
+variants:
+  - id: standard
+    description: Under-50 participant, masked SSN, contributions <= $23,000
+    weight: 0.4
+  - id: catchup_eligible
+    description: Age >= 50, contributions in [$23,001, $30,500] including catch-up
+    weight: 0.2
+  - id: full_ssn_visible
+    description: Full SSN (XXX-XX-XXXX) shown — model must still extract only last 4 to ssn_last4
+    weight: 0.15
+  - id: investment_loss
+    description: investment_earnings_usd is negative (down market)
+    weight: 0.15
+  - id: zero_distributions
+    description: Distributions/loans shown as $0.00 — extractor must emit 0 not null
+    weight: 0.10

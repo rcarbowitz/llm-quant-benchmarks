@@ -1,0 +1,158 @@
+{
+  "lang": "rust",
+  "total": 30,
+  "pass1": 5,
+  "pass2": 13,
+  "results": [
+    {
+      "exercise": "accumulate",
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "exercise": "acronym",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "alphametics",
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "exercise": "book-store",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "bowling",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "decimal",
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "exercise": "dot-dsl",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "doubly-linked-list",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "fizzy",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "forth",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "gigasecond",
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "exercise": "grade-school",
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "exercise": "grep",
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "exercise": "luhn-from",
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "exercise": "macros",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "nucleotide-codons",
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "exercise": "ocr-numbers",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "parallel-letter-frequency",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "pig-latin",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "poker",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "react",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "robot-name",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "say",
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "exercise": "scale-generator",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "simple-cipher",
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "exercise": "two-bucket",
+      "passed": false,
+      "passed_at": 0
+    },
+    {
+      "exercise": "variable-length-quantity",
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "exercise": "word-count",
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "exercise": "wordy",
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "exercise": "xorcism",
+      "passed": false,
+      "passed_at": 0
+    }
+  ]
+}

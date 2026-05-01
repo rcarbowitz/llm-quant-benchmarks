@@ -1,0 +1,82 @@
+[1/30] accumulate
+  attempt 1: gen=74.1s tests=FAIL
+  attempt 2: gen=21.1s tests=FAIL
+[2/30] acronym
+  attempt 1: gen=74.6s tests=FAIL
+  attempt 2: gen=53.4s tests=FAIL
+[3/30] alphametics
+  attempt 1: gen=80.7s tests=FAIL
+  attempt 2: gen=35.3s tests=FAIL
+[4/30] book-store
+  attempt 1: gen=78.2s tests=PASS
+[5/30] bowling
+  attempt 1: gen=89.6s tests=FAIL
+  attempt 2: gen=79.6s tests=FAIL
+[6/30] decimal
+  attempt 1: gen=64.4s tests=FAIL
+  attempt 2: gen=46.9s tests=FAIL
+[7/30] dot-dsl
+  attempt 1: gen=41.0s tests=FAIL
+  attempt 2: gen=39.5s tests=FAIL
+[8/30] doubly-linked-list
+  attempt 1: gen=78.2s tests=FAIL
+  attempt 2: gen=67.9s tests=FAIL
+[9/30] fizzy
+  attempt 1: gen=45.3s tests=FAIL
+  attempt 2: gen=39.7s tests=FAIL
+[10/30] forth
+  attempt 1: gen=60.4s tests=FAIL
+  attempt 2: gen=49.5s tests=FAIL
+[11/30] gigasecond
+  attempt 1: gen=11.8s tests=PASS
+[12/30] grade-school
+  attempt 1: gen=75.6s tests=PASS
+[13/30] grep
+  attempt 1: gen=43.6s tests=PASS
+[14/30] luhn-from
+  attempt 1: gen=75.3s tests=FAIL
+  attempt 2: gen=31.5s tests=PASS
+[15/30] macros
+  attempt 1: gen=20.9s tests=PASS
+[16/30] nucleotide-codons
+  attempt 1: gen=46.0s tests=PASS
+[17/30] ocr-numbers
+  attempt 1: gen=112.2s tests=FAIL
+  attempt 2: gen=77.8s tests=FAIL
+[18/30] parallel-letter-frequency
+  attempt 1: gen=76.4s tests=FAIL
+  attempt 2: gen=78.7s tests=FAIL
+[19/30] pig-latin
+  attempt 1: gen=78.5s tests=PASS
+[20/30] poker
+  attempt 1: gen=82.1s tests=PASS
+[21/30] react
+  attempt 1: gen=80.9s tests=FAIL
+  attempt 2: gen=75.0s tests=FAIL
+[22/30] robot-name
+  attempt 1: gen=112.0s tests=FAIL
+  attempt 2: gen=38.9s tests=FAIL
+[23/30] say
+  attempt 1: gen=47.0s tests=FAIL
+  attempt 2: gen=47.1s tests=FAIL
+[24/30] scale-generator
+  attempt 1: no code extracted (resp len=28925)
+  attempt 2: gen=78.0s tests=FAIL
+[25/30] simple-cipher
+  attempt 1: gen=39.3s tests=PASS
+[26/30] two-bucket
+  attempt 1: gen=78.5s tests=PASS
+[27/30] variable-length-quantity
+  attempt 1: gen=46.3s tests=FAIL
+  attempt 2: gen=38.6s tests=PASS
+[28/30] word-count
+  attempt 1: gen=75.9s tests=FAIL
+  attempt 2: gen=34.8s tests=PASS
+[29/30] wordy
+  attempt 1: gen=79.9s tests=PASS
+[30/30] xorcism
+  attempt 1: gen=79.5s tests=FAIL
+  attempt 2: gen=49.6s tests=FAIL
+
+Results: pass@1=11/30  pass@2=14/30
+Saved to bench-results/cross-family/qwen36_a3b_ud_thinkon_budget16k/polyglot_rust.json

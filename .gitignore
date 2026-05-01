@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+*.pid
+
+# Runtime artifacts (not benchmark data)
+*llama-server*.log
+results/server_*.log
+
+# Local model weights (fetched separately)
+models/*.gguf
+
+# Eval datasets (fetched separately)
+hellaswag_val_full.txt
+wikitext-2-raw/
+
+# Paper PDFs (regenerable via benches/paper-bench/fetch.sh)
+benches/paper-bench/corpus/*.pdf
+
+# Build artifacts inside polyglot exercises
+results/polyglot/*/exercises/*/*/target/
+results/polyglot/*/exercises/*/*/node_modules/
+results/polyglot/*/exercises/*/*/build/
+results/polyglot/*/exercises/*/*/.gradle/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,64 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.5cm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Form 1099-R}
+\fancyhead[R]{Tax Year 2024}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Form 1099-R}\\[0.1em]
+{\large Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans, IRAs, etc.}\\[0.1em]
+{}
+\end{center}
+
+\vspace{0.4em}\hrule\vspace{0.8em}
+
+\begin{tabular}{@{}p{8cm}p{8cm}@{}}
+\toprule
+\textbf{PAYER'S Name, Address, ZIP} & \textbf{RECIPIENT'S Name, Address, ZIP} \\
+TIAA-CREF & James Jones \\
+3704 Market St, Boston, MA 02563 & 5553 Oak Ave, NC 68977 \\
+\midrule
+\textbf{PAYER'S TIN:} 93-5004134 & \textbf{RECIPIENT'S TIN:} XXX-XX-5262 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+\textbf{Account Number:} 49ZHKKEN65
+
+\section*{Reportable Amounts}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Box} & \textbf{Amount (USD)} \\
+\midrule
+1.\ Gross Distribution & \$65,258.61 \\
+2a.\ Taxable Amount & \$0.00 \\
+4.\ Federal Income Tax Withheld & \$0.00 \\
+5.\ Employee Contributions / Designated Roth & --- \\
+7.\ Distribution Code(s) & G \\
+14.\ State Tax Withheld & \$0.00 \\
+15.\ State / Payer's State No. & NC/32897 \\
+16.\ State Distribution & \$0.00 \\
+\bottomrule
+\end{tabular}
+
+\section*{Notes}
+Direct rollover to another qualified plan; no taxable amount, no federal withholding.
+
+\vspace{1em}
+\small\textit{Distribution code 7 indicates a normal distribution. Code G indicates a direct rollover. See IRS instructions for 1099-R for full code definitions.}
+
+\end{document}

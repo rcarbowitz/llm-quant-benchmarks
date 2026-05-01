@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0089",
+  "template": "isa-annual-summary",
+  "jurisdiction": "uk",
+  "variant": "standard",
+  "ground_truth": {
+    "account_holder_name": "Olivia Johnson",
+    "ni_number": "AS365124A",
+    "tax_year": "2024-25",
+    "isa_type": "Stocks and Shares ISA",
+    "provider_name": "Moneybox",
+    "account_number": "0609263426",
+    "opening_balance_gbp": 59327.56,
+    "contributions_gbp": 11046.89,
+    "growth_gbp": 3035.64,
+    "withdrawals_gbp": 2822.75,
+    "closing_balance_gbp": 70587.34
+  }
+}

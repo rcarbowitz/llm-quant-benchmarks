@@ -1,0 +1,19 @@
+=== 2026-04-28T15:07:48-07:00 generating Q8 reference logits ===
+Q8 ref: Final estimate: PPL = 6.8623 +/- 0.07631
+=== 2026-04-28T15:09:38-07:00 KLD Q3_K_M vs Q8 ===
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Maximum KLD:  10.781714
+Same top p: 85.678 ± 0.155 %
+=== 2026-04-28T15:10:30-07:00 KLD MXFP4_MOE vs Q8 ===
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Maximum KLD:  11.517834
+Same top p: 88.592 ± 0.141 %
+=== 2026-04-28T15:11:14-07:00 KLD Q4_K_M vs Q8 ===
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Maximum KLD:   9.968476
+Same top p: 90.978 ± 0.127 %
+=== 2026-04-28T15:12:01-07:00 KLD Q5_K_M vs Q8 ===
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Maximum KLD:  10.752796
+Same top p: 93.700 ± 0.108 %
+=== 2026-04-28T15:12:48-07:00 KLD sweep complete ===

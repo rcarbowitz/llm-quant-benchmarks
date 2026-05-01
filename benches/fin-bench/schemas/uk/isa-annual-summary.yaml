@@ -1,0 +1,67 @@
+template: isa-annual-summary
+jurisdiction: uk
+description: HMRC-style ISA annual statement
+fields:
+  account_holder_name:
+    type: string
+    score: exact_normalized
+  ni_number:
+    type: string
+    score: exact
+    pattern: "^[A-Z]{2}\\d{6}[A-D]$"
+  tax_year:
+    type: string
+    score: exact
+    pattern: "^\\d{4}-\\d{2}$"
+  isa_type:
+    type: enum
+    values: ["Cash ISA", "Stocks and Shares ISA", "Lifetime ISA", "Innovative Finance ISA"]
+    score: exact_normalized
+  provider_name:
+    type: string
+    score: exact_normalized
+  account_number:
+    type: string
+    score: exact
+  opening_balance_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 500000
+  contributions_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 20000
+  growth_gbp:
+    type: number
+    score: numeric_tolerance
+    tolerance_pct: 0.1
+    min: -50000
+    max: 100000
+  withdrawals_gbp:
+    type: number
+    score: numeric_exact
+    min: 0
+    max: 500000
+    nullable: true
+  closing_balance_gbp:
+    type: number
+    score: numeric_exact
+
+variants:
+  - id: standard
+    description: All amounts GBP, dates as YYYY-YY, plain numeric format
+    weight: 0.4
+  - id: mixed_currency_note
+    description: Notes mention a EUR transfer that must NOT be counted as contributions_gbp
+    weight: 0.2
+  - id: blank_withdrawals
+    description: Withdrawals shown as em-dash; extractor must emit null not 0
+    weight: 0.15
+  - id: formatted_pounds
+    description: Amounts written as "\textsterling15,000.00" with thousand separators
+    weight: 0.15
+  - id: long_date_period
+    description: tax_year_period as "6 April 2024 to 5 April 2025" rather than abbreviated
+    weight: 0.10

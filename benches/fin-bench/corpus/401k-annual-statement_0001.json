@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0001",
+  "template": "401k-annual-statement",
+  "jurisdiction": "us",
+  "variant": "standard",
+  "ground_truth": {
+    "participant_name": "Noah Rodriguez",
+    "ssn_last4": "6054",
+    "date_of_birth": "1995-10-19",
+    "plan_year": 2023,
+    "employer_name": "Wayne Enterprises",
+    "plan_id": "MXG9ED",
+    "vesting_pct": 100.0,
+    "beginning_balance_usd": 55459.88,
+    "employee_contributions_usd": 15309.0,
+    "employer_match_usd": 8736.76,
+    "investment_earnings_usd": 9623.45,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 89129.09
+  }
+}
