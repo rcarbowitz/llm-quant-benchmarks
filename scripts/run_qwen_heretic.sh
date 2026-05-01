@@ -8,13 +8,14 @@
 
 # --- Configuration ---
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." &> /dev/null && pwd)"
 
 MODEL_Q4_FILE="qwen3.6-35b-a3b-heretic.q4_k_m.gguf"
 MODEL_Q5_FILE="Qwen3.6-35B-A3B-UD-Q5_K_M.gguf"
 
-EXECUTABLE_PATH="$SCRIPT_DIR/build/bin/llama-server"
+EXECUTABLE_PATH="${LLAMA_BIN_DIR:-$REPO_ROOT/build/bin}/llama-server"
 
-LOG_DIR="$SCRIPT_DIR/bench-results"
+LOG_DIR="$REPO_ROOT/results"
 LOG_FILE="$LOG_DIR/llama-server.log"
 PID_FILE="$LOG_DIR/llama-server.pid"
 

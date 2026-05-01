@@ -23,4 +23,4 @@ done
 
 "$SCRIPT_DIR/run.sh" "$LABEL" --mode open   --corpus "$CORPUS_TIER" "${PASSTHROUGH[@]}"
 "$SCRIPT_DIR/run.sh" "$LABEL" --mode closed --corpus "$CORPUS_TIER" "${PASSTHROUGH[@]}"
-python3 "$SCRIPT_DIR/grade.py" "$REPO_ROOT/bench-results/paper-bench/$LABEL/$CORPUS_TIER"
+python3 "$SCRIPT_DIR/grade.py" "$REPO_ROOT/results/paper-bench/$LABEL/$CORPUS_TIER"

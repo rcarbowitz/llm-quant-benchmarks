@@ -10,7 +10,7 @@
 # Uses /v1/chat/completions so instruction-tuned models receive their
 # native chat template (large accuracy effect vs raw /completion).
 #
-# Output: bench-results/paper-bench/<label>/<corpus>/<mode>/<slug>_q<idx>.json
+# Output: results/paper-bench/<label>/<corpus>/<mode>/<slug>_q<idx>.json
 set -euo pipefail
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
@@ -33,7 +33,7 @@ done
 [ "$MODE" = "open" ] || [ "$MODE" = "closed" ] || { echo "mode must be open|closed"; exit 2; }
 [ "$CORPUS_TIER" = "fast" ] || [ "$CORPUS_TIER" = "full" ] || { echo "corpus must be fast|full"; exit 2; }
 
-OUT="$REPO_ROOT/bench-results/paper-bench/$LABEL/$CORPUS_TIER/$MODE"
+OUT="$REPO_ROOT/results/paper-bench/$LABEL/$CORPUS_TIER/$MODE"
 mkdir -p "$OUT"
 
 CORPUS="$SCRIPT_DIR/corpus"
@@ -92,4 +92,4 @@ python3 "$SCRIPT_DIR/_iter_questions.py" "$SCRIPT_DIR/questions.yaml" \
 done
 
 echo "[done] outputs in $OUT"
-echo "Grade with: python3 $SCRIPT_DIR/grade.py $REPO_ROOT/bench-results/paper-bench/$LABEL/$CORPUS_TIER"
+echo "Grade with: python3 $SCRIPT_DIR/grade.py $REPO_ROOT/results/paper-bench/$LABEL/$CORPUS_TIER"

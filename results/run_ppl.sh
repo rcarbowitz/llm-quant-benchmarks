@@ -1,7 +1,9 @@
 #!/bin/bash
 set -u
-cd /home/kenth56/Documents/code/llama.cpp
-RES=bench-results
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
+cd "$ROOT"
+RES=results
+LLAMA_BIN="${LLAMA_BIN:-$ROOT/build/bin}"
 WIKI=wikitext-2-raw/wiki.test.raw
 
 run_ppl () {
@@ -10,7 +12,7 @@ run_ppl () {
     local extra="${3:-}"
     local log="${RES}/ppl_${tag}.log"
     echo "=== $(date -Iseconds) starting ${tag} ===" | tee -a "${RES}/sweep.log"
-    ./build/bin/llama-perplexity \
+    "${LLAMA_BIN}/llama-perplexity" \
         -m "${model}" \
         -f "${WIKI}" \
         -ngl 999 -fa on --no-warmup \

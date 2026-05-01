@@ -150,7 +150,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", choices=list(LANG_CONFIG.keys()), required=True)
     ap.add_argument("--server", default="http://127.0.0.1:8080")
-    ap.add_argument("--bench-dir", default="bench-results/polyglot")
+    ap.add_argument("--bench-dir", default="results/polyglot")
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-exercises", type=int, default=0)
     ap.add_argument("--attempts", type=int, default=2)

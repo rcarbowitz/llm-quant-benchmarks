@@ -67,14 +67,13 @@ paper-bench scoring scripts.
 ln -s /path/to/llama.cpp/build ./build
 
 # Reproduce one bench:
-bash results/run_hellaswag.sh                     # paths inside this script
-                                                  # may need editing for your tree
+bash results/run_hellaswag.sh                     # uses ./build/bin/ by default
+LLAMA_BIN_DIR=/path/to/llama.cpp/build/bin \
+    bash results/run_cross_family.sh qwen36_a3b_q5
 ```
 
-> **Heads-up:** several scripts in `results/` were extracted as-is from a
-> larger working tree and contain absolute paths (`cd
-> /home/.../llama.cpp`). Treat them as a record of *what was run* — adapt them
-> to your layout before re-running.
+The runners auto-resolve the repo root and read `LLAMA_BIN` /
+`LLAMA_BIN_DIR` from the environment, defaulting to `./build/bin`.
 
 ## Hardware notes
 
@@ -85,7 +84,6 @@ llama.cpp tree, not here.
 
 ## License
 
-Benchmark scripts and harnesses: MIT (TBD — choose before publishing).
-Result data: CC-BY-4.0.
+Benchmark scripts and harnesses: [MIT](LICENSE).
 The arXiv corpus fetched by `benches/paper-bench/fetch.sh` retains each
 paper's original license.

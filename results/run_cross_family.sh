@@ -6,20 +6,21 @@
 #   4. Run polyglot rust via the server
 #   5. Stop server
 #
-# Outputs land in bench-results/cross-family/<tag>/...
+# Outputs land in results/cross-family/<tag>/...
 #
-# Run from llama.cpp repo root: bash bench-results/run_cross_family.sh <tag>
+# Run from anywhere: bash results/run_cross_family.sh <tag>
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_ROOT"
 
-OUT_BASE="bench-results/cross-family"
+OUT_BASE="results/cross-family"
 mkdir -p "$OUT_BASE"
 
-LLAMA_BIN="$REPO_ROOT/build/bin/llama-server"
-LLAMA_BENCH="$REPO_ROOT/build/bin/llama-bench"
-POLY="$REPO_ROOT/bench-results/polyglot_run.py"
+LLAMA_BIN_DIR="${LLAMA_BIN_DIR:-$REPO_ROOT/build/bin}"
+LLAMA_BIN="$LLAMA_BIN_DIR/llama-server"
+LLAMA_BENCH="$LLAMA_BIN_DIR/llama-bench"
+POLY="$REPO_ROOT/results/polyglot_run.py"
 
 if [[ ! -x "$LLAMA_BIN" ]]; then echo "missing $LLAMA_BIN"; exit 1; fi
 if [[ ! -x "$LLAMA_BENCH" ]]; then echo "missing $LLAMA_BENCH"; exit 1; fi
@@ -162,7 +163,7 @@ run_model () {
     # --- 4. polyglot rust ---
     echo "[$tag] running polyglot rust..."
     python3 "$POLY" --lang rust \
-        --bench-dir bench-results/polyglot \
+        --bench-dir results/polyglot \
         --out "$out/polyglot_rust.json" \
         $POLY_EXTRA > "$out/polyglot.log" 2>&1 \
         || echo "[$tag] polyglot run errored (continuing)"

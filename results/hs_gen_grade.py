@@ -114,7 +114,7 @@ def main():
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--tag", required=True, help="Output filename tag (e.g. gemma4_31B_Q4).")
-    ap.add_argument("--out-dir", default="bench-results")
+    ap.add_argument("--out-dir", default="results")
     args = ap.parse_args()
 
     tasks = load_tasks(Path(args.hs_file))

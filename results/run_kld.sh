@@ -1,7 +1,9 @@
 #!/bin/bash
 set -u
-cd /home/kenth56/Documents/code/llama.cpp
-RES=bench-results
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
+cd "$ROOT"
+RES=results
+LLAMA_BIN="${LLAMA_BIN:-$ROOT/build/bin}"
 WIKI=wikitext-2-raw/wiki.test.raw
 REF="${RES}/q8_logits.bin"
 CHUNKS=200   # caps logits file at ~30 GB
@@ -9,7 +11,7 @@ CHUNKS=200   # caps logits file at ~30 GB
 # Step 1: generate Q8 reference logits (Q8 is 35GB, partial offload to GPU)
 if [ ! -f "${REF}" ]; then
     echo "=== $(date -Iseconds) generating Q8 reference logits ===" | tee -a "${RES}/kld.log"
-    ./build/bin/llama-perplexity \
+    "${LLAMA_BIN}/llama-perplexity" \
         -m models/Qwen3.6-35B-A3B-heretic-Q8_0.gguf \
         -f "${WIKI}" --chunks ${CHUNKS} \
         -ngl 32 -fa on --no-warmup \
@@ -24,7 +26,7 @@ run_kld () {
     local tag="$2"
     local log="${RES}/kld_${tag}.log"
     echo "=== $(date -Iseconds) KLD ${tag} vs Q8 ===" | tee -a "${RES}/kld.log"
-    ./build/bin/llama-perplexity \
+    "${LLAMA_BIN}/llama-perplexity" \
         -m "${model}" \
         -f "${WIKI}" --chunks ${CHUNKS} \
         -ngl 999 -fa on --no-warmup \
