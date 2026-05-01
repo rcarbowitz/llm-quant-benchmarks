@@ -1,0 +1,32 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {section}{\numberline {2}Related Work and Prior Bench}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Quantization quality on this hardware (prior round)}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Cross-family quality calibration}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}The polyglot benchmark}{5}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Methodology}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Hardware and software}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Speed measurement}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Polyglot Rust harness}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Reasoning mode policy}{7}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Server configuration}{7}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Models tested}{8}{subsection.3.6}%
+\contentsline {section}{\numberline {4}Results}{8}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Throughput}{8}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Rust correctness}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Reproducibility and noise floor}{10}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Within-family quantisation comparison (Qwen3.6-A3B-heretic)}{11}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Heretic vs UD: a real but confounded gap}{12}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}gpt-oss-20B: 16K vs 64K reasoning budget}{12}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}KV-cache fit and long-context probe}{12}{subsection.4.7}%
+\contentsline {section}{\numberline {5}Discussion}{13}{section.5}%
+\contentsline {subsection}{\numberline {5.1}The speed--quality frontier}{13}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}The thinking-loop pathology}{14}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Why MoE wins on this hardware}{15}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Quant choice within the A3B}{16}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Threats to validity}{16}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Conclusion}{17}{section.6}%
+\contentsline {subsection}{\numberline {6.1}The operational recommendation}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Secondary recommendations by use case}{17}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}What not to use}{18}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Future work}{19}{subsection.6.4}%

@@ -1,0 +1,26 @@
+% Related Work
+% Section: related_work
+
+\section{Related Work and Prior Bench}
+\label{sec:related}
+
+\subsection{Quantization quality on this hardware (prior round)}
+
+A previous within-family study of the Qwen3.6-35B-A3B heretic model on the same RTX 5090 measured wikitext-2 perplexity and Q8-referenced KL-divergence across five quantizations \cite{prior-quant-bench}. The salient result for the present work is that \texttt{Q5\_K\_M} measurably preserves the Q8 token-distribution: mean KLD of $0.0226$ with 93.7\% top-1 agreement against Q8, versus mean KLD of $0.0446$ and 91.0\% top-1 agreement at \texttt{Q4\_K\_M}. Wikitext perplexity alone failed to separate Q4 from Q5 ($\Delta\text{PPL}<0.03$, well within $1\sigma$); KLD revealed a real $\sim2\times$ ratio. \texttt{Q3\_K\_M} showed a quality cliff: $\sim 9\%$ PPL increase, $14\%$ top-1 disagreement.
+
+The implication for this report is that within the Qwen3.6-A3B family we expect Q5 to produce stronger correctness than Q4 or Q3, and we should not be surprised if speed is nearly flat across the three (token-generation throughput is bandwidth-bound by activation movement, not by weight size, on this card).
+
+\subsection{Cross-family quality calibration}
+
+A follow-up generate-and-grade HellaSwag harness \cite{prior-hs-bench} re-measured Gemma-4 against Qwen3.6 once it became clear that the standard \texttt{llama-perplexity --hellaswag} score penalises any model trained to emit a thinking preamble. After switching to chat-completions plus answer-letter parsing, Gemma-4-31B and Qwen3.6-A3B-heretic both scored $\sim 96\%$ on a 200-task sample (95\% CI overlap, no separation possible at $n=200$). That work established two facts we rely on here:
+
+\begin{itemize}
+    \item ``Thinking models'' cannot be honestly compared on raw-likelihood completion metrics. Anything that lets the model emit reasoning before its answer needs a generate-and-grade harness that filters by chat-completions \texttt{content} rather than the full token stream. The polyglot Rust harness used in this report follows the same principle: it reads only \texttt{content}, ignores \texttt{reasoning\_content}.
+    \item At general-knowledge reasoning, Gemma-4-31B and Qwen3.6-A3B-heretic are roughly equal. Any large delta on a coding benchmark therefore reflects coding ability, not raw reasoning ability.
+\end{itemize}
+
+\subsection{The polyglot benchmark}
+
+Aider's polyglot benchmark \cite{aider-polyglot} comprises a curated set of Exercism programming exercises across multiple languages, each with a hidden test suite. The harness loop is: present the model with the problem statement and skeleton files, parse code blocks from the response, write them, run the language-specific test command, retry once with the test-failure log injected as feedback. We restrict to the 30 Rust exercises and use \texttt{cargo test -- --include-ignored}.
+
+The pass@1 / pass@2 split is informative: pass@1 measures whether the model gets it right zero-shot, pass@2 measures whether the model can act on a Cargo error message and self-correct. A model that posts a $7/30$ pass@1 and a $14/30$ pass@2 is showing genuine debugging behavior (Gemma-4-31B); a model that posts $1/30 / 1/30$ has neither initial code nor error-recovery (Mistral-Small-3.1).

@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
 cd "$ROOT"
 
-# WikiText-2 raw — used by run_ppl.sh and run_kld.sh
+# WikiText-2 raw — used by benches/perplexity-kld/run_{ppl,kld}.sh
 if [ ! -f wikitext-2-raw/wiki.test.raw ]; then
     echo "[fetch] wikitext-2-raw"
     curl -sSL --fail -o wikitext-2-raw-v1.zip \
@@ -13,7 +13,7 @@ if [ ! -f wikitext-2-raw/wiki.test.raw ]; then
     rm wikitext-2-raw-v1.zip
 fi
 
-# HellaSwag validation set — used by run_hellaswag.sh
+# HellaSwag validation set — used by benches/hellaswag/run_hellaswag.sh
 # llama.cpp expects the format documented in tools/perplexity/README.md
 if [ ! -f hellaswag_val_full.txt ]; then
     echo "[fetch] hellaswag_val_full.txt"

@@ -1,0 +1,24 @@
+% Introduction
+% Section: introduction
+
+\section{Introduction}
+\label{sec:introduction}
+
+The release of consumer cards with substantial VRAM---specifically the NVIDIA RTX 5090 with 32 GB on board---has shifted the practical question for local agentic coding from \emph{can I run a useful model at all?} to \emph{which of the many models that fit will actually help me write Rust?} A 5090 can hold a 30 B-parameter dense model at \texttt{Q5\_K\_M} or a 35 B-parameter mixture-of-experts (MoE) model at the same quant, with KV-cache room left over for moderate contexts. The choice space is large: roughly a dozen credible families ship in this size range, each in three to five quantization levels, each potentially in a community ``heretic'' or abliterated finetune that strips refusal training. Picking the wrong combination costs either real wall-clock time per response or real correctness on the kinds of multi-file Rust changes that an agent must perform.
+
+This report collapses that choice space along three axes:
+
+\begin{enumerate}
+    \item \textbf{Speed}: prompt-processing and token-generation throughput at \texttt{ngl=999} (full GPU offload) with FlashAttention enabled, measured by \texttt{llama-bench} from the \texttt{llama.cpp} project.
+    \item \textbf{Rust correctness}: pass@1 and pass@2 on the Aider polyglot benchmark restricted to 30 Exercism Rust exercises, run end-to-end through the model's OpenAI-compatible chat-completions endpoint with retry-on-test-failure feedback.
+    \item \textbf{KV-cache fit}: practical context length when the cache is allowed to take whatever VRAM remains after model weights and compute buffers, both at full \texttt{fp16} and at the more aggressive \texttt{q4\_0} quantized cache.
+\end{enumerate}
+
+The framing is unapologetically operational. We do not control for training data, instruction-following style, or chat-template idiosyncrasies; instead we report what each model produces under the configuration a developer would actually use to deploy it as a local Rust assistant. That stance leads to two findings that would have been obscured by a more conventional methodology, and which we believe are the most important takeaways:
+
+\begin{itemize}
+    \item Mixture-of-experts dominates dense at the 5090 scale. The same accuracy can be obtained at three to five times the throughput by routing only 3 B parameters per token.
+    \item ``Native'' reasoning mode---the default for the Qwen3.6 family---is broken on agentic Rust workloads. The model produces tens of thousands of tokens of internal monologue and never reaches the answer-emission phase before exhausting its budget. Disabling reasoning yields strictly better results.
+\end{itemize}
+
+Section~\ref{sec:methodology} describes the hardware, software, and benchmarks. Section~\ref{sec:results} presents the speed and Rust-correctness numbers. Section~\ref{sec:discussion} interprets the speed--quality frontier and analyses the thinking-loop pathology. Section~\ref{sec:conclusion} gives the operational recommendation.

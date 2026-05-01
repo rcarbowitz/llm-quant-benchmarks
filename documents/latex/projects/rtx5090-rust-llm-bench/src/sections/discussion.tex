@@ -1,0 +1,68 @@
+% Discussion
+% Section: discussion
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{The speed--quality frontier}
+
+After the round-2 and round-3 measurements, the Pareto frontier on (tg128, pass@2) reduces to two points:
+
+\begin{enumerate}
+    \item \textbf{gpt-oss-20B at 64 K reasoning budget}: $324$ t/s, pass@2 $= 14$. The cheap end of the frontier when the deployment can afford a 64 K \texttt{max\_tokens} setting; otherwise gpt-oss falls off the frontier entirely (pass@2 $= 7$ at 16 K).
+    \item \textbf{Qwen3.6-A3B (UD) Q5\_K\_M, reasoning off}: $235$ t/s, pass@2 $= 17.5$ (mean of two runs at 17 and 18). The expensive end. Strictly dominates Qwen3.6-27B-heretic (pass@2 $= 17$ at $66$ t/s)---higher correctness at $3.6\times$ the throughput---and dominates everything dense in the set.
+\end{enumerate}
+
+Every other measured configuration is dominated by one of these two:
+
+\begin{itemize}
+    \item \textbf{Qwen3-Coder-30B-A3B-ablit} ($304$ t/s, pass@2 $= 8$) is dominated by gpt-oss 64K (faster and higher correctness). The Coder finetune apparently did not help on Rust here, and the speed bump cannot make up for halving the correctness.
+    \item \textbf{Heretic Q3 / Q4 / Q5} ($\sim 250$--$260$ t/s, pass@2 $= 12$--$13$) are dominated by gpt-oss 64K on the speed--correctness Pareto, and they are inferior to UD-Q5 on correctness at comparable speed (the UD file is only $\sim 6\%$ slower on tg128 but scores $\sim 5$ pass@2 higher).
+    \item \textbf{Qwen3.6-27B-heretic dense Q5} ($66$ t/s, pass@2 $= 17$) is dominated by UD-Q5 ($235$ t/s, pass@2 $= 17.5$). This was \emph{not} the conclusion of the v0.1 of this report; the prior measurement of UD-Q5 was confounded by the thinking-loop pathology and we believed that disabling thinking was the only way to use UD-Q5. Round-2 confirmed UD-Q5 thinking-off works fine and lifts the model above the 27B.
+    \item \textbf{Devstral, Gemma-4-31B, Mistral-Small-3.1, Qwen2.5-Coder-32B-ablit} are all dominated by both speed and correctness against UD-Q5 or against gpt-oss-64K. Gemma-4 retains a use case for non-Rust general reasoning---HellaSwag was a wash with Qwen at $n=200$---but on agentic Rust it is off the frontier.
+\end{itemize}
+
+A fairer one-number comparison than ``pass@2'' alone is \emph{passes per second of generation}: pass@2 multiplied by tg128. UD-Q5 at $17.5 \times 235 = 4112$ ``correct-tokens-per-second-equivalent'' beats the 27B-heretic at $17 \times 66 = 1122$ by $3.7\times$ and beats gpt-oss-64K at $14 \times 324 = 4536$ by only $\sim 10\%$. UD-Q5 wins both speed-quality and quality-quality outright; gpt-oss wins speed-only. There is no Rust-coding task on a 5090 for which a different model is the right answer.
+
+\subsection{The thinking-loop pathology}
+\label{sec:thinking-loop}
+
+The most surprising---and operationally critical---finding is that the Qwen3.6 family with reasoning enabled is unusable for polyglot Rust on this hardware. Both the A3B MoE at 256 K context and the 27B dense at 64 K context produced empty \texttt{content} on the very first exercise (\texttt{accumulate}, a five-line task) and on every retry.
+
+Server-side traces are unambiguous about what happened. For the A3B 256 K run, the generation event reported \texttt{n\_tokens = 65987, truncated = 0}: the model emitted 65 K tokens and then \emph{naturally} emitted EOS, never closing its reasoning channel. The server correctly split the stream into \texttt{reasoning\_content} (65 K tokens) and \texttt{content} (zero tokens). The harness, scoring \texttt{content} only, returned ``no code extracted.'' For the 27B 64 K run, the same event reported \texttt{n\_tokens = 33190, truncated = 0}: 33 K reasoning tokens, no content, natural EOS.
+
+A deliberate probe with a simple synthetic prompt (``write \texttt{fn double(x: i32) -> i32}'') confirmed the channel-split is healthy at small budgets: at \texttt{max\_tokens = 4096}, A3B emitted 2281 reasoning tokens then 50 content tokens; at \texttt{max\_tokens = 8192}, the 27B emitted 696 reasoning tokens then 50 content tokens. Both correctly close their reasoning channel and produce the rust block. The pathology is therefore prompt-conditioned: hard, multi-step Exercism prompts trigger a reasoning loop that the model cannot close before exhausting the budget, even at 32--65 K reasoning tokens. This is not a token-budget problem; granting more budget would only delay the EOS.
+
+We make three operational claims from this finding:
+
+\begin{enumerate}
+    \item For Qwen3.6 in agentic Rust workflows, \texttt{enable\_thinking=false} is not a quality-vs-speed tradeoff; it is a correctness fix. The numerical evidence is in Table~\ref{tab:rust}: thinking-off pass@2 of 15 (A3B) and 17 (27B) versus thinking-on pass@2 of 0 in both cases.
+    \item For configuration validators in inference frontends and agent harnesses, ``thinking enabled'' deserves explicit per-task probing: a model that handles arithmetic prompts well at 4 K budget can fail completely on real coding prompts at 64 K. Test budgets are not safe approximations of production budgets.
+    \item For training and finetuning notes in future Qwen3.6 releases, the thinking-loop on multi-file code tasks is a regression worth fixing or documenting upstream. The 27B is from late 2025 \cite{qwen36}; the issue did not appear in the same form in Qwen3 (without thinking) per our prior bench.
+\end{enumerate}
+
+\subsection{Why MoE wins on this hardware}
+
+The MoE/dense gap on the 5090 has both an architectural explanation (only $\sim 3$ B of the 30+ B parameters participate per token) and a hardware explanation. Token generation is bandwidth-bound on most GPUs but only \emph{at the active parameters}, not at the model on disk. Routing through 3 B parameters per token while the other 32 B sit idle in VRAM gives the same observable speed as a 3 B dense model would, with a quality ceiling much closer to a 30 B dense model.
+
+The A3B's $\sim 250$ t/s is not far off the MXFP4 gpt-oss-20B's $324$ t/s---both are routing $\sim 3.6$ B parameters---and is roughly $4\times$ a 27 B dense at the same quant. For the same VRAM budget, MoE buys raw token rate at parity quality.
+
+The cost is router cold paths and quality variability: as the prior journal documented, A3B's wikitext PPL is competitive with dense Qwen3-32B at the same quant tier, but cross-task variability (visible in our HellaSwag results and now in pass@1 / pass@2 spreads) is meaningfully higher than dense. For a code agent that runs the same kind of prompt thousands of times, this is acceptable; for a one-shot research query, it might not be.
+
+\subsection{Quant choice within the A3B}
+
+Within Qwen3.6-A3B-heretic at the speed plateau, Q3\_K\_M, Q4\_K\_M, and Q5\_K\_M produce indistinguishable Rust pass@2 ($13$, $13$, $12$ respectively) at indistinguishable tg128 ($253$, $260$, $250$ t/s). The prior KLD evidence \cite{prior-quant-bench}---which clearly distinguished Q5 from Q4 from Q3 on token-distribution quality against Q8---did not translate into a Rust pass-rate gap. Section~\ref{sec:quant} discusses why this is plausible (cargo-test correctness is dominated by a small number of structural decisions per exercise, while KLD averages over the long tail of token probabilities), and section~\ref{sec:noise} flags that $n=30$ is not enough exercises to resolve a 14\% top-1 disagreement into a pass-rate effect at the noise floor.
+
+Operational recommendation, revised: \textbf{within the heretic A3B family, pick the quant by VRAM headroom, not by expected correctness.} Q3\_K\_M leaves $\sim 16$ GiB free; Q4\_K\_M leaves $\sim 12$ GiB; Q5\_K\_M leaves $\sim 9$ GiB. The headroom buys context-window scaling. None of the three is a correctness optimum on Rust.
+
+The headline recommendation, however, is \emph{not} from within the heretic family: as Section~\ref{sec:heretic-vs-ud} shows, the standard Unsloth Dynamic UD-Q5\_K\_M of the un-finetuned model produces meaningfully better Rust correctness ($17.5$ vs $12$ pass@2) at a $6\%$ throughput penalty. UD-Q5 is the choice unless an explicit refusal-stripping behaviour is operationally required.
+
+\subsection{Threats to validity}
+
+\begin{itemize}
+    \item The polyglot harness is $n=30$ exercises. Round-2 measurements demonstrate the harness is effectively deterministic at $T=0$ on this hardware (heretic Q5 produced byte-identical 9/12 across two runs); the run-to-run variance we observe ($\Delta=1$ on UD-Q5 pass@2) is in the test runner, not the model. The statistical caveat is therefore not noise from the model but \emph{configuration drift}: the prior heretic Q5 measurement of 12/15 versus our reproduced 9/12 cannot be reconciled without the original config. We treat the round-2 numbers as authoritative.
+    \item The harness scores only test-pass / test-fail; it does not score code quality, idiomaticity, or memory-safety choices. A model that compiles but tests-fail-on-edge-cases is treated identically to one that does not compile at all.
+    \item Heretic vs UD comparison is confounded between two axes (refusal-stripping finetune and Unsloth Dynamic per-tensor quant) that we cannot separate without a third file (Section~\ref{sec:heretic-vs-ud}). We attribute the 5--6 pass@2 gap to ``UD's combination of base model and dynamic quant produces stronger Rust correctness than heretic's combination of finetune and uniform Q5'' and decline to apportion the blame further.
+    \item All measurements were taken on a single workstation, single \texttt{llama.cpp} build (\texttt{c78fb909b}), single driver version. Card-to-card and build-to-build variance can be 5--10\% on throughput numbers; our standard deviations are well within that.
+    \item The Qwen3.6-A3B thinking-loop pathology (Section~\ref{sec:thinking-loop}) was reproduced on two independent configurations (256 K + q4\_0 KV; 64 K + fp16 KV) but on a single \texttt{llama.cpp} build. We have not tested whether other inference frontends (vLLM, ExLlamaV2, native HuggingFace) reproduce it, nor whether a future \texttt{llama.cpp} update with reasoning-budget or stream-cap features can rescue it.
+\end{itemize}

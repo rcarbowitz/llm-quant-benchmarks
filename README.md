@@ -15,10 +15,13 @@ Raw logs and aggregated tables for every run live under `results/`.
 ## Layout
 
 ```
+benches/perplexity-kld/   # llama-perplexity PPL + KLD vs Q8 reference (WikiText-2)
+benches/hellaswag/        # HellaSwag (raw-likelihood + generate-and-grade)
+benches/polyglot/         # Aider-style polyglot code-completion + Exercism corpus
+benches/cross-family/     # reasoning-model orchestrator (think on/off, budgeted)
 benches/fin-bench/        # synthetic financial doc extraction harness
 benches/paper-bench/      # arXiv long-context QA harness
 results/                  # logs + JSON + RESULTS.md from real runs
-results/polyglot/         # per-language exercise outputs
 results/cross-family/     # per-config prompt-suite outputs
 results/speed/            # tok/s tables
 scripts/fetch_datasets.sh # WikiText-2 + HellaSwag
@@ -67,9 +70,9 @@ paper-bench scoring scripts.
 ln -s /path/to/llama.cpp/build ./build
 
 # Reproduce one bench:
-bash results/run_hellaswag.sh                     # uses ./build/bin/ by default
+bash benches/hellaswag/run_hellaswag.sh           # uses ./build/bin/ by default
 LLAMA_BIN_DIR=/path/to/llama.cpp/build/bin \
-    bash results/run_cross_family.sh qwen36_a3b_q5
+    bash benches/cross-family/run_cross_family.sh qwen36_a3b_q5
 ```
 
 The runners auto-resolve the repo root and read `LLAMA_BIN` /

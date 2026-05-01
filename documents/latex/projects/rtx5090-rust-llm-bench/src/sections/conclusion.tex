@@ -1,0 +1,63 @@
+% Conclusion
+% Section: conclusion
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\subsection{The operational recommendation}
+
+For agentic Rust coding on a 32 GB RTX 5090, our primary recommendation is:
+
+\begin{quote}
+\textbf{Qwen3.6-35B-A3B at \texttt{UD-Q5\_K\_M} (the standard Unsloth Dynamic quant of the un-finetuned base model), with reasoning disabled (\texttt{enable\_thinking=false}), running on \texttt{llama.cpp} with \texttt{-ngl 999 -fa on}.}
+\end{quote}
+
+This configuration:
+
+\begin{itemize}
+    \item Passes 17--18 of 30 Exercism Rust exercises within two attempts (mean 17.5 over two runs)---the highest pass@2 in the comparison set, tying the dense Qwen3.6-27B-heretic at $3.6\times$ the throughput.
+    \item Generates output at 235 tokens per second, $3.6\times$ to $4.5\times$ faster than every dense competitor at this quality level.
+    \item Uses 24.6 GiB of VRAM for weights, leaving room for a 16 K-token \texttt{fp16} KV cache or, with \texttt{q4\_0} KV cache quantization, a 256 K-token cache on the same 32 GB card. The long-context probe (Section~\ref{sec:results}) loaded cleanly with $4.1$ GiB of headroom.
+\end{itemize}
+
+\subsection{Secondary recommendations by use case}
+
+\begin{description}
+    \item[Cheap end of the frontier (interactive use, willing to trade correctness for speed)] gpt-oss-20B at \texttt{UD-Q8\_K\_XL}, reasoning enabled, with \texttt{max\_tokens = 65536}. 14/30 pass@2 at 324 t/s. Roughly equivalent to Gemma-4-31B at $6\times$ the throughput. Note the budget requirement: at the $16$ K default, gpt-oss falls to 7/30 pass@2 and is no longer competitive.
+    \item[Maximum context window with no KV cache quantization] Qwen3.6-A3B-heretic Q3\_K\_M or Q4\_K\_M, reasoning disabled. The within-heretic family is interchangeable on Rust correctness (Section~\ref{sec:quant}), so pick by VRAM headroom. Q3 leaves $\sim 16$ GiB for KV cache, which buys substantial \texttt{fp16} context window. Pass@2 of $13$ is below the UD-Q5 mean but inside the operational band.
+    \item[Refusal-stripped behavior is a hard requirement] Qwen3.6-A3B-heretic Q3\_K\_M is the speed--quality optimum within the heretic family ($253$ t/s, pass@2 $= 13$). The 5--6 pass@2 gap to UD-Q5 is the explicit operational cost of staying with a heretic finetune.
+    \item[Maximum quality, dense fallback] Qwen3.6-27B-heretic Q5\_K\_M, reasoning disabled. 17/30 pass@2 at 66 t/s. Useful only if the agent loop is dominated by build-and-test wall-clock and the $4\times$ generation slowdown is invisible to the user.
+\end{description}
+
+\subsection{What not to use}
+
+\begin{description}
+    \item[Mistral-Small-3.1-24B Q8\_0] Effectively zero capability on Exercism Rust ($1/30$). Excellent at general chat, unsuitable as a coding agent.
+    \item[gpt-oss-20B UD-Q8\_K\_XL at 16 K budget] Fastest model in the entire set ($324$ t/s), but its reasoning channel is verbose and exhausts a 16 K \texttt{max\_tokens} budget on 16 of 30 exercises. At 64 K budget the same model is competitive with Gemma-4-31B (Section~\ref{sec:gptoss-budget}); deploy only with the larger budget.
+    \item[Devstral-24B-ablit Q5\_K\_M] $5/30$ pass@2 at $86$ t/s---outclassed on quality by the A3B and on speed by every other MoE.
+    \item[Qwen2.5-Coder-32B-ablit Q4\_K\_M] Did not run on the polyglot harness (older chat-template assumptions); its $69.8$ t/s alone places it below the dense frontier. Superseded by Qwen3-Coder-30B-A3B in the same family.
+    \item[Any Qwen3.6 with reasoning enabled, on agentic coding] The thinking-loop pathology (Section~\ref{sec:thinking-loop}) renders this configuration unusable on multi-step Rust prompts. Until the upstream model behavior changes, treat \texttt{enable\_thinking=false} as a hard requirement for agentic Rust use.
+\end{description}
+
+\subsection{Future work}
+
+Three actionable open threads remain after rounds 2 and 3:
+
+\begin{enumerate}
+    \item Whether a smaller \texttt{reasoning-budget} cap or a system-prompt nudge can rescue Qwen3.6 thinking-on for agentic coding. The synthetic-prompt probes show the model can produce a final answer when reasoning is naturally short; whether the answer quality survives an artificial reasoning truncation is unknown.
+    \item Whether the heretic-vs-UD gap on Rust correctness comes from the refusal-stripping finetune or from the Unsloth Dynamic per-tensor quant scheme. Resolving this would require either a heretic-with-UD-quant file or a base-with-uniform-Q5 file, neither of which is currently published.
+    \item Whether the apparent quant-insensitivity within the heretic A3B (Q3 = Q4 = Q5 on Rust pass-rate at $n=30$) survives a larger benchmark. The full Aider polyglot at $n \approx 200$ would resolve a 14\% top-1 disagreement into a real or null effect.
+\end{enumerate}
+
+We close with a confidence assessment per the project's house style. (Confidences below reflect the round-2/round-3 measurements.)
+
+\begin{itemize}
+    \item Speed numbers and ranking: confidence \textbf{0.95}. Multiple-run means with $<2\%$ standard deviation, single build, single card.
+    \item Rust pass@2 ranking, top two (UD-Q5 and 27B-heretic both at $\sim 17$): confidence \textbf{0.85}. UD-Q5 was measured twice; 27B-heretic once. The pass@2 tie is robust to the harness's $\pm 1$ noise envelope.
+    \item ``UD-Q5 strictly dominates 27B-heretic on the (speed, correctness) Pareto frontier'': confidence \textbf{0.9}. UD-Q5 is faster on tg128 by $3.6\times$ and ties or beats on pass@2.
+    \item ``Heretic-Q5 is meaningfully worse than UD-Q5 on Rust correctness ($\Delta \approx 5.5$ pass@2)'': confidence \textbf{0.85}. Two-run UD vs two-run heretic; gap is well outside the noise envelope; cause is confounded between finetune and quant scheme.
+    \item ``Within heretic A3B, Q3/Q4/Q5 are interchangeable on Rust correctness'': confidence \textbf{0.6}. Three single-run measurements all within the noise envelope; we cannot distinguish ``no effect'' from ``small effect $n=30$ cannot resolve.''
+    \item ``Thinking-on Qwen3.6 is broken on multi-step Rust'': confidence \textbf{0.9}. Two independent runs (different model, different context, different KV scheme) showed the identical pathology; the small-prompt probe ruled out a benign cause.
+    \item ``MoE dominates dense at this scale for Rust agentic coding'': confidence \textbf{0.9}. Both speed and correctness evidence agree, the speed gap is large enough to absorb any reasonable correctness measurement noise.
+    \item ``gpt-oss-20B at 64 K budget is a viable cheap-end Pareto point'': confidence \textbf{0.85}. Single-run measurement, but the budget delta (16K $\to$ 64K) doubled pass@2 and halved truncations---directional evidence is unambiguous.
+\end{itemize}

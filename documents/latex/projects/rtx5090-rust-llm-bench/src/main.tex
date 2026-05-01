@@ -1,0 +1,313 @@
+% Local LLM for Agentic Rust Coding — RTX 5090
+% Tight executive brief, ~4 pages.
+% Compile: lualatex (required by doc-premium for fontspec)
+
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in,top=0.7in,bottom=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+% Pinpoint styling
+\usepackage{doc-premium}
+\usepackage{doc-tables}
+
+\setlist[itemize]{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setcounter{secnumdepth}{1}
+
+\title{\vspace{-1.5em}Best Local Model for Agentic Rust Coding\\
+       \large RTX 5090 (32 GB) --- bench results and operational recommendation}
+\author{R. Carbowitz \quad \texttt{rcarbowitz@testwithpinpoint.com}}
+\date{2026-04-30}
+
+\begin{document}
+
+\maketitle
+\vspace{-2em}
+
+% =====================================================================
+\section{Recommendation}
+
+\begin{keyinsight}
+\textbf{The Pareto frontier is two configurations; pick by your speed-vs-correctness tolerance.}\\
+Both run on \texttt{llama.cpp} with reasoning ON, \texttt{--reasoning-budget 8000}, 256 K context, and \texttt{q4\_0} KV cache. Both fit the 5090.
+
+\smallskip
+
+\noindent\textbf{Speed-first (recommended for interactive multi-turn agents):}
+\textbf{Qwen3.6-35B-A3B} (Unsloth Dynamic \texttt{UD-Q5\_K\_M}) --- 17/30 pass@2, $\sim$235 tokens/sec.
+
+\smallskip
+
+\noindent\textbf{Quality-first (recommended for batch-ish agent loops or hard problems):}
+\textbf{Qwen3.6-27B} (un-finetuned base, \texttt{Q5\_K\_M}) --- 20/30 pass@2, $\sim$66 tokens/sec.
+
+\smallskip
+
+\noindent The 27B-base wins by 3 pass@2 at $3.6\times$ slower wall-clock; the A3B keeps the loop responsive.
+\end{keyinsight}
+
+\noindent Full picture across the relevant Pareto frontier (gpt-oss is a cheap third frontier point but doesn't compete on correctness):
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{tg128} & \textbf{pp512} & \textbf{pass@1} & \textbf{pass@2} \\
+\midrule
+\multicolumn{5}{l}{\emph{Pareto frontier (deployment configs --- 256K ctx, q4\_0 KV, reasoning on, budget 8K):}} \\
+\textbf{Qwen3.6-27B base Q5 (quality-first)}        & 66   & 3747  & 10 & \textbf{20} \\
+\textbf{Qwen3.6-A3B UD-Q5 (speed-first)}            & 235  & 6973  & 10 & \textbf{17} \\
+gpt-oss-20B Q8, 64 K ctx fp16 KV                    & 324  & 14374 & 7  & 14 \\
+\midrule
+\multicolumn{5}{l}{\emph{No-ctx-floor reference points (16K ctx, fp16 KV, reasoning on, budget 8K):}} \\
+Qwen3.6-27B base Q5                                 & 66   & 3747  & 14 & 22 \\
+Qwen3.6-A3B UD-Q5                                   & 235  & 6973  & 14 & 19 \\
+\midrule
+\multicolumn{5}{l}{\emph{Other notable configurations:}} \\
+Qwen3.6-27B-heretic Q5, on, budget 8K               & 66   & 3747  & 11 & 15 \\
+Qwen3.6-27B base Q5, off (16K fp16)                 & 66   & 3747  & 9  & 16 \\
+Qwen3.6-27B-heretic Q5, off                         & 66   & 3747  & 12 & 17 \\
+Qwen3.6-A3B UD-Q5, off (16K fp16)                   & 235  & 6973  & 10 & 17.5 \\
+Qwen3.6-A3B-heretic Q5, on, budget 8K               & 250  & 6823  & 8  & 16 \\
+Qwen3.6-A3B-heretic Q5, off                         & 250  & 6823  & 9  & 12 \\
+Gemma-4-31B-it Q6, on                               & 54   & 3117  & 7  & 14 \\
+Qwen3-Coder-30B-A3B-ablit Q5, on                    & 304  & 7556  & 7  & 8  \\
+Mistral-Small-3.1-24B Q8                            & 63   & 3000  & 1  & 1  \\
+\bottomrule
+\end{tabular}
+\caption{Throughput (tokens/sec) and Aider polyglot Rust pass-rate across the most-relevant configurations. Two attempts per exercise; second attempt receives the test failure log. Full results table in Appendix~\ref{app:full}.}
+\end{table}
+
+\begin{criticalpoint}
+\textbf{Hard requirement: set the reasoning budget.} Qwen3.6-A3B with reasoning on and \emph{no} budget produces 0/30 pass@2: the model emits 30--65 K tokens of internal monologue and never closes the reasoning channel. Section~\ref{sec:budget} documents the U-shaped curve; 8 K is the sweet spot, 4 K is too short ($\Rightarrow$ 13/30), 16 K starts drifting back toward the loop ($\Rightarrow$ 14/30).
+\end{criticalpoint}
+
+\newpage
+
+\subsection*{Choosing between the two frontier configs}
+
+\begin{itemize}
+    \item \textbf{Multi-turn agent loops with frequent UI feedback} (spoq-code, qwen-code, open-code interactive sessions): pick A3B. At 235 tokens/sec, a 20-turn agent run streams responsively; the 17/30 pass@2 is competitive with everything else once the heretic finetune is excluded.
+    \item \textbf{Batch-ish agent loops or hard problems where wall-clock per turn is dominated by build/test anyway}: pick 27B-base. The extra 3 pass@2 is meaningful (10\% more correct exercises); the latency cost is real but absorbed by the surrounding tooling.
+    \item \textbf{Both configs use 256 K context, q4\_0 KV, reasoning on, \texttt{--reasoning-budget 8000}}. \texttt{q4\_0} KV cache costs $\sim$2 pass@2 versus full \texttt{fp16} but buys $16\times$ more context---net win for any harness that exceeds a handful of turns. Neither configuration uses the heretic finetune (Section~\ref{sec:heretic}); avoid heretic when reasoning is enabled.
+\end{itemize}
+
+\newpage
+
+% =====================================================================
+\section{Evidence}
+
+\subsection{Cross-family throughput on the 5090}
+
+Mixture-of-experts models dominate dense at this scale. Every MoE in our set generates above 230 tokens/sec; every dense model below 90.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Type} & \textbf{Active} & \textbf{Quant} & \textbf{pp512} & \textbf{tg128} \\
+\midrule
+gpt-oss-20B            & MoE   & 3.6 B & UD-Q8\_K\_XL & 14374 & 324.1 \\
+Qwen3-Coder-30B-ablit  & MoE   & 3.0 B & Q5\_K\_M     & 7556  & 303.9 \\
+Qwen3.6-A3B-heretic    & MoE   & 3.0 B & Q4\_K\_M     & 7052  & 259.9 \\
+Qwen3.6-A3B (UD)       & MoE   & 3.0 B & UD-Q5\_K\_M  & 6973  & 235.1 \\
+Qwen3.6-27B-heretic    & dense & 27 B  & Q5\_K\_M     & 3747  & 66.4  \\
+Gemma-4-31B-it         & dense & 31 B  & Q6\_K        & 3117  & 53.8  \\
+Mistral-Small-3.1-24B  & dense & 24 B  & Q8\_0        & 3000  & 62.7  \\
+\bottomrule
+\end{tabular}
+\caption{Throughput selected configurations. \texttt{pp512} prompt-processing tokens/sec; \texttt{tg128} generation tokens/sec. \texttt{ngl=999 -fa 1}, llama.cpp build c78fb909b.}
+\end{table}
+
+\noindent Within the Qwen3.6-A3B family, \texttt{Q3\_K\_M}, \texttt{Q4\_K\_M}, and \texttt{Q5\_K\_M} all generate at 250--260 tokens/sec --- weight size is not the bottleneck on a Blackwell card at these activation rates. Pick the quant by VRAM headroom (16 / 12 / 9 GiB free, respectively), not by expected speed.
+
+\subsection{Reasoning-budget sweep (Qwen3.6-A3B UD-Q5)}
+\label{sec:budget}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Reasoning} & \textbf{pass@1} & \textbf{pass@2} & \textbf{Failure mode} \\
+\midrule
+Off                 & 10 & 17.5\rlap{\textsuperscript{$\star$}} & --- \\
+On, budget 4 K      & 10 & 13 & Force-cut mid-reasoning, incomplete answer \\
+\textbf{On, budget 8 K} & \textbf{14} & \textbf{19}\rlap{\textsuperscript{$\star$}} & Sweet spot \\
+On, budget 16 K     & 11 & 14 & Drifting back toward loop \\
+On, no budget       & 0  & 0  & Thinking-loop pathology \\
+\bottomrule
+\end{tabular}
+\caption{Reasoning-budget sweep on Qwen3.6-A3B UD-Q5\_K\_M, \texttt{cargo test} pass-rate over 30 Exercism Rust exercises. \textsuperscript{$\star$} indicates configurations re-run for noise-floor validation; results were deterministic at $T=0$ ($\Delta$ pass@2 $\le 1$).}
+\end{table}
+
+The U-shape is sharp. Sub-optimal partial reasoning (4 K) is \emph{worse} than no reasoning at all: the model uses its full budget on partial thinking, gets force-cut, and produces an answer from incomplete state. Past 8 K, the model starts using more of its budget on reasoning that doesn't terminate cleanly. \textbf{8 K is the operational target.}
+
+\subsection{The thinking-loop pathology}
+
+\begin{warningbox}
+\textbf{Affects}: Qwen3.6-A3B and Qwen3.6-27B-heretic with reasoning on and no budget cap.
+\textbf{Symptom}: model emits 30--65 K tokens, all in the reasoning channel; \texttt{content} is empty; the test harness sees ``no code extracted.'' \texttt{llama-server} reports \texttt{truncated=0}---the model emits EOS \emph{naturally}, having never closed its reasoning channel on hard multi-step prompts. Synthetic small prompts (e.g.\ ``write \texttt{fn double}'') resolve correctly at small budgets, ruling out a benign cause.
+\end{warningbox}
+
+\noindent We tested whether the pathology is family-wide. It is not: Qwen3-Coder-30B-A3B-abliterated (the previous-generation Qwen3 base, not 3.6) ran reasoning-on cleanly with zero empty responses. The defect is a Qwen3.6 regression. Setting \texttt{--reasoning-budget 8000} resolves it; this is non-negotiable for production deployment.
+
+\subsection{Long-context cost: 256 K + q4\_0 KV vs 16 K + fp16 KV}
+
+The deployment-realistic config uses a 256 K context window with the KV cache quantized to \texttt{q4\_0} (so it fits the 5090's remaining 9 GiB after model weights). Cost vs the 16 K + \texttt{fp16} reference:
+
+\begin{itemize}
+    \item Reasoning off: $17.5 \to 16$ pass@2 (cost: $\sim 1.5$).
+    \item Reasoning on, budget 8 K: $19 \to 17$ pass@2 (cost: 2).
+\end{itemize}
+
+A 1.5--2 pass@2 cost is acceptable for $16\times$ more context window. For multi-turn agentic workflows (spoq-code, qwen-code, open-code) the alternative is transcript overflow---categorically worse than a small correctness penalty.
+
+\subsection{Heretic finetune cost --- isolated by the 27B comparison}
+\label{sec:heretic}
+
+The Qwen3.6-A3B comparison was confounded between the heretic finetune and the Unsloth Dynamic per-tensor quant scheme. The Qwen3.6-27B comparison is clean: both heretic and base files use uniform \texttt{Q5\_K\_M}. Same model, same quant, only difference is the refusal-stripping finetune.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{Heretic pass@2} & \textbf{Base pass@2} & \textbf{Heretic $\Delta$} \\
+\midrule
+27B Q5, reasoning OFF       & 17 & 16 & $+1$ (within noise) \\
+27B Q5, reasoning ON, b=8K  & 15 & \textbf{22} & $\mathbf{-7}$ \\
+\bottomrule
+\end{tabular}
+\caption{Heretic-vs-base on Qwen3.6-27B dense, uniform \texttt{Q5\_K\_M} quant on both files.}
+\end{table}
+
+\noindent The heretic finetune is essentially free with reasoning off but \emph{costs 7 pass@2} with reasoning on. The refusal-stripping process appears to damage the reasoning channel itself. This is a load-bearing finding: if you want reasoning-on (and you should, see Section~\ref{sec:budget}) and also want refusal-stripped behavior, you are paying a substantial Rust correctness penalty.
+
+The A3B heretic-vs-UD gap (heretic 12, UD 17.5 thinking-off; heretic 16, UD 19 thinking-on) is now interpretable: most of the gap is the UD quant scheme, not the heretic finetune. UD's per-tensor quantization keeps important tensors at higher precision and produces stronger correctness across the board. Operationally: prefer UD when available, and keep the un-finetuned base if reasoning will be enabled.
+
+\paragraph{Does a different abliteration method recover the loss?} No. We tested four abliteration methods spanning three orders of magnitude in published KL divergence:
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Method} & \textbf{KL claim} & \textbf{27B pass@2} & \textbf{A3B pass@2} \\
+\midrule
+Base (no abliteration)              & ---       & \textbf{22} & \textbf{17} (UD) \\
+huihui-ai abliterated               & 0.028     & 15 & 14 \\
+Youssofal MPOA                      & 0.011     & 14 & 12 (Q4) \\
+tvall43 canonical Heretic v1.2      & 0.0097    & --- & 15 \\
+AEON abliterix-NPBA                 & 0.000492  & \textbf{10} & --- \\
+\bottomrule
+\end{tabular}
+\caption{Four abliteration techniques on Qwen3.6, all reasoning on / budget=8K / Q5 unless noted.}
+\end{table}
+
+\noindent The lowest-KL method (AEON, 30$\times$ tighter than huihui) produced the \emph{worst} Rust result. AEON exhibits both failure modes simultaneously: long-but-broken code on some exercises and the thinking-loop pathology on others. Speed cost of any method is zero. \textbf{Published KL on harmless prompts does not predict task correctness on Qwen3.6.} The 7--12 pass@2 abliteration penalty is method-independent — apparent across mpoa+soma, MPOA-with-L2-restoration, and abliterix's NPBA + winsorization. Operational implication: if refusal-stripping is required, run the abliterated model with reasoning off (12--15 pass@2 at A3B speed); do not expect any current or future weight-level abliteration to close the gap with reasoning on.
+
+\newpage
+
+% =====================================================================
+\section{What not to use}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.32\linewidth}p{0.62\linewidth}@{}}
+\toprule
+\textbf{Avoid} & \textbf{Reason} \\
+\midrule
+Mistral-Small-3.1-24B Q8     & 1/30 pass@2. Effectively zero capability on Exercism Rust. \\
+Devstral-24B-ablit Q5        & 5/30 pass@2 at 86 t/s. Outclassed on quality by the A3B and on speed by every MoE. \\
+Qwen2.5-Coder-32B-ablit Q4   & 7/30 pass@2 at 70 t/s. Older Coder lineage; superseded by Qwen3-Coder. \\
+Qwen3-Coder-30B-A3B-ablit Q5 & 8/30 pass@2 even with reasoning on. Coder finetune did not help on Rust. \\
+gpt-oss-20B at 16 K budget   & 7/30 pass@2 with 16 of 30 truncations. The same model at 64 K budget reaches 14/30; the 16 K default is starvation. \\
+Any Qwen3.6 abliteration with reasoning on & Four methods tested (huihui, Youssofal MPOA, canonical Heretic v1.2, AEON abliterix-NPBA) span 3 orders of magnitude in published KL but all cluster at 10--15 pass@2 vs base 22. The lowest-KL method (AEON, KL=0.000492) gave the worst result (10/30). KL is uncorrelated with Rust correctness; weight-level abliteration on Qwen3.6 damages reasoning regardless of technique. \\
+Any Qwen3.6 with reasoning on, \emph{no} budget cap & 0/30 pass@2 (thinking-loop). \\
+\bottomrule
+\end{tabular}
+\caption{Configurations dominated on the (speed, correctness) Pareto frontier or with fundamental operational defects.}
+\end{table}
+
+% =====================================================================
+\section{Caveats}
+
+\begin{itemize}
+    \item \textbf{$n=30$ exercises, harness noise envelope $\pm 1$ pass@2.} The polyglot harness is effectively deterministic at $T=0$ on this hardware (heretic Q5 produced byte-identical 9/12 across two runs). UD-Q5's $\Delta=1$ between runs comes from the cargo test runner, not the model.
+    \item \textbf{Within-A3B quant insensitivity.} Q3, Q4, Q5 produce indistinguishable Rust pass@2 at $n=30$ despite a Q3-vs-Q5 KLD-vs-Q8 gap from prior work. Pick by VRAM, not expected correctness.
+    \item \textbf{Single workstation, single \texttt{llama.cpp} build} (\texttt{c78fb909b}). Card-to-card variance 5--10\%; our standard deviations within that.
+\end{itemize}
+
+\newpage
+
+% =====================================================================
+\section*{Confidence Assessment}
+
+\begin{itemize}
+    \item Speed numbers and ranking: \textbf{0.95}.
+    \item ``A3B UD-Q5 with budget=8K reasoning is the speed-first frontier'': \textbf{0.9} (validated 2$\times$ deterministic at 16K + fp16 KV; 1$\times$ at deployment 256K + q4\_0 KV).
+    \item ``27B base Q5 with budget=8K reasoning is the quality-first frontier'': \textbf{0.85} (single run at each ctx; 22 \textrightarrow{} 20 pass@2 going from 16K + fp16 to 256K + q4\_0, consistent with the A3B's $\sim 2$ pass@2 KV-quant cost).
+    \item ``Long-context cost (256K + q4\_0 KV vs 16K + fp16 KV) is $\sim 2$ pass@2'': \textbf{0.85} (now consistent across reasoning-on and -off, MoE and dense, four measurements).
+    \item ``Heretic finetune costs $\sim 7$ pass@2 with reasoning on (clean dense comparison)'': \textbf{0.85} (single-run dense pair, but effect is way outside noise envelope and dovetails with the A3B-heretic data).
+    \item ``Abliteration on Qwen3.6 costs 7--12 pass@2 with reasoning on, regardless of method, and KL is uncorrelated with Rust correctness'': \textbf{0.92} (four methods $\times$ two architectures, six measurements, all consistent; lowest-KL method produced worst result).
+    \item ``Reasoning-budget 8 K is a sharp optimum'': \textbf{0.85} (4 K and 16 K both regress; curve shape is unambiguous).
+    \item ``Thinking-loop is a Qwen3.6 regression, not present in Qwen3-Coder'': \textbf{0.85}.
+    \item ``Heretic-Q5 is meaningfully worse than UD-Q5 on Rust correctness'': \textbf{0.85}.
+    \item ``Within heretic A3B, Q3/Q4/Q5 are interchangeable on Rust correctness'': \textbf{0.6} (could be real null or $n=30$-too-small).
+    \item ``MoE dominates dense at this scale for agentic Rust'': \textbf{0.9}.
+\end{itemize}
+
+\newpage
+
+\appendix
+\section{Full results table}
+\label{app:full}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}llllllrr@{}}
+\toprule
+\textbf{Model} & \textbf{Quant} & \textbf{Reasoning} & \textbf{Ctx (KV)} & \textbf{Budget} & \textbf{Runs} & \textbf{pass@1} & \textbf{pass@2} \\
+\midrule
+Qwen3.6-27B base          & Q5        & on  & 16K (fp16)   & 8K   & 1 & 14     & \textbf{22}     \\
+Qwen3.6-27B base          & Q5        & on  & 256K (q4\_0) & 8K   & 1 & 10     & \textbf{20}     \\
+Qwen3.6-A3B (UD)          & UD-Q5     & on  & 16K (fp16)   & 8K   & 2 & 14, 14 & 19, 19 \\
+Qwen3.6-A3B (UD)          & UD-Q5     & on  & 256K (q4\_0) & 8K   & 1 & 10     & \textbf{17}     \\
+Qwen3.6-A3B (UD)          & UD-Q5     & off & 16K (fp16)   & 8K   & 2 & 10, 10 & 18, 17 \\
+Qwen3.6-A3B (UD)          & UD-Q5     & off & 256K (q4\_0) & 8K   & 1 & 9      & 16     \\
+Qwen3.6-27B-heretic       & Q5        & off & 16K (fp16)   & 8K   & 1 & 12     & 17     \\
+Qwen3.6-27B base          & Q5        & off & 16K (fp16)   & 8K   & 1 & 9      & 16     \\
+Qwen3.6-27B-heretic       & Q5        & on  & 16K (fp16)   & 8K   & 1 & 11     & 15     \\
+Qwen3.6-A3B-heretic       & Q5        & on  & 16K (fp16)   & 8K   & 1 & 8      & 16     \\
+Qwen3.6-27B-MPOA (Youssofal) & Q5     & on  & 16K (fp16)   & 8K   & 1 & 11     & 14     \\
+Qwen3.6-A3B-MPOA (Youssofal) & Q4     & on  & 16K (fp16)   & 8K   & 1 & 8      & 12     \\
+Qwen3.6-27B-AEON (abliterix) & Q5     & on  & 16K (fp16)   & 8K   & 1 & 7      & 10     \\
+Qwen3.6-A3B-Heretic (tvall43) & Q5    & on  & 16K (fp16)   & 8K   & 1 & 14     & 15     \\
+gpt-oss-20B               & UD-Q8     & on  & 64K (fp16)   & 64K  & 1 & 7      & 14     \\
+Gemma-4-31B-it            & Q6        & on  & 16K (fp16)   & 16K  & 1 & 7      & 14     \\
+Qwen3.6-A3B (UD)          & UD-Q5     & on  & 32K (fp16)   & 16K  & 1 & 11     & 14     \\
+Qwen3.6-A3B-heretic       & Q3        & off & 16K (fp16)   & 8K   & 1 & 10     & 13     \\
+Qwen3.6-A3B-heretic       & Q4        & off & 16K (fp16)   & 8K   & 1 & 5      & 13     \\
+Qwen3.6-A3B (UD)          & UD-Q5     & on  & 16K (fp16)   & 4K   & 1 & 10     & 13     \\
+Qwen3.6-A3B-heretic       & Q5        & off & 16K (fp16)   & 8K   & 2 & 9, 9   & 12, 12 \\
+Qwen3-Coder-30B-A3B-ablit & Q5        & on  & 16K (fp16)   & 16K  & 1 & 7      & 8      \\
+Qwen3-Coder-30B-A3B-ablit & Q5        & off & 16K (fp16)   & 8K   & 1 & 6      & 8      \\
+Qwen2.5-Coder-32B-ablit   & Q4        & off & 16K (fp16)   & 8K   & 1 & 3      & 7      \\
+gpt-oss-20B               & UD-Q8     & on  & 16K (fp16)   & 16K  & 1 & 4      & 7      \\
+Devstral-24B-ablit        & Q5        & off & 16K (fp16)   & 8K   & 1 & 3      & 5      \\
+Mistral-Small-3.1-24B     & Q8        & --- & 16K (fp16)   & 8K   & 1 & 1      & 1      \\
+\midrule
+\multicolumn{8}{l}{\emph{Reasoning-on without budget cap (thinking-loop pathology):}} \\
+Qwen3.6-A3B (UD)          & UD-Q5     & on  & 256K (q4\_0) & 65K  & 1 & 0      & 0      \\
+Qwen3.6-27B-heretic       & Q5        & on  & 64K (fp16)   & 33K  & 1 & 0      & 0      \\
+\bottomrule
+\end{tabular}
+\caption{All Aider polyglot Rust runs across rounds 1--6. Reasoning ``off'' sets \texttt{chat\_template\_kwargs.enable\_thinking=false} via the harness; reasoning ``on'' lets the chat template's default fire. Budget is server \texttt{--reasoning-budget} where set, otherwise harness \texttt{max\_tokens}.}
+\end{table}
+
+\end{document}

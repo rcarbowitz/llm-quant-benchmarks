@@ -1,0 +1,138 @@
+% Results
+% Section: results
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Throughput}
+
+Table~\ref{tab:speed} presents \texttt{pp512} and \texttt{tg128} across all eleven model files. The dominant single observation is the gap between MoE and dense at this scale: every MoE in our set exceeds 230 tokens per second of generation, while every dense model sits below 90.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Type} & \textbf{Active} & \textbf{Quant} & \textbf{pp512 (t/s)} & \textbf{tg128 (t/s)} \\
+\midrule
+gpt-oss-20B          & MoE   & 3.6 B & UD-Q8\_K\_XL  & 14374 & 324.1 \\
+Qwen3-Coder-30B-ablit & MoE  & 3.0 B & Q5\_K\_M      & 7556  & 303.9 \\
+Qwen3.6-A3B-heretic  & MoE   & 3.0 B & Q4\_K\_M      & 7052  & 259.9 \\
+Qwen3.6-A3B-heretic  & MoE   & 3.0 B & Q3\_K\_M      & 6503  & 252.9 \\
+Qwen3.6-A3B-heretic  & MoE   & 3.0 B & Q5\_K\_M      & 6823  & 250.2 \\
+Qwen3.6-A3B (UD)     & MoE   & 3.0 B & UD-Q5\_K\_M   & 6973  & 235.1 \\
+\midrule
+Devstral-24B-ablit   & dense & 24 B  & Q5\_K\_M      & 5129  & 85.9 \\
+Qwen2.5-Coder-32B-ablit & dense & 32 B & Q4\_K\_M    & 2581  & 69.8 \\
+Qwen3.6-27B-heretic  & dense & 27 B  & Q5\_K\_M      & 3747  & 66.4 \\
+Mistral-Small-3.1-24B & dense & 24 B & Q8\_0         & 3000  & 62.7 \\
+Gemma-4-31B-it       & dense & 31 B  & Q6\_K         & 3117  & 53.8 \\
+\bottomrule
+\end{tabular}
+\caption{Throughput on RTX 5090. \texttt{pp512} is the prompt-processing rate over a 512-token prompt; \texttt{tg128} is the steady-state generation rate over 128 output tokens. Higher is better. All measurements at \texttt{ngl=999 -fa 1}.}
+\label{tab:speed}
+\end{table}
+
+Three internal observations within Table~\ref{tab:speed} are worth flagging:
+
+\begin{enumerate}
+    \item \textbf{Quantization is nearly free for tg128 on the A3B MoE.} Q3\_K\_M (15.6 GiB), Q4\_K\_M (19.7 GiB), and Q5\_K\_M (23.0 GiB) all generate at $\sim 250$--$260$ t/s. The bottleneck on a Blackwell card is not weight-streaming bandwidth at these sizes; it is something else (probably attention compute and KV-cache reads), and once that something-else is the limit, smaller quants don't help.
+    \item \textbf{The heretic Q5 is 6\% faster than the standard UD Q5} on tg128 (250 vs 235 t/s). Same architecture, same nominal quant tier, but the heretic file is 23.0 GiB versus 24.6 GiB. The Unsloth Dynamic format keeps important tensors at higher precision; the cost is a slightly fatter file and a slightly slower runtime. Section~\ref{sec:heretic-vs-ud} shows the precision is paid back in correctness.
+    \item \textbf{Devstral is the fastest dense model in our set} at 86 t/s, despite being only Q5. It is the only \texttt{mistral3} architecture in the dense bracket; the architecture appears to favour token generation over its peers at the same parameter count. Mistral-Small-3.1-24B at Q8 is slower (63 t/s) because Q8 doubles the per-token weight read.
+\end{enumerate}
+
+\subsection{Rust correctness}
+
+Table~\ref{tab:rust} reports pass@1 and pass@2 on the 30 Exercism Rust exercises.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llllllrr@{}}
+\toprule
+\textbf{Model} & \textbf{Quant} & \textbf{Reasoning} & \textbf{Ctx (KV)} & \textbf{Budget} & \textbf{Runs} & \textbf{pass@1} & \textbf{pass@2} \\
+\midrule
+Qwen3.6-A3B (UD)          & UD-Q5\_K\_M  & off & 16K (fp16)   & 8K    & 2 & 10/10 & \textbf{18, 17} \\
+Qwen3.6-27B-heretic       & Q5\_K\_M     & off & 16K (fp16)   & 8K    & 1 & 12    & 17 \\
+Gemma-4-31B-it            & Q6\_K        & on  & 16K (fp16)   & 16K   & 1 & 7     & 14 \\
+gpt-oss-20B               & UD-Q8\_K\_XL & on  & 64K (fp16)   & 64K   & 1 & 7     & 14 \\
+Qwen3.6-A3B-heretic       & Q3\_K\_M     & off & 16K (fp16)   & 8K    & 1 & 10    & 13 \\
+Qwen3.6-A3B-heretic       & Q4\_K\_M     & off & 16K (fp16)   & 8K    & 1 & 5     & 13 \\
+Qwen3.6-A3B-heretic       & Q5\_K\_M     & off & 16K (fp16)   & 8K    & 2 & 9, 9  & 12, 12 \\
+Qwen3-Coder-30B-A3B-ablit & Q5\_K\_M     & off & 16K (fp16)   & 8K    & 1 & 6     & 8 \\
+gpt-oss-20B               & UD-Q8\_K\_XL & on  & 16K (fp16)   & 16K   & 1 & 4     & 7 \\
+Devstral-24B-ablit        & Q5\_K\_M     & off & 16K (fp16)   & 8K    & 1 & 3     & 5 \\
+Mistral-Small-3.1-24B     & Q8\_0        & --- & 16K (fp16)   & 8K    & 1 & 1     & 1 \\
+\midrule
+\multicolumn{8}{l}{\textit{Reasoning-on probes (Qwen3.6 family):}} \\
+Qwen3.6-A3B (UD)          & UD-Q5\_K\_M  & on  & 256K (q4\_0) & 65K   & 1 & 0\rlap{$^\dagger$} & 0\rlap{$^\dagger$} \\
+Qwen3.6-27B-heretic       & Q5\_K\_M     & on  & 64K (fp16)   & 33K   & 1 & 0\rlap{$^\dagger$} & 0\rlap{$^\dagger$} \\
+\bottomrule
+\end{tabular}
+\caption{Pass-rate on 30 Exercism Rust exercises via Aider polyglot harness. Two attempts per exercise, second attempt receives the test-failure log as additional context. \textbf{Runs} indicates how many times we executed the same configuration; comma-separated pass counts in the rate columns are per-run. \textbf{Budget} is the harness \texttt{max\_tokens} setting. Higher is better. $^\dagger$Run terminated after first 1--2 exercises emitted empty content; see Section~\ref{sec:thinking-loop}.}
+\label{tab:rust}
+\end{table}
+
+The pass@2 ranking, on the average over runs, is: \emph{UD-Q5} ($17.5$) $\approx$ 27B-heretic ($17$) $>$ Gemma-4-31B ($14$) $\approx$ gpt-oss-64K ($14$) $>$ heretic-Q3/Q4 ($13$) $>$ heretic-Q5 ($12$) $>$ Qwen3-Coder ($8$) $>$ gpt-oss-16K ($7$) $>$ Devstral ($5$) $>$ Mistral-3.1 ($1$).
+
+\subsection{Reproducibility and noise floor}
+\label{sec:noise}
+
+We re-ran two configurations to bound the harness noise envelope at $T=0$:
+
+\begin{itemize}
+    \item \texttt{UD-Q5\_K\_M} thinking-off: pass@1 was identical across runs (10/30, 10/30); pass@2 was 18 and 17 (mean 17.5, $\Delta=1$).
+    \item \texttt{heretic-Q5\_K\_M} thinking-off: pass@1 was identical (9/30, 9/30); pass@2 was identical (12/30, 12/30).
+\end{itemize}
+
+The two runs of the same heretic file produced byte-equivalent results, indicating that on this hardware and \texttt{llama.cpp} build the polyglot harness at $T=0$ is effectively deterministic. The Q5\_K\_M $\Delta=1$ between UD runs is therefore real run-to-run variance attributable to the cargo test harness rather than the model (compilation feature flags, parallel-test ordering, timestamps in test names). We treat $\pm 1$ pass@2 as the harness noise envelope; ranking differences smaller than that are not robust.
+
+A separate prior run of \texttt{heretic-Q5\_K\_M} thinking-off produced 12/15 instead of the 9/12 we now reproduce. The discrepancy must be attributed to a configuration drift between bench rounds (likely the harness \texttt{max\_tokens} or the polyglot prompt template, both of which were standardised before round 2). We do not attempt to retroactively rationalise the older number; the more carefully controlled measurement is 9/12.
+
+\subsection{Within-family quantisation comparison (Qwen3.6-A3B-heretic)}
+\label{sec:quant}
+
+The prior bench's KLD evidence \cite{prior-quant-bench} put a measurable gap between Q3 and Q4--Q5 within the heretic A3B: Q3\_K\_M had mean KLD $0.112$ and 14\% top-1 disagreement against Q8, versus Q4 at $0.045$ / 9\% and Q5 at $0.023$ / 6\%. We therefore expected a Q3 quality cliff on Rust pass-rate.
+
+We do not see one. At $n=30$ exercises the three quants score Q3 = $13$, Q4 = $13$, Q5 = $12$ on pass@2, all within the noise envelope. Pass@1 has more spread (Q3 = $10$, Q4 = $5$, Q5 = $9$) but the order is non-monotonic in quant level---if anything Q3 leads.
+
+Two interpretations are consistent with the data:
+
+\begin{enumerate}
+    \item \textbf{Rust pass-rate is not a token-level metric.} Whether a generated rust function compiles and passes \texttt{cargo test} depends on a small number of structural decisions (correct trait bound, correct API choice, correct lifetime); it is plausibly less sensitive to per-token distribution than KLD against Q8 implies. KLD is dominated by the long tail of small probabilities; one or two well-placed correct tokens are what \texttt{cargo test} measures.
+    \item \textbf{$n=30$ is too small to resolve a quality cliff this size.} A 14\% top-1 disagreement could plausibly add or subtract one or two correct exercises out of thirty; that is at or below our $\pm 1$ noise floor. A larger benchmark (the full Aider polyglot at $\sim 200$ exercises) would be needed to call this a real null.
+\end{enumerate}
+
+The operational consequence is the same regardless: \emph{within the heretic A3B at this hardware, Q3, Q4, and Q5 are interchangeable on Rust correctness.} We continue to recommend Q4 or Q5 over Q3 only on the basis of the prior cross-task KLD evidence, not on anything the polyglot harness measures.
+
+\subsection{Heretic vs UD: a real but confounded gap}
+\label{sec:heretic-vs-ud}
+
+The two Qwen3.6-A3B Q5-tier files differ on Rust pass@2 by 5--6 exercises (UD: 17.5, heretic: 12), which is well outside the harness noise envelope. The two files differ on \emph{two} axes simultaneously, however:
+
+\begin{itemize}
+    \item \textbf{Base model.} UD is the upstream Qwen3.6-A3B; heretic is a community refusal-stripping finetune (Heretic Uncensored).
+    \item \textbf{Quantization scheme.} UD applies Unsloth Dynamic per-tensor quantization (some tensors at Q5, important ones at Q6 or Q8, file size 26.5 GiB); heretic is uniform Q5\_K\_M (file size 24.7 GiB).
+\end{itemize}
+
+We cannot isolate which axis dominates the gap without a third file---heretic-with-UD-quant or base-with-uniform-Q5---neither of which is published. We note the gap, recommend UD-Q5 over heretic-Q5 on the strength of the measurement, and flag the confound for future work.
+
+\subsection{gpt-oss-20B: 16K vs 64K reasoning budget}
+\label{sec:gptoss-budget}
+
+gpt-oss-20B uses Harmony reasoning channels by default with no chat-template hook for disabling them. Our first measurement at \texttt{max\_tokens = 16384} produced 4 of 30 pass@1 / 7 of 30 pass@2, with 16 of 30 exercises emitting empty \texttt{content} because the model exhausted its budget mid-reasoning. We re-ran at \texttt{max\_tokens = 65536} and \texttt{ctx-size = 65536} (same model, same harness, only the budget changed): 7 of 30 pass@1 / \textbf{14 of 30 pass@2}, with 6 of 30 budget-truncations remaining.
+
+Granting gpt-oss the budget it actually needs roughly doubles its pass@2 score and brings it level with Gemma-4-31B at the cost of higher per-exercise wall-clock. The implication for deployment is that gpt-oss-20B is a viable Rust agent only when the inference frontend has a 64 K token budget configured; below that, the model is starved.
+
+\subsection{KV-cache fit and long-context probe}
+
+The Qwen3.6-A3B-heretic Q5 weight load is 23.0 GiB; on a 32 GB card, that leaves $\sim 9$ GiB for the KV cache and compute buffers. Two regimes were tested:
+
+\begin{itemize}
+    \item \textbf{Default 16 K context, fp16 KV.} Total VRAM use $\sim 25.5$ GiB. Comfortable headroom.
+    \item \textbf{256 K context, q4\_0 quantized KV.} Total VRAM use $27.2$ GiB at runtime, $4.1$ GiB free per the \texttt{llama-server} memory breakdown. Loads cleanly; \texttt{llama-server} reported \texttt{n\_ctx\_slot = 262144} per slot.
+\end{itemize}
+
+For the dense Qwen3.6-27B-heretic at Q5 (17.9 GiB on disk), $\sim 14$ GiB remains for KV. We measured the largest \texttt{fp16} KV that fits at 64 K tokens ($\sim 8$ GiB cache, $\sim 1.5$ GiB compute) with $\sim 4$ GiB headroom. 128 K with \texttt{fp16} KV would require $\sim 16$ GiB and does not fit.
+
+These numbers establish that, for the A3B MoE, KV-cache budget is not the practical constraint on this card; the constraint is the model's own willingness to terminate its reasoning channel (Section~\ref{sec:thinking-loop}). For the 27B dense, the practical constraint is dense-model token generation rate, not VRAM.

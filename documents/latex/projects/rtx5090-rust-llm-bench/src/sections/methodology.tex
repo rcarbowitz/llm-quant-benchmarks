@@ -1,0 +1,71 @@
+% Methodology
+% Section: methodology
+
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Hardware and software}
+
+All measurements were taken on a single workstation with an NVIDIA GeForce RTX 5090 (32119 MiB VRAM, compute capability 12.0, Blackwell native FP4), 46 GB system RAM, and 393 GB free on the model storage volume. The \texttt{llama.cpp} build was \texttt{c78fb909b} (build 8908), compiled with CUDA, FlashAttention enabled, and AVX-512 support. All runs used \texttt{-ngl 999} (full GPU offload), \texttt{-fa on} (FlashAttention), and \texttt{--no-mmap} (model fully resident in VRAM).
+
+\subsection{Speed measurement}
+
+For each model we ran \texttt{llama-bench -m <gguf> -p 512 -n 128 -ngl 999 -fa 1 -o md}, which reports two metrics: \texttt{pp512} (prompt-processing tokens per second over a 512-token prompt) and \texttt{tg128} (token-generation rate over 128 tokens of output). Both numbers are means over five repeats with standard deviations. We report the mean to one decimal place; the standard deviations are well under $2\%$ of the mean for every measurement.
+
+\subsection{Polyglot Rust harness}
+
+The harness, \texttt{bench-results/polyglot\_run.py}, posts to the model's \texttt{/v1/chat/completions} endpoint with \texttt{temperature=0.0}, parses the response \texttt{content} field for fenced code blocks (preferring \texttt{// FILE: <path>} markers), writes the extracted code to the exercise's solution file paths, and runs \texttt{cargo test -- --include-ignored} with a 180-second per-exercise timeout. On test failure, the harness re-prompts with the failure log truncated to the last 3000 characters and tries once more. A run is therefore at most two attempts per exercise.
+
+The harness reads only the \texttt{content} field, never \texttt{reasoning\_content}. This is deliberate: we are scoring what the model actually emits as a deliverable, not what it internally deliberates about. A model that puts the code in its reasoning channel and an empty string in content scores zero, by construction.
+
+The 30 Rust exercises are the standard polyglot set: \texttt{accumulate}, \texttt{acronym}, \texttt{alphametics}, \texttt{book-store}, \texttt{change}, \texttt{circular-buffer}, \texttt{custom-set}, \texttt{decimal}, \texttt{doubly-linked-list}, \texttt{forth}, \texttt{grep}, \texttt{hangman}, \texttt{linked-list}, \texttt{macros}, \texttt{minesweeper}, \texttt{ocr-numbers}, \texttt{paasio}, \texttt{parallel-letter-frequency}, \texttt{pig-latin}, \texttt{poker}, \texttt{rectangles}, \texttt{rotational-cipher}, \texttt{say}, \texttt{scale-generator}, \texttt{simple-cipher}, \texttt{tournament}, \texttt{two-bucket}, \texttt{variable-length-quantity}, \texttt{wordy}, \texttt{yacht}.
+
+\subsection{Reasoning mode policy}
+
+Each model runs in its native operational mode---the configuration a developer would actually deploy:
+
+\begin{itemize}
+    \item Models with chat-template \texttt{enable\_thinking} support (Qwen3.6, Gemma-4): we either pass nothing (default-on for the family) or explicitly pass \texttt{chat\_template\_kwargs: \{enable\_thinking: false\}} as a comparison config.
+    \item gpt-oss-20B uses the Harmony chat format with \texttt{reasoning\_effort: medium} as default; we leave it at default.
+    \item Mistral-Small-3.1-24B has no reasoning mode and runs in straight chat-completion form.
+\end{itemize}
+
+The polyglot harness exposes a \texttt{--thinking} flag that controls whether \texttt{enable\_thinking=false} is sent. For the cross-family runs in this report we report the mode that is documented per row in Table~\ref{tab:rust}.
+
+\subsection{Server configuration}
+
+\texttt{llama-server} was launched per-model with \texttt{-ngl 999 -fa on --no-mmap --jinja}, a fixed port \texttt{127.0.0.1:8080}, and a per-row context size and KV-cache type chosen to fit within the 32 GB VRAM budget. Specifically:
+
+\begin{itemize}
+    \item Default cross-family runs: \texttt{--ctx-size 16384}, default \texttt{fp16} K and V cache.
+    \item Long-context probe (Qwen3.6-A3B): \texttt{--ctx-size 262144 --cache-type-k q4\_0 --cache-type-v q4\_0}, \texttt{max-tokens 65536}.
+    \item Full-cache 27B probe (Qwen3.6-27B-heretic): \texttt{--ctx-size 65536}, default \texttt{fp16} K and V, \texttt{max-tokens 32768}.
+\end{itemize}
+
+\subsection{Models tested}
+
+Table~\ref{tab:models} summarises the eleven model files benchmarked and the upstream sources. Throughout this report a ``heretic'' or ``ablit'' (abliterated) model refers to a community-published refusal-stripping finetune of the corresponding base; we test these because the deployment target is a personal coding assistant where the user has accepted responsibility for output.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Tag} & \textbf{Family} & \textbf{Variant} & \textbf{Quant} & \textbf{File GiB} \\
+\midrule
+\texttt{gptoss-20b}        & gpt-oss   & instruct       & UD-Q8\_K\_XL   & 12.28 \\
+\texttt{qwen3coder-30b}    & Qwen3-Coder & ablit (Huihui)  & i1-Q5\_K\_M    & 20.23 \\
+\texttt{qwen36-a3b-q3}     & Qwen3.6-35B-A3B & heretic    & Q3\_K\_M       & 15.60 \\
+\texttt{qwen36-a3b-q4}     & Qwen3.6-35B-A3B & heretic    & Q4\_K\_M       & 19.70 \\
+\texttt{qwen36-a3b-q5}     & Qwen3.6-35B-A3B & heretic    & Q5\_K\_M       & 23.02 \\
+\texttt{qwen36-a3b-ud-q5}  & Qwen3.6-35B-A3B & Unsloth-UD & UD-Q5\_K\_M    & 24.63 \\
+\texttt{devstral-24b}      & Devstral-Small  & ablit (Huihui)  & i1-Q5\_K\_M    & 15.61 \\
+\texttt{qwen36-27b}        & Qwen3.6-27B & heretic        & Q5\_K\_M       & 17.90 \\
+\texttt{gemma4-31b}        & Gemma-4   & it             & Q6\_K          & 23.46 \\
+\texttt{mistral31-24b}     & Mistral-Small-3.1 & instruct  & Q8\_0          & 23.33 \\
+\texttt{qwen25coder-32b}   & Qwen2.5-Coder-32B & ablit    & Q4\_K\_M       & 18.48 \\
+\bottomrule
+\end{tabular}
+\caption{Models tested. ``Heretic'' and ``ablit'' refer to community refusal-stripping finetunes; the Qwen3.6-A3B Q5 row labelled \emph{Unsloth-UD} is the standard Unsloth Dynamic quant of the un-finetuned base model and is included for direct comparison against the heretic Q5.}
+\label{tab:models}
+\end{table}
