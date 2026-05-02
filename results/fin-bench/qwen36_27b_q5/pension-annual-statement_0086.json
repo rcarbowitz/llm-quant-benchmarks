@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0086",
+  "template": "pension-annual-statement",
+  "variant": "employer_zero",
+  "raw": "{\n  \"member_name\": \"Noah Brown\",\n  \"ni_number\": \"SM536040C\",\n  \"plan_year\": 2023,\n  \"scheme_name\": \"Scottish Widows Group Personal Pension\",\n  \"provider_name\": \"Moneybox\",\n  \"member_ref\": \"IFMR8I92\",\n  \"retirement_age\": 62,\n  \"employee_contrib_gbp\": 9756.81,\n  \"employer_contrib_gbp\": 0.0,\n  \"salary_sacrifice_gbp\": null,\n  \"total_contrib_gbp\": 9756.81,\n  \"opening_pot_gbp\": 293037.69,\n  \"growth_gbp\": -3223.34,\n  \"charges_gbp\": 224.69,\n  \"closing_pot_gbp\": 299346.47,\n  \"projected_pot_gbp\": 518371.23\n}",
+  "extracted": {
+    "member_name": "Noah Brown",
+    "ni_number": "SM536040C",
+    "plan_year": 2023,
+    "scheme_name": "Scottish Widows Group Personal Pension",
+    "provider_name": "Moneybox",
+    "member_ref": "IFMR8I92",
+    "retirement_age": 62,
+    "employee_contrib_gbp": 9756.81,
+    "employer_contrib_gbp": 0.0,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 9756.81,
+    "opening_pot_gbp": 293037.69,
+    "growth_gbp": -3223.34,
+    "charges_gbp": 224.69,
+    "closing_pot_gbp": 299346.47,
+    "projected_pot_gbp": 518371.23
+  }
+}

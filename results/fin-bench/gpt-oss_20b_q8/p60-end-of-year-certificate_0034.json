@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0034",
+  "template": "p60-end-of-year-certificate",
+  "variant": "scottish_tax_code",
+  "raw": "{\"employee_name\":\"Olivia Brown\",\"ni_number\":\"BO520340B\",\"tax_code\":\"S1201L\",\"payroll_number\":\"0787161\",\"employer_name\":\"Unilever UK Ltd\",\"paye_reference\":\"518/XLTEN\",\"tax_year\":\"2022-23\",\"pay_previous_gbp\":null,\"pay_this_gbp\":68122.11,\"total_pay_gbp\":68122.11,\"tax_previous_gbp\":null,\"tax_this_gbp\":6248.78,\"total_tax_gbp\":6248.78,\"ni_employee_gbp\":4444.17,\"student_loan_gbp\":null}",
+  "extracted": {
+    "employee_name": "Olivia Brown",
+    "ni_number": "BO520340B",
+    "tax_code": "S1201L",
+    "payroll_number": "0787161",
+    "employer_name": "Unilever UK Ltd",
+    "paye_reference": "518/XLTEN",
+    "tax_year": "2022-23",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 68122.11,
+    "total_pay_gbp": 68122.11,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 6248.78,
+    "total_tax_gbp": 6248.78,
+    "ni_employee_gbp": 4444.17,
+    "student_loan_gbp": null
+  }
+}

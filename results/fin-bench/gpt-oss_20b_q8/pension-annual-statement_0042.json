@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0042",
+  "template": "pension-annual-statement",
+  "variant": "standard",
+  "raw": "{\"member_name\":\"Leo Wilson\",\"ni_number\":\"XK694923C\",\"plan_year\":2025,\"scheme_name\":\"Scottish Widows Group Personal Pension\",\"provider_name\":\"Vanguard UK\",\"member_ref\":\"APJ2GEJR\",\"retirement_age\":62,\"employee_contrib_gbp\":11622.06,\"employer_contrib_gbp\":788.34,\"salary_sacrifice_gbp\":null,\"total_contrib_gbp\":12410.4,\"opening_pot_gbp\":284426.54,\"growth_gbp\":16626.42,\"charges_gbp\":537.75,\"closing_pot_gbp\":312925.61,\"projected_pot_gbp\":633929.87}",
+  "extracted": {
+    "member_name": "Leo Wilson",
+    "ni_number": "XK694923C",
+    "plan_year": 2025,
+    "scheme_name": "Scottish Widows Group Personal Pension",
+    "provider_name": "Vanguard UK",
+    "member_ref": "APJ2GEJR",
+    "retirement_age": 62,
+    "employee_contrib_gbp": 11622.06,
+    "employer_contrib_gbp": 788.34,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 12410.4,
+    "opening_pot_gbp": 284426.54,
+    "growth_gbp": 16626.42,
+    "charges_gbp": 537.75,
+    "closing_pot_gbp": 312925.61,
+    "projected_pot_gbp": 633929.87
+  }
+}

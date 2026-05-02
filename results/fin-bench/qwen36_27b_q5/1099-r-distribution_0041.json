@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0041",
+  "template": "1099-r-distribution",
+  "variant": "corrected_form",
+  "raw": "{\n  \"recipient_name\": \"Mia Williams\",\n  \"ssn_last4\": \"2333\",\n  \"payer_name\": \"TIAA-CREF\",\n  \"payer_tin\": \"39-3965474\",\n  \"account_number\": \"S7QTUACOJS\",\n  \"tax_year\": 2022,\n  \"gross_distribution_usd\": 134540.28,\n  \"taxable_amount_usd\": 107007.66,\n  \"federal_withheld_usd\": 16386.07,\n  \"employee_contrib_usd\": null,\n  \"distribution_code\": \"2\",\n  \"state_withheld_usd\": 465.64,\n  \"state_code\": \"MI\",\n  \"corrected\": true\n}",
+  "extracted": {
+    "recipient_name": "Mia Williams",
+    "ssn_last4": "2333",
+    "payer_name": "TIAA-CREF",
+    "payer_tin": "39-3965474",
+    "account_number": "S7QTUACOJS",
+    "tax_year": 2022,
+    "gross_distribution_usd": 134540.28,
+    "taxable_amount_usd": 107007.66,
+    "federal_withheld_usd": 16386.07,
+    "employee_contrib_usd": null,
+    "distribution_code": "2",
+    "state_withheld_usd": 465.64,
+    "state_code": "MI",
+    "corrected": true
+  }
+}

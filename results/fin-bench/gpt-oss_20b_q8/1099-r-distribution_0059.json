@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0059",
+  "template": "1099-r-distribution",
+  "variant": "code_g_rollover",
+  "raw": "{\"recipient_name\":\"Lucas Jones\",\"ssn_last4\":\"4334\",\"payer_name\":\"Principal Financial\",\"payer_tin\":\"73-2978507\",\"account_number\":\"MUTIFCZ9Z8\",\"tax_year\":2024,\"gross_distribution_usd\":2919.18,\"taxable_amount_usd\":0.0,\"federal_withheld_usd\":0.0,\"employee_contrib_usd\":null,\"distribution_code\":\"G\",\"state_withheld_usd\":0.0,\"state_code\":\"MI\",\"corrected\":false}",
+  "extracted": {
+    "recipient_name": "Lucas Jones",
+    "ssn_last4": "4334",
+    "payer_name": "Principal Financial",
+    "payer_tin": "73-2978507",
+    "account_number": "MUTIFCZ9Z8",
+    "tax_year": 2024,
+    "gross_distribution_usd": 2919.18,
+    "taxable_amount_usd": 0.0,
+    "federal_withheld_usd": 0.0,
+    "employee_contrib_usd": null,
+    "distribution_code": "G",
+    "state_withheld_usd": 0.0,
+    "state_code": "MI",
+    "corrected": false
+  }
+}

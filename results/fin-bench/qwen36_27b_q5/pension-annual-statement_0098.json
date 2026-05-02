@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0098",
+  "template": "pension-annual-statement",
+  "variant": "mid_year_join",
+  "raw": "{\n  \"member_name\": \"Isla Patel\",\n  \"ni_number\": \"SK891899A\",\n  \"plan_year\": 2025,\n  \"scheme_name\": \"Royal London Pension Plan\",\n  \"provider_name\": \"Hargreaves Lansdown\",\n  \"member_ref\": \"2I696H6G\",\n  \"retirement_age\": 62,\n  \"employee_contrib_gbp\": 10047.42,\n  \"employer_contrib_gbp\": 3710.08,\n  \"salary_sacrifice_gbp\": null,\n  \"total_contrib_gbp\": 13757.50,\n  \"opening_pot_gbp\": 0.00,\n  \"growth_gbp\": -2862.34,\n  \"charges_gbp\": 576.82,\n  \"closing_pot_gbp\": 10318.34,\n  \"projected_pot_gbp\": 21739.19\n}",
+  "extracted": {
+    "member_name": "Isla Patel",
+    "ni_number": "SK891899A",
+    "plan_year": 2025,
+    "scheme_name": "Royal London Pension Plan",
+    "provider_name": "Hargreaves Lansdown",
+    "member_ref": "2I696H6G",
+    "retirement_age": 62,
+    "employee_contrib_gbp": 10047.42,
+    "employer_contrib_gbp": 3710.08,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 13757.5,
+    "opening_pot_gbp": 0.0,
+    "growth_gbp": -2862.34,
+    "charges_gbp": 576.82,
+    "closing_pot_gbp": 10318.34,
+    "projected_pot_gbp": 21739.19
+  }
+}

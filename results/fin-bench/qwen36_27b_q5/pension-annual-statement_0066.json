@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0066",
+  "template": "pension-annual-statement",
+  "variant": "salary_sacrifice",
+  "raw": "{\n  \"member_name\": \"Ava Khan\",\n  \"ni_number\": \"ZG405326A\",\n  \"plan_year\": 2022,\n  \"scheme_name\": \"Aviva Workplace Pension\",\n  \"provider_name\": \"Hargreaves Lansdown\",\n  \"member_ref\": \"9X35EZHF\",\n  \"retirement_age\": 60,\n  \"employee_contrib_gbp\": 3181.89,\n  \"employer_contrib_gbp\": 1081.11,\n  \"salary_sacrifice_gbp\": 7446.20,\n  \"total_contrib_gbp\": 11709.20,\n  \"opening_pot_gbp\": 112911.28,\n  \"growth_gbp\": 7195.03,\n  \"charges_gbp\": 125.95,\n  \"closing_pot_gbp\": 131689.56,\n  \"projected_pot_gbp\": 180226.26\n}",
+  "extracted": {
+    "member_name": "Ava Khan",
+    "ni_number": "ZG405326A",
+    "plan_year": 2022,
+    "scheme_name": "Aviva Workplace Pension",
+    "provider_name": "Hargreaves Lansdown",
+    "member_ref": "9X35EZHF",
+    "retirement_age": 60,
+    "employee_contrib_gbp": 3181.89,
+    "employer_contrib_gbp": 1081.11,
+    "salary_sacrifice_gbp": 7446.2,
+    "total_contrib_gbp": 11709.2,
+    "opening_pot_gbp": 112911.28,
+    "growth_gbp": 7195.03,
+    "charges_gbp": 125.95,
+    "closing_pot_gbp": 131689.56,
+    "projected_pot_gbp": 180226.26
+  }
+}

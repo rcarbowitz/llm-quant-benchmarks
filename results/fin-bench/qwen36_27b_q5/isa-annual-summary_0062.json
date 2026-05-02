@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0062",
+  "template": "isa-annual-summary",
+  "variant": "standard",
+  "raw": "{\n  \"account_holder_name\": \"Harry Jones\",\n  \"ni_number\": \"MX774000A\",\n  \"tax_year\": \"2022-23\",\n  \"isa_type\": \"Cash ISA\",\n  \"provider_name\": \"Fidelity International\",\n  \"account_number\": \"4492790559\",\n  \"opening_balance_gbp\": 58493.55,\n  \"contributions_gbp\": 9396.04,\n  \"growth_gbp\": -668.24,\n  \"withdrawals_gbp\": 583.53,\n  \"closing_balance_gbp\": 66637.82\n}",
+  "extracted": {
+    "account_holder_name": "Harry Jones",
+    "ni_number": "MX774000A",
+    "tax_year": "2022-23",
+    "isa_type": "Cash ISA",
+    "provider_name": "Fidelity International",
+    "account_number": "4492790559",
+    "opening_balance_gbp": 58493.55,
+    "contributions_gbp": 9396.04,
+    "growth_gbp": -668.24,
+    "withdrawals_gbp": 583.53,
+    "closing_balance_gbp": 66637.82
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0021",
+  "template": "pension-annual-statement",
+  "variant": "mid_year_join",
+  "raw": "{\n  \"member_name\": \"Noah Wilson\",\n  \"ni_number\": \"PN150556A\",\n  \"plan_year\": 2023,\n  \"scheme_name\": \"Royal London Pension Plan\",\n  \"provider_name\": \"Hargreaves Lansdown\",\n  \"member_ref\": \"SQXEZYEX\",\n  \"retirement_age\": 62,\n  \"employee_contrib_gbp\": 9190.05,\n  \"employer_contrib_gbp\": 7732.02,\n  \"salary_sacrifice_gbp\": null,\n  \"total_contrib_gbp\": 16922.07,\n  \"opening_pot_gbp\": 0.0,\n  \"growth_gbp\": 419.13,\n  \"charges_gbp\": 49.94,\n  \"closing_pot_gbp\": 17291.26,\n  \"projected_pot_gbp\": 32386.21\n}",
+  "extracted": {
+    "member_name": "Noah Wilson",
+    "ni_number": "PN150556A",
+    "plan_year": 2023,
+    "scheme_name": "Royal London Pension Plan",
+    "provider_name": "Hargreaves Lansdown",
+    "member_ref": "SQXEZYEX",
+    "retirement_age": 62,
+    "employee_contrib_gbp": 9190.05,
+    "employer_contrib_gbp": 7732.02,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 16922.07,
+    "opening_pot_gbp": 0.0,
+    "growth_gbp": 419.13,
+    "charges_gbp": 49.94,
+    "closing_pot_gbp": 17291.26,
+    "projected_pot_gbp": 32386.21
+  }
+}

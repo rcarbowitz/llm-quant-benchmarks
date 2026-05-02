@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0087",
+  "template": "1099-r-distribution",
+  "variant": "full_ssn_visible",
+  "raw": "{\"recipient_name\":\"Mia Brown\",\"ssn_last4\":\"9271\",\"payer_name\":\"Vanguard Group\",\"payer_tin\":\"39-8594914\",\"account_number\":\"Q2X8PZ6NIH\",\"tax_year\":2023,\"gross_distribution_usd\":6250.09,\"taxable_amount_usd\":5169.28,\"federal_withheld_usd\":401.64,\"employee_contrib_usd\":null,\"distribution_code\":\"B\",\"state_withheld_usd\":35.58,\"state_code\":\"NC\",\"corrected\":false}",
+  "extracted": {
+    "recipient_name": "Mia Brown",
+    "ssn_last4": "9271",
+    "payer_name": "Vanguard Group",
+    "payer_tin": "39-8594914",
+    "account_number": "Q2X8PZ6NIH",
+    "tax_year": 2023,
+    "gross_distribution_usd": 6250.09,
+    "taxable_amount_usd": 5169.28,
+    "federal_withheld_usd": 401.64,
+    "employee_contrib_usd": null,
+    "distribution_code": "B",
+    "state_withheld_usd": 35.58,
+    "state_code": "NC",
+    "corrected": false
+  }
+}

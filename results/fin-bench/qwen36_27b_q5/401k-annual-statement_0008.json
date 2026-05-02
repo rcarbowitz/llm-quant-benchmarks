@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0008",
+  "template": "401k-annual-statement",
+  "variant": "standard",
+  "raw": "{\n  \"participant_name\": \"Isabella Brown\",\n  \"ssn_last4\": \"8907\",\n  \"date_of_birth\": \"1982-11-12\",\n  \"plan_year\": 2022,\n  \"employer_name\": \"Wayne Enterprises\",\n  \"plan_id\": \"FHYM4L\",\n  \"vesting_pct\": 75,\n  \"beginning_balance_usd\": 198338.18,\n  \"employee_contributions_usd\": 6816.60,\n  \"employer_match_usd\": 5798.32,\n  \"investment_earnings_usd\": 33951.32,\n  \"distributions_usd\": null,\n  \"loans_outstanding_usd\": null,\n  \"ending_balance_usd\": 244904.42\n}",
+  "extracted": {
+    "participant_name": "Isabella Brown",
+    "ssn_last4": "8907",
+    "date_of_birth": "1982-11-12",
+    "plan_year": 2022,
+    "employer_name": "Wayne Enterprises",
+    "plan_id": "FHYM4L",
+    "vesting_pct": 75,
+    "beginning_balance_usd": 198338.18,
+    "employee_contributions_usd": 6816.6,
+    "employer_match_usd": 5798.32,
+    "investment_earnings_usd": 33951.32,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 244904.42
+  }
+}

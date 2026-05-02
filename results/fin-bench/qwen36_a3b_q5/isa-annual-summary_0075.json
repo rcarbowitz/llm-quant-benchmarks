@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0075",
+  "template": "isa-annual-summary",
+  "variant": "standard",
+  "raw": "{\n  \"account_holder_name\": \"Harry Wilson\",\n  \"ni_number\": \"KR051821C\",\n  \"tax_year\": \"2025-26\",\n  \"isa_type\": \"Stocks and Shares ISA\",\n  \"provider_name\": \"Nutmeg\",\n  \"account_number\": \"0326670009\",\n  \"opening_balance_gbp\": 21995.99,\n  \"contributions_gbp\": 13568.78,\n  \"growth_gbp\": 187.46,\n  \"withdrawals_gbp\": 4621.92,\n  \"closing_balance_gbp\": 31130.31\n}",
+  "extracted": {
+    "account_holder_name": "Harry Wilson",
+    "ni_number": "KR051821C",
+    "tax_year": "2025-26",
+    "isa_type": "Stocks and Shares ISA",
+    "provider_name": "Nutmeg",
+    "account_number": "0326670009",
+    "opening_balance_gbp": 21995.99,
+    "contributions_gbp": 13568.78,
+    "growth_gbp": 187.46,
+    "withdrawals_gbp": 4621.92,
+    "closing_balance_gbp": 31130.31
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0093",
+  "template": "1099-r-distribution",
+  "variant": "corrected_form",
+  "raw": "{\n  \"recipient_name\": \"Noah Garcia\",\n  \"ssn_last4\": \"6946\",\n  \"payer_name\": \"Charles Schwab\",\n  \"payer_tin\": \"31-2204911\",\n  \"account_number\": \"A35FVQG515\",\n  \"tax_year\": 2022,\n  \"gross_distribution_usd\": 138094.38,\n  \"taxable_amount_usd\": 98653.14,\n  \"federal_withheld_usd\": 15127.37,\n  \"employee_contrib_usd\": 28973.42,\n  \"distribution_code\": \"B\",\n  \"state_withheld_usd\": 5154.22,\n  \"state_code\": \"FL\",\n  \"corrected\": true\n}",
+  "extracted": {
+    "recipient_name": "Noah Garcia",
+    "ssn_last4": "6946",
+    "payer_name": "Charles Schwab",
+    "payer_tin": "31-2204911",
+    "account_number": "A35FVQG515",
+    "tax_year": 2022,
+    "gross_distribution_usd": 138094.38,
+    "taxable_amount_usd": 98653.14,
+    "federal_withheld_usd": 15127.37,
+    "employee_contrib_usd": 28973.42,
+    "distribution_code": "B",
+    "state_withheld_usd": 5154.22,
+    "state_code": "FL",
+    "corrected": true
+  }
+}

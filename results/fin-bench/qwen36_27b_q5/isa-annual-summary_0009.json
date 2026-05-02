@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0009",
+  "template": "isa-annual-summary",
+  "variant": "blank_withdrawals",
+  "raw": "{\n  \"account_holder_name\": \"Harry Taylor\",\n  \"ni_number\": \"AG972997C\",\n  \"tax_year\": \"2023-24\",\n  \"isa_type\": \"Stocks and Shares ISA\",\n  \"provider_name\": \"Hargreaves Lansdown\",\n  \"account_number\": \"0182633043\",\n  \"opening_balance_gbp\": 24144.37,\n  \"contributions_gbp\": 4810.79,\n  \"growth_gbp\": 2691.50,\n  \"withdrawals_gbp\": null,\n  \"closing_balance_gbp\": 31646.66\n}",
+  "extracted": {
+    "account_holder_name": "Harry Taylor",
+    "ni_number": "AG972997C",
+    "tax_year": "2023-24",
+    "isa_type": "Stocks and Shares ISA",
+    "provider_name": "Hargreaves Lansdown",
+    "account_number": "0182633043",
+    "opening_balance_gbp": 24144.37,
+    "contributions_gbp": 4810.79,
+    "growth_gbp": 2691.5,
+    "withdrawals_gbp": null,
+    "closing_balance_gbp": 31646.66
+  }
+}

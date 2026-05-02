@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0054",
+  "template": "1099-r-distribution",
+  "variant": "code_g_rollover",
+  "raw": "{\"recipient_name\":\"Liam Johnson\",\"ssn_last4\":\"6769\",\"payer_name\":\"Empower Retirement\",\"payer_tin\":\"43-2833053\",\"account_number\":\"TZ7OZ3NKIE\",\"tax_year\":2023,\"gross_distribution_usd\":122566.62,\"taxable_amount_usd\":0.0,\"federal_withheld_usd\":0.0,\"employee_contrib_usd\":null,\"distribution_code\":\"G\",\"state_withheld_usd\":0.0,\"state_code\":\"FL\",\"corrected\":false}",
+  "extracted": {
+    "recipient_name": "Liam Johnson",
+    "ssn_last4": "6769",
+    "payer_name": "Empower Retirement",
+    "payer_tin": "43-2833053",
+    "account_number": "TZ7OZ3NKIE",
+    "tax_year": 2023,
+    "gross_distribution_usd": 122566.62,
+    "taxable_amount_usd": 0.0,
+    "federal_withheld_usd": 0.0,
+    "employee_contrib_usd": null,
+    "distribution_code": "G",
+    "state_withheld_usd": 0.0,
+    "state_code": "FL",
+    "corrected": false
+  }
+}

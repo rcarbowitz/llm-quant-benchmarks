@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0076",
+  "template": "isa-annual-summary",
+  "variant": "standard",
+  "raw": "{\"account_holder_name\":\"Leo Smith\",\"ni_number\":\"RK041452A\",\"tax_year\":\"2022-23\",\"isa_type\":\"Lifetime ISA\",\"provider_name\":\"Hargreaves Lansdown\",\"account_number\":\"7982718246\",\"opening_balance_gbp\":46610.25,\"contributions_gbp\":5482.24,\"growth_gbp\":3887.45,\"withdrawals_gbp\":1435.84,\"closing_balance_gbp\":54544.1}",
+  "extracted": {
+    "account_holder_name": "Leo Smith",
+    "ni_number": "RK041452A",
+    "tax_year": "2022-23",
+    "isa_type": "Lifetime ISA",
+    "provider_name": "Hargreaves Lansdown",
+    "account_number": "7982718246",
+    "opening_balance_gbp": 46610.25,
+    "contributions_gbp": 5482.24,
+    "growth_gbp": 3887.45,
+    "withdrawals_gbp": 1435.84,
+    "closing_balance_gbp": 54544.1
+  }
+}

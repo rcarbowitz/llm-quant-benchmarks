@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0015",
+  "template": "isa-annual-summary",
+  "variant": "standard",
+  "raw": "{\n  \"account_holder_name\": \"Leo Patel\",\n  \"ni_number\": \"JW737167D\",\n  \"tax_year\": \"2024-25\",\n  \"isa_type\": \"Stocks and Shares ISA\",\n  \"provider_name\": \"Vanguard UK\",\n  \"account_number\": \"5326502014\",\n  \"opening_balance_gbp\": 35028.52,\n  \"contributions_gbp\": 1108.02,\n  \"growth_gbp\": 3321.82,\n  \"withdrawals_gbp\": 0.0,\n  \"closing_balance_gbp\": 39458.36\n}",
+  "extracted": {
+    "account_holder_name": "Leo Patel",
+    "ni_number": "JW737167D",
+    "tax_year": "2024-25",
+    "isa_type": "Stocks and Shares ISA",
+    "provider_name": "Vanguard UK",
+    "account_number": "5326502014",
+    "opening_balance_gbp": 35028.52,
+    "contributions_gbp": 1108.02,
+    "growth_gbp": 3321.82,
+    "withdrawals_gbp": 0.0,
+    "closing_balance_gbp": 39458.36
+  }
+}

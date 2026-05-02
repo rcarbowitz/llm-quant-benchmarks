@@ -1,0 +1,28 @@
+document:
+  title: "fin-bench and paper-bench: aggregated results"
+  author: "R. Carbowitz"
+  date: "2026-05-01"
+
+template: tech-spec
+
+project:
+  name: fin-paper-bench
+  output_base: Fin-Paper-Bench
+  location: documents/latex/projects/fin-paper-bench
+
+build:
+  compiler: lualatex
+  bib_tool: none
+  compile_passes: 2
+
+packages:
+  - doc-premium
+  - doc-tables
+
+requirements:
+  audience: "Engineering and research stakeholders evaluating local-quant LLMs"
+  purpose: "Lead with results, explain in middle, end with appendix table; full repo for detail"
+
+metadata:
+  created: "2026-05-01"
+  estimated_pages: 5-7

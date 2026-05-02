@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0016",
+  "template": "pension-annual-statement",
+  "variant": "employer_zero",
+  "raw": "{\"member_name\":\"George Smith\",\"ni_number\":\"SH247045C\",\"plan_year\":2024,\"scheme_name\":\"Scottish Widows Group Personal Pension\",\"provider_name\":\"Hargreaves Lansdown\",\"member_ref\":\"TNWLAVYF\",\"retirement_age\":62,\"employee_contrib_gbp\":8044.21,\"employer_contrib_gbp\":0,\"salary_sacrifice_gbp\":null,\"total_contrib_gbp\":8044.21,\"opening_pot_gbp\":99067.25,\"growth_gbp\":-554.62,\"charges_gbp\":470.22,\"closing_pot_gbp\":106086.62,\"projected_pot_gbp\":418627.24}",
+  "extracted": {
+    "member_name": "George Smith",
+    "ni_number": "SH247045C",
+    "plan_year": 2024,
+    "scheme_name": "Scottish Widows Group Personal Pension",
+    "provider_name": "Hargreaves Lansdown",
+    "member_ref": "TNWLAVYF",
+    "retirement_age": 62,
+    "employee_contrib_gbp": 8044.21,
+    "employer_contrib_gbp": 0,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 8044.21,
+    "opening_pot_gbp": 99067.25,
+    "growth_gbp": -554.62,
+    "charges_gbp": 470.22,
+    "closing_pot_gbp": 106086.62,
+    "projected_pot_gbp": 418627.24
+  }
+}

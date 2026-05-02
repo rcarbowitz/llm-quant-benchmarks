@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0063",
+  "template": "401k-annual-statement",
+  "variant": "full_ssn_visible",
+  "raw": "{\n  \"participant_name\": \"William Davis\",\n  \"ssn_last4\": \"5456\",\n  \"date_of_birth\": \"1990-05-02\",\n  \"plan_year\": 2024,\n  \"employer_name\": \"Stark Industries\",\n  \"plan_id\": \"VAJT1P\",\n  \"vesting_pct\": 75,\n  \"beginning_balance_usd\": 99902.40,\n  \"employee_contributions_usd\": 8652.60,\n  \"employer_match_usd\": 7169.41,\n  \"investment_earnings_usd\": 6671.07,\n  \"distributions_usd\": null,\n  \"loans_outstanding_usd\": 2572.21,\n  \"ending_balance_usd\": 119823.27\n}",
+  "extracted": {
+    "participant_name": "William Davis",
+    "ssn_last4": "5456",
+    "date_of_birth": "1990-05-02",
+    "plan_year": 2024,
+    "employer_name": "Stark Industries",
+    "plan_id": "VAJT1P",
+    "vesting_pct": 75,
+    "beginning_balance_usd": 99902.4,
+    "employee_contributions_usd": 8652.6,
+    "employer_match_usd": 7169.41,
+    "investment_earnings_usd": 6671.07,
+    "distributions_usd": null,
+    "loans_outstanding_usd": 2572.21,
+    "ending_balance_usd": 119823.27
+  }
+}

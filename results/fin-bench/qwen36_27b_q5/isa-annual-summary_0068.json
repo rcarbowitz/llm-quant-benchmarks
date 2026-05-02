@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0068",
+  "template": "isa-annual-summary",
+  "variant": "mixed_currency_note",
+  "raw": "{\n  \"account_holder_name\": \"Isla Smith\",\n  \"ni_number\": \"HK195271D\",\n  \"tax_year\": \"2022-23\",\n  \"isa_type\": \"Cash ISA\",\n  \"provider_name\": \"Fidelity International\",\n  \"account_number\": \"5537152530\",\n  \"opening_balance_gbp\": 15238.93,\n  \"contributions_gbp\": 9027.55,\n  \"growth_gbp\": 5114.54,\n  \"withdrawals_gbp\": 0.0,\n  \"closing_balance_gbp\": 29381.02\n}",
+  "extracted": {
+    "account_holder_name": "Isla Smith",
+    "ni_number": "HK195271D",
+    "tax_year": "2022-23",
+    "isa_type": "Cash ISA",
+    "provider_name": "Fidelity International",
+    "account_number": "5537152530",
+    "opening_balance_gbp": 15238.93,
+    "contributions_gbp": 9027.55,
+    "growth_gbp": 5114.54,
+    "withdrawals_gbp": 0.0,
+    "closing_balance_gbp": 29381.02
+  }
+}

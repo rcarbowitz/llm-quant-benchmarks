@@ -1,0 +1,54 @@
+
+=== fin-bench scores: gpt-oss_20b_q8 ===
+
+docs scored:      100
+parse failures:   0
+total field cmp:  1378
+
+overall field accuracy: 99.42% (Wilson 95% CI: 98.86-99.71%, +/-0.42pp)
+
+by template:
+  1099-r-distribution            266/266  100.0%
+  401k-annual-statement          290/294   98.6%
+  isa-annual-summary             275/275  100.0%
+  p60-end-of-year-certificate    251/255   98.4%
+  pension-annual-statement       288/288  100.0%
+
+by variant:
+  1099-r-distribution/code_g_rollover                     56/56  100.0%
+  1099-r-distribution/corrected_form                      70/70  100.0%
+  1099-r-distribution/full_ssn_visible                    56/56  100.0%
+  1099-r-distribution/standard                            56/56  100.0%
+  1099-r-distribution/state_withheld_blank                28/28  100.0%
+  401k-annual-statement/catchup_eligible                  83/84   98.8%
+  401k-annual-statement/full_ssn_visible                  42/42  100.0%
+  401k-annual-statement/investment_loss                   41/42   97.6%
+  401k-annual-statement/standard                          110/112   98.2%
+  401k-annual-statement/zero_distributions                14/14  100.0%
+  isa-annual-summary/blank_withdrawals                    44/44  100.0%
+  isa-annual-summary/formatted_pounds                     44/44  100.0%
+  isa-annual-summary/long_date_period                     11/11  100.0%
+  isa-annual-summary/mixed_currency_note                  44/44  100.0%
+  isa-annual-summary/standard                             132/132  100.0%
+  p60-end-of-year-certificate/formatted_pounds            30/30  100.0%
+  p60-end-of-year-certificate/previous_employment         90/90  100.0%
+  p60-end-of-year-certificate/scottish_tax_code           72/75   96.0%
+  p60-end-of-year-certificate/standard                    15/15  100.0%
+  p60-end-of-year-certificate/student_loan                44/45   97.8%
+  pension-annual-statement/employer_zero                  64/64  100.0%
+  pension-annual-statement/formatted_pounds               48/48  100.0%
+  pension-annual-statement/mid_year_join                  64/64  100.0%
+  pension-annual-statement/salary_sacrifice               64/64  100.0%
+  pension-annual-statement/standard                       48/48  100.0%
+
+worst fields (>=3 trials):
+  p60-end-of-year-certificate/employer_name               13/17   76.5%
+  401k-annual-statement/vesting_pct                       17/21   81.0%
+  1099-r-distribution/recipient_name                      19/19  100.0%
+  1099-r-distribution/ssn_last4                           19/19  100.0%
+  1099-r-distribution/payer_name                          19/19  100.0%
+  1099-r-distribution/payer_tin                           19/19  100.0%
+  1099-r-distribution/account_number                      19/19  100.0%
+  1099-r-distribution/tax_year                            19/19  100.0%
+  1099-r-distribution/gross_distribution_usd              19/19  100.0%
+  1099-r-distribution/taxable_amount_usd                  19/19  100.0%

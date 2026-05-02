@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0011",
+  "template": "p60-end-of-year-certificate",
+  "variant": "previous_employment",
+  "raw": "{\"employee_name\":\"Amelia Patel\",\"ni_number\":\"BK340187A\",\"tax_code\":\"K203\",\"payroll_number\":\"8878384\",\"employer_name\":\"Diageo plc\",\"paye_reference\":\"433/66MR2\",\"tax_year\":\"2022-23\",\"pay_previous_gbp\":12726.60,\"pay_this_gbp\":25970.75,\"total_pay_gbp\":38697.35,\"tax_previous_gbp\":867.15,\"tax_this_gbp\":2151.36,\"total_tax_gbp\":3018.51,\"ni_employee_gbp\":2090.19,\"student_loan_gbp\":null}",
+  "extracted": {
+    "employee_name": "Amelia Patel",
+    "ni_number": "BK340187A",
+    "tax_code": "K203",
+    "payroll_number": "8878384",
+    "employer_name": "Diageo plc",
+    "paye_reference": "433/66MR2",
+    "tax_year": "2022-23",
+    "pay_previous_gbp": 12726.6,
+    "pay_this_gbp": 25970.75,
+    "total_pay_gbp": 38697.35,
+    "tax_previous_gbp": 867.15,
+    "tax_this_gbp": 2151.36,
+    "total_tax_gbp": 3018.51,
+    "ni_employee_gbp": 2090.19,
+    "student_loan_gbp": null
+  }
+}

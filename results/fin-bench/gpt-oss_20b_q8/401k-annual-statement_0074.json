@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0074",
+  "template": "401k-annual-statement",
+  "variant": "standard",
+  "raw": "{\"participant_name\":\"Mia Davis\",\"ssn_last4\":\"3692\",\"date_of_birth\":\"1977-07-23\",\"plan_year\":2022,\"employer_name\":\"Umbrella Holdings\",\"plan_id\":\"7CZDXV\",\"vesting_pct\":75,\"beginning_balance_usd\":63892.39,\"employee_contributions_usd\":6869.19,\"employer_match_usd\":3961.37,\"investment_earnings_usd\":34305.17,\"distributions_usd\":4563.85,\"loans_outstanding_usd\":6781.05,\"ending_balance_usd\":97683.22}",
+  "extracted": {
+    "participant_name": "Mia Davis",
+    "ssn_last4": "3692",
+    "date_of_birth": "1977-07-23",
+    "plan_year": 2022,
+    "employer_name": "Umbrella Holdings",
+    "plan_id": "7CZDXV",
+    "vesting_pct": 75,
+    "beginning_balance_usd": 63892.39,
+    "employee_contributions_usd": 6869.19,
+    "employer_match_usd": 3961.37,
+    "investment_earnings_usd": 34305.17,
+    "distributions_usd": 4563.85,
+    "loans_outstanding_usd": 6781.05,
+    "ending_balance_usd": 97683.22
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0099",
+  "template": "isa-annual-summary",
+  "variant": "standard",
+  "raw": "{\"account_holder_name\":\"Mia Smith\",\"ni_number\":\"PK050093D\",\"tax_year\":\"2024-25\",\"isa_type\":\"Cash ISA\",\"provider_name\":\"Moneybox\",\"account_number\":\"2619391525\",\"opening_balance_gbp\":59889.30,\"contributions_gbp\":6827.91,\"growth_gbp\":4108.95,\"withdrawals_gbp\":4128.15,\"closing_balance_gbp\":66698.01}",
+  "extracted": {
+    "account_holder_name": "Mia Smith",
+    "ni_number": "PK050093D",
+    "tax_year": "2024-25",
+    "isa_type": "Cash ISA",
+    "provider_name": "Moneybox",
+    "account_number": "2619391525",
+    "opening_balance_gbp": 59889.3,
+    "contributions_gbp": 6827.91,
+    "growth_gbp": 4108.95,
+    "withdrawals_gbp": 4128.15,
+    "closing_balance_gbp": 66698.01
+  }
+}

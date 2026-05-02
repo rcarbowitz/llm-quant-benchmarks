@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0023",
+  "template": "1099-r-distribution",
+  "variant": "code_g_rollover",
+  "raw": "{\"recipient_name\":\"James Jones\",\"ssn_last4\":\"5262\",\"payer_name\":\"TIAA-CREF\",\"payer_tin\":\"93-5004134\",\"account_number\":\"49ZHKKEN65\",\"tax_year\":2024,\"gross_distribution_usd\":65258.61,\"taxable_amount_usd\":0.0,\"federal_withheld_usd\":0.0,\"employee_contrib_usd\":null,\"distribution_code\":\"G\",\"state_withheld_usd\":0.0,\"state_code\":\"NC\",\"corrected\":false}",
+  "extracted": {
+    "recipient_name": "James Jones",
+    "ssn_last4": "5262",
+    "payer_name": "TIAA-CREF",
+    "payer_tin": "93-5004134",
+    "account_number": "49ZHKKEN65",
+    "tax_year": 2024,
+    "gross_distribution_usd": 65258.61,
+    "taxable_amount_usd": 0.0,
+    "federal_withheld_usd": 0.0,
+    "employee_contrib_usd": null,
+    "distribution_code": "G",
+    "state_withheld_usd": 0.0,
+    "state_code": "NC",
+    "corrected": false
+  }
+}

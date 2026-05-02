@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0039",
+  "template": "401k-annual-statement",
+  "variant": "standard",
+  "raw": "{\n  \"participant_name\": \"Sophia Rodriguez\",\n  \"ssn_last4\": \"9256\",\n  \"date_of_birth\": \"1980-03-01\",\n  \"plan_year\": 2025,\n  \"employer_name\": \"Acme Industries Inc\",\n  \"plan_id\": \"HMI5SK\",\n  \"vesting_pct\": 25,\n  \"beginning_balance_usd\": 21051.47,\n  \"employee_contributions_usd\": 8246.09,\n  \"employer_match_usd\": 6738.17,\n  \"investment_earnings_usd\": 3874.4,\n  \"distributions_usd\": 1374.96,\n  \"loans_outstanding_usd\": 1148.58,\n  \"ending_balance_usd\": 37386.59\n}",
+  "extracted": {
+    "participant_name": "Sophia Rodriguez",
+    "ssn_last4": "9256",
+    "date_of_birth": "1980-03-01",
+    "plan_year": 2025,
+    "employer_name": "Acme Industries Inc",
+    "plan_id": "HMI5SK",
+    "vesting_pct": 25,
+    "beginning_balance_usd": 21051.47,
+    "employee_contributions_usd": 8246.09,
+    "employer_match_usd": 6738.17,
+    "investment_earnings_usd": 3874.4,
+    "distributions_usd": 1374.96,
+    "loans_outstanding_usd": 1148.58,
+    "ending_balance_usd": 37386.59
+  }
+}

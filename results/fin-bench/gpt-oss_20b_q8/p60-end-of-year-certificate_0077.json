@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0077",
+  "template": "p60-end-of-year-certificate",
+  "variant": "student_loan",
+  "raw": "{\"employee_name\":\"Isla Johnson\",\"ni_number\":\"JX578497D\",\"tax_code\":\"1257L\",\"payroll_number\":\"6960523\",\"employer_name\":\"Barclays Bank PLC\",\"paye_reference\":\"348/VOM68\",\"tax_year\":\"2024-25\",\"pay_previous_gbp\":null,\"pay_this_gbp\":54312.59,\"total_pay_gbp\":54312.59,\"tax_previous_gbp\":null,\"tax_this_gbp\":6892.34,\"total_tax_gbp\":6892.34,\"ni_employee_gbp\":3339.41,\"student_loan_gbp\":891.56}",
+  "extracted": {
+    "employee_name": "Isla Johnson",
+    "ni_number": "JX578497D",
+    "tax_code": "1257L",
+    "payroll_number": "6960523",
+    "employer_name": "Barclays Bank PLC",
+    "paye_reference": "348/VOM68",
+    "tax_year": "2024-25",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 54312.59,
+    "total_pay_gbp": 54312.59,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 6892.34,
+    "total_tax_gbp": 6892.34,
+    "ni_employee_gbp": 3339.41,
+    "student_loan_gbp": 891.56
+  }
+}

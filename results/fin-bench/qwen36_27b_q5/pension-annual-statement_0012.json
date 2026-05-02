@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0012",
+  "template": "pension-annual-statement",
+  "variant": "mid_year_join",
+  "raw": "{\n  \"member_name\": \"Harry Wilson\",\n  \"ni_number\": \"GL273167B\",\n  \"plan_year\": 2023,\n  \"scheme_name\": \"Scottish Widows Group Personal Pension\",\n  \"provider_name\": \"Moneybox\",\n  \"member_ref\": \"16ZV0MWU\",\n  \"retirement_age\": 55,\n  \"employee_contrib_gbp\": 8804.73,\n  \"employer_contrib_gbp\": 469.50,\n  \"salary_sacrifice_gbp\": null,\n  \"total_contrib_gbp\": 9274.23,\n  \"opening_pot_gbp\": 0.00,\n  \"growth_gbp\": 8621.51,\n  \"charges_gbp\": 275.47,\n  \"closing_pot_gbp\": 17620.27,\n  \"projected_pot_gbp\": 57149.54\n}",
+  "extracted": {
+    "member_name": "Harry Wilson",
+    "ni_number": "GL273167B",
+    "plan_year": 2023,
+    "scheme_name": "Scottish Widows Group Personal Pension",
+    "provider_name": "Moneybox",
+    "member_ref": "16ZV0MWU",
+    "retirement_age": 55,
+    "employee_contrib_gbp": 8804.73,
+    "employer_contrib_gbp": 469.5,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 9274.23,
+    "opening_pot_gbp": 0.0,
+    "growth_gbp": 8621.51,
+    "charges_gbp": 275.47,
+    "closing_pot_gbp": 17620.27,
+    "projected_pot_gbp": 57149.54
+  }
+}

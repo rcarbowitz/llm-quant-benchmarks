@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0031",
+  "template": "pension-annual-statement",
+  "variant": "mid_year_join",
+  "raw": "{\n  \"member_name\": \"Harry Khan\",\n  \"ni_number\": \"KN575918B\",\n  \"plan_year\": 2025,\n  \"scheme_name\": \"Scottish Widows Group Personal Pension\",\n  \"provider_name\": \"Vanguard UK\",\n  \"member_ref\": \"0EC498UK\",\n  \"retirement_age\": 62,\n  \"employee_contrib_gbp\": 10659.96,\n  \"employer_contrib_gbp\": 8894.07,\n  \"salary_sacrifice_gbp\": null,\n  \"total_contrib_gbp\": 19554.03,\n  \"opening_pot_gbp\": 0.0,\n  \"growth_gbp\": -53.26,\n  \"charges_gbp\": 68.77,\n  \"closing_pot_gbp\": 19432.0,\n  \"projected_pot_gbp\": 73731.16\n}",
+  "extracted": {
+    "member_name": "Harry Khan",
+    "ni_number": "KN575918B",
+    "plan_year": 2025,
+    "scheme_name": "Scottish Widows Group Personal Pension",
+    "provider_name": "Vanguard UK",
+    "member_ref": "0EC498UK",
+    "retirement_age": 62,
+    "employee_contrib_gbp": 10659.96,
+    "employer_contrib_gbp": 8894.07,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 19554.03,
+    "opening_pot_gbp": 0.0,
+    "growth_gbp": -53.26,
+    "charges_gbp": 68.77,
+    "closing_pot_gbp": 19432.0,
+    "projected_pot_gbp": 73731.16
+  }
+}

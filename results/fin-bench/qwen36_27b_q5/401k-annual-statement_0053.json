@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0053",
+  "template": "401k-annual-statement",
+  "variant": "catchup_eligible",
+  "raw": "{\n  \"participant_name\": \"Emma Martinez\",\n  \"ssn_last4\": \"4358\",\n  \"date_of_birth\": \"1967-01-21\",\n  \"plan_year\": 2025,\n  \"employer_name\": \"Initech LLC\",\n  \"plan_id\": \"7V03NL\",\n  \"vesting_pct\": 75,\n  \"beginning_balance_usd\": 130879.06,\n  \"employee_contributions_usd\": 30501.92,\n  \"employer_match_usd\": 24304.84,\n  \"investment_earnings_usd\": 20718.08,\n  \"distributions_usd\": null,\n  \"loans_outstanding_usd\": null,\n  \"ending_balance_usd\": 206403.90\n}",
+  "extracted": {
+    "participant_name": "Emma Martinez",
+    "ssn_last4": "4358",
+    "date_of_birth": "1967-01-21",
+    "plan_year": 2025,
+    "employer_name": "Initech LLC",
+    "plan_id": "7V03NL",
+    "vesting_pct": 75,
+    "beginning_balance_usd": 130879.06,
+    "employee_contributions_usd": 30501.92,
+    "employer_match_usd": 24304.84,
+    "investment_earnings_usd": 20718.08,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 206403.9
+  }
+}

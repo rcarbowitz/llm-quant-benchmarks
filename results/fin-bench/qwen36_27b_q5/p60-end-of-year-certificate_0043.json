@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0043",
+  "template": "p60-end-of-year-certificate",
+  "variant": "previous_employment",
+  "raw": "{\n  \"employee_name\": \"Leo Davies\",\n  \"ni_number\": \"KH000806B\",\n  \"tax_code\": \"1257L\",\n  \"payroll_number\": \"6389869\",\n  \"employer_name\": \"BT Group plc\",\n  \"paye_reference\": \"159/GA9MJ\",\n  \"tax_year\": \"2023-24\",\n  \"pay_previous_gbp\": 24869.35,\n  \"pay_this_gbp\": 20101.38,\n  \"total_pay_gbp\": 44970.73,\n  \"tax_previous_gbp\": 5746.72,\n  \"tax_this_gbp\": 4402.41,\n  \"total_tax_gbp\": 10149.13,\n  \"ni_employee_gbp\": 2592.06,\n  \"student_loan_gbp\": null\n}",
+  "extracted": {
+    "employee_name": "Leo Davies",
+    "ni_number": "KH000806B",
+    "tax_code": "1257L",
+    "payroll_number": "6389869",
+    "employer_name": "BT Group plc",
+    "paye_reference": "159/GA9MJ",
+    "tax_year": "2023-24",
+    "pay_previous_gbp": 24869.35,
+    "pay_this_gbp": 20101.38,
+    "total_pay_gbp": 44970.73,
+    "tax_previous_gbp": 5746.72,
+    "tax_this_gbp": 4402.41,
+    "total_tax_gbp": 10149.13,
+    "ni_employee_gbp": 2592.06,
+    "student_loan_gbp": null
+  }
+}

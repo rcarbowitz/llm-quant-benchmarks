@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0071",
+  "template": "1099-r-distribution",
+  "variant": "state_withheld_blank",
+  "raw": "{\n  \"recipient_name\": \"Noah Brown\",\n  \"ssn_last4\": \"4148\",\n  \"payer_name\": \"Empower Retirement\",\n  \"payer_tin\": \"49-4393877\",\n  \"account_number\": \"E70D7WVS5F\",\n  \"tax_year\": 2022,\n  \"gross_distribution_usd\": 131058.02,\n  \"taxable_amount_usd\": 91653.59,\n  \"federal_withheld_usd\": 12903.17,\n  \"employee_contrib_usd\": 1441.8,\n  \"distribution_code\": \"4\",\n  \"state_withheld_usd\": null,\n  \"state_code\": \"CA\",\n  \"corrected\": false\n}",
+  "extracted": {
+    "recipient_name": "Noah Brown",
+    "ssn_last4": "4148",
+    "payer_name": "Empower Retirement",
+    "payer_tin": "49-4393877",
+    "account_number": "E70D7WVS5F",
+    "tax_year": 2022,
+    "gross_distribution_usd": 131058.02,
+    "taxable_amount_usd": 91653.59,
+    "federal_withheld_usd": 12903.17,
+    "employee_contrib_usd": 1441.8,
+    "distribution_code": "4",
+    "state_withheld_usd": null,
+    "state_code": "CA",
+    "corrected": false
+  }
+}

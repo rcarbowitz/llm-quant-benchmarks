@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0080",
+  "template": "401k-annual-statement",
+  "variant": "catchup_eligible",
+  "raw": "{\n  \"participant_name\": \"Noah Miller\",\n  \"ssn_last4\": \"4800\",\n  \"date_of_birth\": \"1959-06-11\",\n  \"plan_year\": 2022,\n  \"employer_name\": \"Stark Industries\",\n  \"plan_id\": \"PUN1AB\",\n  \"vesting_pct\": 0,\n  \"beginning_balance_usd\": 67854.43,\n  \"employee_contributions_usd\": 26333.71,\n  \"employer_match_usd\": 12504.94,\n  \"investment_earnings_usd\": 17848.46,\n  \"distributions_usd\": null,\n  \"loans_outstanding_usd\": 3497.28,\n  \"ending_balance_usd\": 121044.26\n}",
+  "extracted": {
+    "participant_name": "Noah Miller",
+    "ssn_last4": "4800",
+    "date_of_birth": "1959-06-11",
+    "plan_year": 2022,
+    "employer_name": "Stark Industries",
+    "plan_id": "PUN1AB",
+    "vesting_pct": 0,
+    "beginning_balance_usd": 67854.43,
+    "employee_contributions_usd": 26333.71,
+    "employer_match_usd": 12504.94,
+    "investment_earnings_usd": 17848.46,
+    "distributions_usd": null,
+    "loans_outstanding_usd": 3497.28,
+    "ending_balance_usd": 121044.26
+  }
+}

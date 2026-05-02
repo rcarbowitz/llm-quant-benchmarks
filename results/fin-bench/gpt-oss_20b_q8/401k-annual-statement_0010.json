@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0010",
+  "template": "401k-annual-statement",
+  "variant": "standard",
+  "raw": "{\"participant_name\":\"Sophia Davis\",\"ssn_last4\":\"9466\",\"date_of_birth\":\"1984-03-18\",\"plan_year\":2025,\"employer_name\":\"Globex Corporation\",\"plan_id\":\"76B2LA\",\"vesting_pct\":25,\"beginning_balance_usd\":47224.94,\"employee_contributions_usd\":11127.08,\"employer_match_usd\":8833.73,\"investment_earnings_usd\":18589.6,\"distributions_usd\":null,\"loans_outstanding_usd\":null,\"ending_balance_usd\":85775.35}",
+  "extracted": {
+    "participant_name": "Sophia Davis",
+    "ssn_last4": "9466",
+    "date_of_birth": "1984-03-18",
+    "plan_year": 2025,
+    "employer_name": "Globex Corporation",
+    "plan_id": "76B2LA",
+    "vesting_pct": 25,
+    "beginning_balance_usd": 47224.94,
+    "employee_contributions_usd": 11127.08,
+    "employer_match_usd": 8833.73,
+    "investment_earnings_usd": 18589.6,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 85775.35
+  }
+}

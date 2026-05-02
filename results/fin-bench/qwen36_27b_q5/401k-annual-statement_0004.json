@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0004",
+  "template": "401k-annual-statement",
+  "variant": "investment_loss",
+  "raw": "{\n  \"participant_name\": \"Lucas Jones\",\n  \"ssn_last4\": \"6878\",\n  \"date_of_birth\": \"1993-03-03\",\n  \"plan_year\": 2025,\n  \"employer_name\": \"Globex Corporation\",\n  \"plan_id\": \"JOOA5L\",\n  \"vesting_pct\": 50,\n  \"beginning_balance_usd\": 74073.03,\n  \"employee_contributions_usd\": 3423.40,\n  \"employer_match_usd\": 2228.44,\n  \"investment_earnings_usd\": -6157.72,\n  \"distributions_usd\": null,\n  \"loans_outstanding_usd\": null,\n  \"ending_balance_usd\": 73567.15\n}",
+  "extracted": {
+    "participant_name": "Lucas Jones",
+    "ssn_last4": "6878",
+    "date_of_birth": "1993-03-03",
+    "plan_year": 2025,
+    "employer_name": "Globex Corporation",
+    "plan_id": "JOOA5L",
+    "vesting_pct": 50,
+    "beginning_balance_usd": 74073.03,
+    "employee_contributions_usd": 3423.4,
+    "employer_match_usd": 2228.44,
+    "investment_earnings_usd": -6157.72,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 73567.15
+  }
+}

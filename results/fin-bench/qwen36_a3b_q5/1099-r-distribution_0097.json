@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0097",
+  "template": "1099-r-distribution",
+  "variant": "corrected_form",
+  "raw": "{\n  \"recipient_name\": \"Isabella Williams\",\n  \"ssn_last4\": \"9690\",\n  \"payer_name\": \"Principal Financial\",\n  \"payer_tin\": \"13-4168286\",\n  \"account_number\": \"2FJX90X7P2\",\n  \"tax_year\": 2023,\n  \"gross_distribution_usd\": 145342.49,\n  \"taxable_amount_usd\": 119071.19,\n  \"federal_withheld_usd\": 3342.08,\n  \"employee_contrib_usd\": 11052.84,\n  \"distribution_code\": \"2\",\n  \"state_withheld_usd\": 904.6,\n  \"state_code\": \"OH\",\n  \"corrected\": true\n}",
+  "extracted": {
+    "recipient_name": "Isabella Williams",
+    "ssn_last4": "9690",
+    "payer_name": "Principal Financial",
+    "payer_tin": "13-4168286",
+    "account_number": "2FJX90X7P2",
+    "tax_year": 2023,
+    "gross_distribution_usd": 145342.49,
+    "taxable_amount_usd": 119071.19,
+    "federal_withheld_usd": 3342.08,
+    "employee_contrib_usd": 11052.84,
+    "distribution_code": "2",
+    "state_withheld_usd": 904.6,
+    "state_code": "OH",
+    "corrected": true
+  }
+}

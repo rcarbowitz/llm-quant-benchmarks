@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0013",
+  "template": "pension-annual-statement",
+  "variant": "salary_sacrifice",
+  "raw": "{\"member_name\":\"George Patel\",\"ni_number\":\"CE311440B\",\"plan_year\":2024,\"scheme_name\":\"Scottish Widows Group Personal Pension\",\"provider_name\":\"Fidelity International\",\"member_ref\":\"QZJ865UF\",\"retirement_age\":60,\"employee_contrib_gbp\":8414.36,\"employer_contrib_gbp\":4000.26,\"salary_sacrifice_gbp\":1506.9,\"total_contrib_gbp\":13921.52,\"opening_pot_gbp\":22019.23,\"growth_gbp\":20150.49,\"charges_gbp\":387.97,\"closing_pot_gbp\":55703.27,\"projected_pot_gbp\":82454.45}",
+  "extracted": {
+    "member_name": "George Patel",
+    "ni_number": "CE311440B",
+    "plan_year": 2024,
+    "scheme_name": "Scottish Widows Group Personal Pension",
+    "provider_name": "Fidelity International",
+    "member_ref": "QZJ865UF",
+    "retirement_age": 60,
+    "employee_contrib_gbp": 8414.36,
+    "employer_contrib_gbp": 4000.26,
+    "salary_sacrifice_gbp": 1506.9,
+    "total_contrib_gbp": 13921.52,
+    "opening_pot_gbp": 22019.23,
+    "growth_gbp": 20150.49,
+    "charges_gbp": 387.97,
+    "closing_pot_gbp": 55703.27,
+    "projected_pot_gbp": 82454.45
+  }
+}

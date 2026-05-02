@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0026",
+  "template": "1099-r-distribution",
+  "variant": "full_ssn_visible",
+  "raw": "{\n  \"recipient_name\": \"Emma Johnson\",\n  \"ssn_last4\": \"9592\",\n  \"payer_name\": \"Empower Retirement\",\n  \"payer_tin\": \"34-7510934\",\n  \"account_number\": \"OAA8T3RUP4\",\n  \"tax_year\": 2024,\n  \"gross_distribution_usd\": 144170.91,\n  \"taxable_amount_usd\": 123966.8,\n  \"federal_withheld_usd\": 1714.11,\n  \"employee_contrib_usd\": null,\n  \"distribution_code\": \"B\",\n  \"state_withheld_usd\": 8775.35,\n  \"state_code\": \"NC\",\n  \"corrected\": false\n}",
+  "extracted": {
+    "recipient_name": "Emma Johnson",
+    "ssn_last4": "9592",
+    "payer_name": "Empower Retirement",
+    "payer_tin": "34-7510934",
+    "account_number": "OAA8T3RUP4",
+    "tax_year": 2024,
+    "gross_distribution_usd": 144170.91,
+    "taxable_amount_usd": 123966.8,
+    "federal_withheld_usd": 1714.11,
+    "employee_contrib_usd": null,
+    "distribution_code": "B",
+    "state_withheld_usd": 8775.35,
+    "state_code": "NC",
+    "corrected": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0035",
+  "template": "1099-r-distribution",
+  "variant": "full_ssn_visible",
+  "raw": "{\n  \"recipient_name\": \"William Jones\",\n  \"ssn_last4\": \"7845\",\n  \"payer_name\": \"Fidelity Investments\",\n  \"payer_tin\": \"49-6992514\",\n  \"account_number\": \"0BXMZZNA1K\",\n  \"tax_year\": 2025,\n  \"gross_distribution_usd\": 87513.76,\n  \"taxable_amount_usd\": 68642.51,\n  \"federal_withheld_usd\": 2789.37,\n  \"employee_contrib_usd\": null,\n  \"distribution_code\": \"4\",\n  \"state_withheld_usd\": 3028.77,\n  \"state_code\": \"OH\",\n  \"corrected\": false\n}",
+  "extracted": {
+    "recipient_name": "William Jones",
+    "ssn_last4": "7845",
+    "payer_name": "Fidelity Investments",
+    "payer_tin": "49-6992514",
+    "account_number": "0BXMZZNA1K",
+    "tax_year": 2025,
+    "gross_distribution_usd": 87513.76,
+    "taxable_amount_usd": 68642.51,
+    "federal_withheld_usd": 2789.37,
+    "employee_contrib_usd": null,
+    "distribution_code": "4",
+    "state_withheld_usd": 3028.77,
+    "state_code": "OH",
+    "corrected": false
+  }
+}

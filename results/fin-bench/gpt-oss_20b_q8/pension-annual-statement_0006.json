@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0006",
+  "template": "pension-annual-statement",
+  "variant": "employer_zero",
+  "raw": "{\"member_name\":\"Ava Jones\",\"ni_number\":\"ET777412A\",\"plan_year\":2024,\"scheme_name\":\"Royal London Pension Plan\",\"provider_name\":\"AJ Bell\",\"member_ref\":\"4K7BN7XJ\",\"retirement_age\":67,\"employee_contrib_gbp\":810.99,\"employer_contrib_gbp\":0,\"salary_sacrifice_gbp\":null,\"total_contrib_gbp\":810.99,\"opening_pot_gbp\":191024,\"growth_gbp\":7843.28,\"charges_gbp\":587.53,\"closing_pot_gbp\":199090.74,\"projected_pot_gbp\":358551.18}",
+  "extracted": {
+    "member_name": "Ava Jones",
+    "ni_number": "ET777412A",
+    "plan_year": 2024,
+    "scheme_name": "Royal London Pension Plan",
+    "provider_name": "AJ Bell",
+    "member_ref": "4K7BN7XJ",
+    "retirement_age": 67,
+    "employee_contrib_gbp": 810.99,
+    "employer_contrib_gbp": 0,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 810.99,
+    "opening_pot_gbp": 191024,
+    "growth_gbp": 7843.28,
+    "charges_gbp": 587.53,
+    "closing_pot_gbp": 199090.74,
+    "projected_pot_gbp": 358551.18
+  }
+}

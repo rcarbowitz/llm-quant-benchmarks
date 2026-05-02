@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0055",
+  "template": "1099-r-distribution",
+  "variant": "corrected_form",
+  "raw": "{\"recipient_name\":\"Lucas Williams\",\"ssn_last4\":\"6812\",\"payer_name\":\"Vanguard Group\",\"payer_tin\":\"44-7310724\",\"account_number\":\"1L4ARWPTU4\",\"tax_year\":2024,\"gross_distribution_usd\":134758.01,\"taxable_amount_usd\":130916.12,\"federal_withheld_usd\":27965.17,\"employee_contrib_usd\":null,\"distribution_code\":\"2\",\"state_withheld_usd\":8670.84,\"state_code\":\"GA\",\"corrected\":true}",
+  "extracted": {
+    "recipient_name": "Lucas Williams",
+    "ssn_last4": "6812",
+    "payer_name": "Vanguard Group",
+    "payer_tin": "44-7310724",
+    "account_number": "1L4ARWPTU4",
+    "tax_year": 2024,
+    "gross_distribution_usd": 134758.01,
+    "taxable_amount_usd": 130916.12,
+    "federal_withheld_usd": 27965.17,
+    "employee_contrib_usd": null,
+    "distribution_code": "2",
+    "state_withheld_usd": 8670.84,
+    "state_code": "GA",
+    "corrected": true
+  }
+}

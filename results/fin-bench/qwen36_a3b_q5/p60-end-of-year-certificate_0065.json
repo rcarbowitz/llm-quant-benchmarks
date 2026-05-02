@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0065",
+  "template": "p60-end-of-year-certificate",
+  "variant": "previous_employment",
+  "raw": "{\n  \"employee_name\": \"Leo Khan\",\n  \"ni_number\": \"JJ331245C\",\n  \"tax_code\": \"1171L\",\n  \"payroll_number\": \"7125905\",\n  \"employer_name\": \"BT Group plc\",\n  \"paye_reference\": \"352/C5XGX\",\n  \"tax_year\": \"2025-26\",\n  \"pay_previous_gbp\": 22156.95,\n  \"pay_this_gbp\": 22526.78,\n  \"total_pay_gbp\": 44683.73,\n  \"tax_previous_gbp\": 4240.14,\n  \"tax_this_gbp\": 2371.03,\n  \"total_tax_gbp\": 6611.17,\n  \"ni_employee_gbp\": 2569.1,\n  \"student_loan_gbp\": null\n}",
+  "extracted": {
+    "employee_name": "Leo Khan",
+    "ni_number": "JJ331245C",
+    "tax_code": "1171L",
+    "payroll_number": "7125905",
+    "employer_name": "BT Group plc",
+    "paye_reference": "352/C5XGX",
+    "tax_year": "2025-26",
+    "pay_previous_gbp": 22156.95,
+    "pay_this_gbp": 22526.78,
+    "total_pay_gbp": 44683.73,
+    "tax_previous_gbp": 4240.14,
+    "tax_this_gbp": 2371.03,
+    "total_tax_gbp": 6611.17,
+    "ni_employee_gbp": 2569.1,
+    "student_loan_gbp": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0088",
+  "template": "401k-annual-statement",
+  "variant": "standard",
+  "raw": "{\n  \"participant_name\": \"Emma Johnson\",\n  \"ssn_last4\": \"9197\",\n  \"date_of_birth\": \"1993-02-23\",\n  \"plan_year\": 2024,\n  \"employer_name\": \"Initech LLC\",\n  \"plan_id\": \"FOSIZS\",\n  \"vesting_pct\": 50,\n  \"beginning_balance_usd\": 103827.65,\n  \"employee_contributions_usd\": 20905.23,\n  \"employer_match_usd\": 17377.42,\n  \"investment_earnings_usd\": 30661.97,\n  \"distributions_usd\": 660.84,\n  \"loans_outstanding_usd\": null,\n  \"ending_balance_usd\": 172111.43\n}",
+  "extracted": {
+    "participant_name": "Emma Johnson",
+    "ssn_last4": "9197",
+    "date_of_birth": "1993-02-23",
+    "plan_year": 2024,
+    "employer_name": "Initech LLC",
+    "plan_id": "FOSIZS",
+    "vesting_pct": 50,
+    "beginning_balance_usd": 103827.65,
+    "employee_contributions_usd": 20905.23,
+    "employer_match_usd": 17377.42,
+    "investment_earnings_usd": 30661.97,
+    "distributions_usd": 660.84,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 172111.43
+  }
+}

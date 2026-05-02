@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0079",
+  "template": "isa-annual-summary",
+  "variant": "standard",
+  "raw": "{\n  \"account_holder_name\": \"Leo Khan\",\n  \"ni_number\": \"ET692649A\",\n  \"tax_year\": \"2025-26\",\n  \"isa_type\": \"Innovative Finance ISA\",\n  \"provider_name\": \"Moneybox\",\n  \"account_number\": \"7454568896\",\n  \"opening_balance_gbp\": 52207.89,\n  \"contributions_gbp\": 135.24,\n  \"growth_gbp\": 3966.22,\n  \"withdrawals_gbp\": 1903.37,\n  \"closing_balance_gbp\": 54405.98\n}",
+  "extracted": {
+    "account_holder_name": "Leo Khan",
+    "ni_number": "ET692649A",
+    "tax_year": "2025-26",
+    "isa_type": "Innovative Finance ISA",
+    "provider_name": "Moneybox",
+    "account_number": "7454568896",
+    "opening_balance_gbp": 52207.89,
+    "contributions_gbp": 135.24,
+    "growth_gbp": 3966.22,
+    "withdrawals_gbp": 1903.37,
+    "closing_balance_gbp": 54405.98
+  }
+}

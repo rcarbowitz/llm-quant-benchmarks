@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0020",
+  "template": "p60-end-of-year-certificate",
+  "variant": "standard",
+  "raw": "{\"employee_name\":\"Amelia Davies\",\"ni_number\":\"AM718746B\",\"tax_code\":\"K348\",\"payroll_number\":\"2984153\",\"employer_name\":\"Tesco Stores Ltd\",\"paye_reference\":\"695/FJ7QX\",\"tax_year\":\"2023-24\",\"pay_previous_gbp\":null,\"pay_this_gbp\":16986.75,\"total_pay_gbp\":16986.75,\"tax_previous_gbp\":null,\"tax_this_gbp\":865.8,\"total_tax_gbp\":865.8,\"ni_employee_gbp\":353.34,\"student_loan_gbp\":null}",
+  "extracted": {
+    "employee_name": "Amelia Davies",
+    "ni_number": "AM718746B",
+    "tax_code": "K348",
+    "payroll_number": "2984153",
+    "employer_name": "Tesco Stores Ltd",
+    "paye_reference": "695/FJ7QX",
+    "tax_year": "2023-24",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 16986.75,
+    "total_pay_gbp": 16986.75,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 865.8,
+    "total_tax_gbp": 865.8,
+    "ni_employee_gbp": 353.34,
+    "student_loan_gbp": null
+  }
+}

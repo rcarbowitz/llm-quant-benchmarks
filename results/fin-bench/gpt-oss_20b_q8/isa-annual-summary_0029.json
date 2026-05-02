@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0029",
+  "template": "isa-annual-summary",
+  "variant": "standard",
+  "raw": "{\"account_holder_name\":\"Amelia Wilson\",\"ni_number\":\"RE836546A\",\"tax_year\":\"2022-23\",\"isa_type\":\"Innovative Finance ISA\",\"provider_name\":\"Vanguard UK\",\"account_number\":\"5873557063\",\"opening_balance_gbp\":65134.14,\"contributions_gbp\":15333.36,\"growth_gbp\":-1674.8,\"withdrawals_gbp\":0.0,\"closing_balance_gbp\":78792.7}",
+  "extracted": {
+    "account_holder_name": "Amelia Wilson",
+    "ni_number": "RE836546A",
+    "tax_year": "2022-23",
+    "isa_type": "Innovative Finance ISA",
+    "provider_name": "Vanguard UK",
+    "account_number": "5873557063",
+    "opening_balance_gbp": 65134.14,
+    "contributions_gbp": 15333.36,
+    "growth_gbp": -1674.8,
+    "withdrawals_gbp": 0.0,
+    "closing_balance_gbp": 78792.7
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0032",
+  "template": "1099-r-distribution",
+  "variant": "corrected_form",
+  "raw": "{\n  \"recipient_name\": \"Isabella Williams\",\n  \"ssn_last4\": \"7829\",\n  \"payer_name\": \"TIAA-CREF\",\n  \"payer_tin\": \"89-4941526\",\n  \"account_number\": \"SSRRXQQM2P\",\n  \"tax_year\": 2022,\n  \"gross_distribution_usd\": 132856.84,\n  \"taxable_amount_usd\": 89718.23,\n  \"federal_withheld_usd\": 1453.53,\n  \"employee_contrib_usd\": null,\n  \"distribution_code\": \"H\",\n  \"state_withheld_usd\": 1765.29,\n  \"state_code\": \"TX\",\n  \"corrected\": true\n}",
+  "extracted": {
+    "recipient_name": "Isabella Williams",
+    "ssn_last4": "7829",
+    "payer_name": "TIAA-CREF",
+    "payer_tin": "89-4941526",
+    "account_number": "SSRRXQQM2P",
+    "tax_year": 2022,
+    "gross_distribution_usd": 132856.84,
+    "taxable_amount_usd": 89718.23,
+    "federal_withheld_usd": 1453.53,
+    "employee_contrib_usd": null,
+    "distribution_code": "H",
+    "state_withheld_usd": 1765.29,
+    "state_code": "TX",
+    "corrected": true
+  }
+}

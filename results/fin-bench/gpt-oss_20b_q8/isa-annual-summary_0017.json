@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0017",
+  "template": "isa-annual-summary",
+  "variant": "standard",
+  "raw": "{\"account_holder_name\":\"Mia Smith\",\"ni_number\":\"PA443198B\",\"tax_year\":\"2025-26\",\"isa_type\":\"Lifetime ISA\",\"provider_name\":\"Moneybox\",\"account_number\":\"7249208682\",\"opening_balance_gbp\":72881.12,\"contributions_gbp\":15057.34,\"growth_gbp\":2547.84,\"withdrawals_gbp\":80.4,\"closing_balance_gbp\":90405.9}",
+  "extracted": {
+    "account_holder_name": "Mia Smith",
+    "ni_number": "PA443198B",
+    "tax_year": "2025-26",
+    "isa_type": "Lifetime ISA",
+    "provider_name": "Moneybox",
+    "account_number": "7249208682",
+    "opening_balance_gbp": 72881.12,
+    "contributions_gbp": 15057.34,
+    "growth_gbp": 2547.84,
+    "withdrawals_gbp": 80.4,
+    "closing_balance_gbp": 90405.9
+  }
+}

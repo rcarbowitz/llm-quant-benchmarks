@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0049",
+  "template": "isa-annual-summary",
+  "variant": "mixed_currency_note",
+  "raw": "{\"account_holder_name\":\"Oliver Wilson\",\"ni_number\":\"JM468826B\",\"tax_year\":\"2025-26\",\"isa_type\":\"Stocks and Shares ISA\",\"provider_name\":\"Nutmeg\",\"account_number\":\"9905958278\",\"opening_balance_gbp\":59616.99,\"contributions_gbp\":3391.01,\"growth_gbp\":1510.38,\"withdrawals_gbp\":2895.85,\"closing_balance_gbp\":61622.53}",
+  "extracted": {
+    "account_holder_name": "Oliver Wilson",
+    "ni_number": "JM468826B",
+    "tax_year": "2025-26",
+    "isa_type": "Stocks and Shares ISA",
+    "provider_name": "Nutmeg",
+    "account_number": "9905958278",
+    "opening_balance_gbp": 59616.99,
+    "contributions_gbp": 3391.01,
+    "growth_gbp": 1510.38,
+    "withdrawals_gbp": 2895.85,
+    "closing_balance_gbp": 61622.53
+  }
+}

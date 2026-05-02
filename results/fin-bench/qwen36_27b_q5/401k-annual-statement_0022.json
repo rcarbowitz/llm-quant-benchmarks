@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0022",
+  "template": "401k-annual-statement",
+  "variant": "standard",
+  "raw": "{\n  \"participant_name\": \"James Miller\",\n  \"ssn_last4\": \"4110\",\n  \"date_of_birth\": \"1986-01-26\",\n  \"plan_year\": 2024,\n  \"employer_name\": \"Wayne Enterprises\",\n  \"plan_id\": \"Z99NFD\",\n  \"vesting_pct\": 75,\n  \"beginning_balance_usd\": 115460.80,\n  \"employee_contributions_usd\": 17311.36,\n  \"employer_match_usd\": 12695.60,\n  \"investment_earnings_usd\": 8589.71,\n  \"distributions_usd\": null,\n  \"loans_outstanding_usd\": 1018.49,\n  \"ending_balance_usd\": 153038.98\n}",
+  "extracted": {
+    "participant_name": "James Miller",
+    "ssn_last4": "4110",
+    "date_of_birth": "1986-01-26",
+    "plan_year": 2024,
+    "employer_name": "Wayne Enterprises",
+    "plan_id": "Z99NFD",
+    "vesting_pct": 75,
+    "beginning_balance_usd": 115460.8,
+    "employee_contributions_usd": 17311.36,
+    "employer_match_usd": 12695.6,
+    "investment_earnings_usd": 8589.71,
+    "distributions_usd": null,
+    "loans_outstanding_usd": 1018.49,
+    "ending_balance_usd": 153038.98
+  }
+}

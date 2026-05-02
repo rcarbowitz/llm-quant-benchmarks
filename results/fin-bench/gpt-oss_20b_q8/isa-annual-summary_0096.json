@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0096",
+  "template": "isa-annual-summary",
+  "variant": "mixed_currency_note",
+  "raw": "{\"account_holder_name\":\"Noah Wilson\",\"ni_number\":\"CS022640D\",\"tax_year\":\"2024-25\",\"isa_type\":\"Stocks and Shares ISA\",\"provider_name\":\"Fidelity International\",\"account_number\":\"1858768269\",\"opening_balance_gbp\":49969.67,\"contributions_gbp\":16222.96,\"growth_gbp\":-1519.93,\"withdrawals_gbp\":3045.74,\"closing_balance_gbp\":61626.96}",
+  "extracted": {
+    "account_holder_name": "Noah Wilson",
+    "ni_number": "CS022640D",
+    "tax_year": "2024-25",
+    "isa_type": "Stocks and Shares ISA",
+    "provider_name": "Fidelity International",
+    "account_number": "1858768269",
+    "opening_balance_gbp": 49969.67,
+    "contributions_gbp": 16222.96,
+    "growth_gbp": -1519.93,
+    "withdrawals_gbp": 3045.74,
+    "closing_balance_gbp": 61626.96
+  }
+}

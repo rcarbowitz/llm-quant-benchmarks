@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0090",
+  "template": "p60-end-of-year-certificate",
+  "variant": "previous_employment",
+  "raw": "{\"employee_name\":\"Leo Williams\",\"ni_number\":\"RY501409A\",\"tax_code\":\"1257L\",\"payroll_number\":\"6934815\",\"employer_name\":\"Tesco Stores Ltd\",\"paye_reference\":\"138/UNWF0\",\"tax_year\":\"2023-24\",\"pay_previous_gbp\":21259.77,\"pay_this_gbp\":70329.64,\"total_pay_gbp\":91589.41,\"tax_previous_gbp\":4401.31,\"tax_this_gbp\":17541.96,\"total_tax_gbp\":21943.27,\"ni_employee_gbp\":6321.55,\"student_loan_gbp\":null}",
+  "extracted": {
+    "employee_name": "Leo Williams",
+    "ni_number": "RY501409A",
+    "tax_code": "1257L",
+    "payroll_number": "6934815",
+    "employer_name": "Tesco Stores Ltd",
+    "paye_reference": "138/UNWF0",
+    "tax_year": "2023-24",
+    "pay_previous_gbp": 21259.77,
+    "pay_this_gbp": 70329.64,
+    "total_pay_gbp": 91589.41,
+    "tax_previous_gbp": 4401.31,
+    "tax_this_gbp": 17541.96,
+    "total_tax_gbp": 21943.27,
+    "ni_employee_gbp": 6321.55,
+    "student_loan_gbp": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0000",
+  "template": "pension-annual-statement",
+  "variant": "formatted_pounds",
+  "raw": "{\n  \"member_name\": \"Noah Smith\",\n  \"ni_number\": \"CX159083A\",\n  \"plan_year\": 2022,\n  \"scheme_name\": \"Standard Life Master Trust\",\n  \"provider_name\": \"Fidelity International\",\n  \"member_ref\": \"EPF91DHO\",\n  \"retirement_age\": 67,\n  \"employee_contrib_gbp\": 11398.65,\n  \"employer_contrib_gbp\": 5320.8,\n  \"salary_sacrifice_gbp\": null,\n  \"total_contrib_gbp\": 16719.45,\n  \"opening_pot_gbp\": 220346.76,\n  \"growth_gbp\": 3900.41,\n  \"charges_gbp\": 586.23,\n  \"closing_pot_gbp\": 240380.39,\n  \"projected_pot_gbp\": 1200234.06\n}",
+  "extracted": {
+    "member_name": "Noah Smith",
+    "ni_number": "CX159083A",
+    "plan_year": 2022,
+    "scheme_name": "Standard Life Master Trust",
+    "provider_name": "Fidelity International",
+    "member_ref": "EPF91DHO",
+    "retirement_age": 67,
+    "employee_contrib_gbp": 11398.65,
+    "employer_contrib_gbp": 5320.8,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 16719.45,
+    "opening_pot_gbp": 220346.76,
+    "growth_gbp": 3900.41,
+    "charges_gbp": 586.23,
+    "closing_pot_gbp": 240380.39,
+    "projected_pot_gbp": 1200234.06
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0083",
+  "template": "isa-annual-summary",
+  "variant": "mixed_currency_note",
+  "raw": "{\n  \"account_holder_name\": \"Oliver Brown\",\n  \"ni_number\": \"HT894882B\",\n  \"tax_year\": \"2025-26\",\n  \"isa_type\": \"Cash ISA\",\n  \"provider_name\": \"Vanguard UK\",\n  \"account_number\": \"2881011287\",\n  \"opening_balance_gbp\": 66028.13,\n  \"contributions_gbp\": 12260.08,\n  \"growth_gbp\": 4452.8,\n  \"withdrawals_gbp\": 0.0,\n  \"closing_balance_gbp\": 82741.01\n}",
+  "extracted": {
+    "account_holder_name": "Oliver Brown",
+    "ni_number": "HT894882B",
+    "tax_year": "2025-26",
+    "isa_type": "Cash ISA",
+    "provider_name": "Vanguard UK",
+    "account_number": "2881011287",
+    "opening_balance_gbp": 66028.13,
+    "contributions_gbp": 12260.08,
+    "growth_gbp": 4452.8,
+    "withdrawals_gbp": 0.0,
+    "closing_balance_gbp": 82741.01
+  }
+}

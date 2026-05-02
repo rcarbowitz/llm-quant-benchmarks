@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0092",
+  "template": "1099-r-distribution",
+  "variant": "standard",
+  "raw": "{\n  \"recipient_name\": \"Olivia Smith\",\n  \"ssn_last4\": \"8291\",\n  \"payer_name\": \"Vanguard Group\",\n  \"payer_tin\": \"92-6896537\",\n  \"account_number\": \"IJPVH91KJ3\",\n  \"tax_year\": 2024,\n  \"gross_distribution_usd\": 55351.16,\n  \"taxable_amount_usd\": 34171.52,\n  \"federal_withheld_usd\": 7652.81,\n  \"employee_contrib_usd\": null,\n  \"distribution_code\": \"2\",\n  \"state_withheld_usd\": 302.34,\n  \"state_code\": \"OH\",\n  \"corrected\": false\n}",
+  "extracted": {
+    "recipient_name": "Olivia Smith",
+    "ssn_last4": "8291",
+    "payer_name": "Vanguard Group",
+    "payer_tin": "92-6896537",
+    "account_number": "IJPVH91KJ3",
+    "tax_year": 2024,
+    "gross_distribution_usd": 55351.16,
+    "taxable_amount_usd": 34171.52,
+    "federal_withheld_usd": 7652.81,
+    "employee_contrib_usd": null,
+    "distribution_code": "2",
+    "state_withheld_usd": 302.34,
+    "state_code": "OH",
+    "corrected": false
+  }
+}

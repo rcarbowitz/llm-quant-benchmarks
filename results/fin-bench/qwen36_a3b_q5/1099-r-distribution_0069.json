@@ -1,0 +1,22 @@
+{
+  "id": "1099-r-distribution_0069",
+  "template": "1099-r-distribution",
+  "variant": "standard",
+  "raw": "{\n  \"recipient_name\": \"Liam Jones\",\n  \"ssn_last4\": \"6480\",\n  \"payer_name\": \"Vanguard Group\",\n  \"payer_tin\": \"43-9237729\",\n  \"account_number\": \"U34HJ6DN94\",\n  \"tax_year\": 2022,\n  \"gross_distribution_usd\": 65944.8,\n  \"taxable_amount_usd\": 65894.3,\n  \"federal_withheld_usd\": 15239.37,\n  \"employee_contrib_usd\": null,\n  \"distribution_code\": \"4\",\n  \"state_withheld_usd\": 1525.74,\n  \"state_code\": \"IL\",\n  \"corrected\": false\n}",
+  "extracted": {
+    "recipient_name": "Liam Jones",
+    "ssn_last4": "6480",
+    "payer_name": "Vanguard Group",
+    "payer_tin": "43-9237729",
+    "account_number": "U34HJ6DN94",
+    "tax_year": 2022,
+    "gross_distribution_usd": 65944.8,
+    "taxable_amount_usd": 65894.3,
+    "federal_withheld_usd": 15239.37,
+    "employee_contrib_usd": null,
+    "distribution_code": "4",
+    "state_withheld_usd": 1525.74,
+    "state_code": "IL",
+    "corrected": false
+  }
+}

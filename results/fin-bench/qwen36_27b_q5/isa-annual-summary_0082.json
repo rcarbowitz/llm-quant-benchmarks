@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0082",
+  "template": "isa-annual-summary",
+  "variant": "formatted_pounds",
+  "raw": "{\n  \"account_holder_name\": \"Leo Taylor\",\n  \"ni_number\": \"EM586284B\",\n  \"tax_year\": \"2023-24\",\n  \"isa_type\": \"Innovative Finance ISA\",\n  \"provider_name\": \"Vanguard UK\",\n  \"account_number\": \"0991590600\",\n  \"opening_balance_gbp\": 25232.50,\n  \"contributions_gbp\": 13813.96,\n  \"growth_gbp\": -1968.70,\n  \"withdrawals_gbp\": 0.00,\n  \"closing_balance_gbp\": 37077.76\n}",
+  "extracted": {
+    "account_holder_name": "Leo Taylor",
+    "ni_number": "EM586284B",
+    "tax_year": "2023-24",
+    "isa_type": "Innovative Finance ISA",
+    "provider_name": "Vanguard UK",
+    "account_number": "0991590600",
+    "opening_balance_gbp": 25232.5,
+    "contributions_gbp": 13813.96,
+    "growth_gbp": -1968.7,
+    "withdrawals_gbp": 0.0,
+    "closing_balance_gbp": 37077.76
+  }
+}

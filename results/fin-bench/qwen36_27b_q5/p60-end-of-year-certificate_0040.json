@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0040",
+  "template": "p60-end-of-year-certificate",
+  "variant": "formatted_pounds",
+  "raw": "{\n  \"employee_name\": \"Ava Brown\",\n  \"ni_number\": \"YL983550B\",\n  \"tax_code\": \"1248L\",\n  \"payroll_number\": \"1805788\",\n  \"employer_name\": \"GSK plc\",\n  \"paye_reference\": \"265/RUYKQ\",\n  \"tax_year\": \"2023-24\",\n  \"pay_previous_gbp\": null,\n  \"pay_this_gbp\": 35162.53,\n  \"total_pay_gbp\": 35162.53,\n  \"tax_previous_gbp\": null,\n  \"tax_this_gbp\": 6844.01,\n  \"total_tax_gbp\": 6844.01,\n  \"ni_employee_gbp\": 1807.40,\n  \"student_loan_gbp\": null\n}",
+  "extracted": {
+    "employee_name": "Ava Brown",
+    "ni_number": "YL983550B",
+    "tax_code": "1248L",
+    "payroll_number": "1805788",
+    "employer_name": "GSK plc",
+    "paye_reference": "265/RUYKQ",
+    "tax_year": "2023-24",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 35162.53,
+    "total_pay_gbp": 35162.53,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 6844.01,
+    "total_tax_gbp": 6844.01,
+    "ni_employee_gbp": 1807.4,
+    "student_loan_gbp": null
+  }
+}

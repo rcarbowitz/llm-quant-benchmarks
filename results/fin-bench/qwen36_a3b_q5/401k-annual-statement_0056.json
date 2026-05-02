@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0056",
+  "template": "401k-annual-statement",
+  "variant": "catchup_eligible",
+  "raw": "{\n  \"participant_name\": \"Sophia Martinez\",\n  \"ssn_last4\": \"1188\",\n  \"date_of_birth\": \"1972-11-10\",\n  \"plan_year\": 2023,\n  \"employer_name\": \"Initech LLC\",\n  \"plan_id\": \"GJOL2W\",\n  \"vesting_pct\": 25,\n  \"beginning_balance_usd\": 56092.52,\n  \"employee_contributions_usd\": 25578.38,\n  \"employer_match_usd\": 16648.74,\n  \"investment_earnings_usd\": 20552.0,\n  \"distributions_usd\": null,\n  \"loans_outstanding_usd\": 723.25,\n  \"ending_balance_usd\": 118148.39\n}",
+  "extracted": {
+    "participant_name": "Sophia Martinez",
+    "ssn_last4": "1188",
+    "date_of_birth": "1972-11-10",
+    "plan_year": 2023,
+    "employer_name": "Initech LLC",
+    "plan_id": "GJOL2W",
+    "vesting_pct": 25,
+    "beginning_balance_usd": 56092.52,
+    "employee_contributions_usd": 25578.38,
+    "employer_match_usd": 16648.74,
+    "investment_earnings_usd": 20552.0,
+    "distributions_usd": null,
+    "loans_outstanding_usd": 723.25,
+    "ending_balance_usd": 118148.39
+  }
+}

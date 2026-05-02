@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0064",
+  "template": "pension-annual-statement",
+  "variant": "salary_sacrifice",
+  "raw": "{\n  \"member_name\": \"Mia Smith\",\n  \"ni_number\": \"MG924875A\",\n  \"plan_year\": 2025,\n  \"scheme_name\": \"Standard Life Master Trust\",\n  \"provider_name\": \"Vanguard UK\",\n  \"member_ref\": \"OTDZ3NQA\",\n  \"retirement_age\": 68,\n  \"employee_contrib_gbp\": 6716.46,\n  \"employer_contrib_gbp\": 4964.52,\n  \"salary_sacrifice_gbp\": 3485.74,\n  \"total_contrib_gbp\": 15166.72,\n  \"opening_pot_gbp\": 135970.98,\n  \"growth_gbp\": -6121.06,\n  \"charges_gbp\": 250.95,\n  \"closing_pot_gbp\": 144765.69,\n  \"projected_pot_gbp\": 417412.84\n}",
+  "extracted": {
+    "member_name": "Mia Smith",
+    "ni_number": "MG924875A",
+    "plan_year": 2025,
+    "scheme_name": "Standard Life Master Trust",
+    "provider_name": "Vanguard UK",
+    "member_ref": "OTDZ3NQA",
+    "retirement_age": 68,
+    "employee_contrib_gbp": 6716.46,
+    "employer_contrib_gbp": 4964.52,
+    "salary_sacrifice_gbp": 3485.74,
+    "total_contrib_gbp": 15166.72,
+    "opening_pot_gbp": 135970.98,
+    "growth_gbp": -6121.06,
+    "charges_gbp": 250.95,
+    "closing_pot_gbp": 144765.69,
+    "projected_pot_gbp": 417412.84
+  }
+}

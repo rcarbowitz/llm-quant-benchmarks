@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0084",
+  "template": "p60-end-of-year-certificate",
+  "variant": "previous_employment",
+  "raw": "{\"employee_name\":\"Isla Wilson\",\"ni_number\":\"LH041915B\",\"tax_code\":\"1257L\",\"payroll_number\":\"0933302\",\"employer_name\":\"GSK plc\",\"paye_reference\":\"120/DOZC2\",\"tax_year\":\"2025-26\",\"pay_previous_gbp\":13019.75,\"pay_this_gbp\":15493.07,\"total_pay_gbp\":28512.82,\"tax_previous_gbp\":2012.78,\"tax_this_gbp\":4401.37,\"total_tax_gbp\":6414.15,\"ni_employee_gbp\":1275.43,\"student_loan_gbp\":null}",
+  "extracted": {
+    "employee_name": "Isla Wilson",
+    "ni_number": "LH041915B",
+    "tax_code": "1257L",
+    "payroll_number": "0933302",
+    "employer_name": "GSK plc",
+    "paye_reference": "120/DOZC2",
+    "tax_year": "2025-26",
+    "pay_previous_gbp": 13019.75,
+    "pay_this_gbp": 15493.07,
+    "total_pay_gbp": 28512.82,
+    "tax_previous_gbp": 2012.78,
+    "tax_this_gbp": 4401.37,
+    "total_tax_gbp": 6414.15,
+    "ni_employee_gbp": 1275.43,
+    "student_loan_gbp": null
+  }
+}

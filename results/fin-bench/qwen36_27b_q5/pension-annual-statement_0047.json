@@ -1,0 +1,24 @@
+{
+  "id": "pension-annual-statement_0047",
+  "template": "pension-annual-statement",
+  "variant": "formatted_pounds",
+  "raw": "{\n  \"member_name\": \"Mia Patel\",\n  \"ni_number\": \"TM906068A\",\n  \"plan_year\": 2024,\n  \"scheme_name\": \"Standard Life Master Trust\",\n  \"provider_name\": \"Moneybox\",\n  \"member_ref\": \"D8NFSK1A\",\n  \"retirement_age\": 65,\n  \"employee_contrib_gbp\": 9265.08,\n  \"employer_contrib_gbp\": 8807.43,\n  \"salary_sacrifice_gbp\": null,\n  \"total_contrib_gbp\": 18072.51,\n  \"opening_pot_gbp\": 72308.24,\n  \"growth_gbp\": -7869.15,\n  \"charges_gbp\": 304.68,\n  \"closing_pot_gbp\": 82206.92,\n  \"projected_pot_gbp\": 219150.19\n}",
+  "extracted": {
+    "member_name": "Mia Patel",
+    "ni_number": "TM906068A",
+    "plan_year": 2024,
+    "scheme_name": "Standard Life Master Trust",
+    "provider_name": "Moneybox",
+    "member_ref": "D8NFSK1A",
+    "retirement_age": 65,
+    "employee_contrib_gbp": 9265.08,
+    "employer_contrib_gbp": 8807.43,
+    "salary_sacrifice_gbp": null,
+    "total_contrib_gbp": 18072.51,
+    "opening_pot_gbp": 72308.24,
+    "growth_gbp": -7869.15,
+    "charges_gbp": 304.68,
+    "closing_pot_gbp": 82206.92,
+    "projected_pot_gbp": 219150.19
+  }
+}

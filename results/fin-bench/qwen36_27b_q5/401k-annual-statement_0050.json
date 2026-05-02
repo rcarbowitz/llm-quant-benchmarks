@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0050",
+  "template": "401k-annual-statement",
+  "variant": "catchup_eligible",
+  "raw": "{\n  \"participant_name\": \"James Jones\",\n  \"ssn_last4\": \"3532\",\n  \"date_of_birth\": \"1970-12-11\",\n  \"plan_year\": 2023,\n  \"employer_name\": \"Stark Industries\",\n  \"plan_id\": \"7WKPUM\",\n  \"vesting_pct\": 50,\n  \"beginning_balance_usd\": 243911.31,\n  \"employee_contributions_usd\": 27992.62,\n  \"employer_match_usd\": 9135.53,\n  \"investment_earnings_usd\": 33608.27,\n  \"distributions_usd\": null,\n  \"loans_outstanding_usd\": null,\n  \"ending_balance_usd\": 314647.73\n}",
+  "extracted": {
+    "participant_name": "James Jones",
+    "ssn_last4": "3532",
+    "date_of_birth": "1970-12-11",
+    "plan_year": 2023,
+    "employer_name": "Stark Industries",
+    "plan_id": "7WKPUM",
+    "vesting_pct": 50,
+    "beginning_balance_usd": 243911.31,
+    "employee_contributions_usd": 27992.62,
+    "employer_match_usd": 9135.53,
+    "investment_earnings_usd": 33608.27,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 314647.73
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0052",
+  "template": "p60-end-of-year-certificate",
+  "variant": "student_loan",
+  "raw": "{\"employee_name\":\"Noah Brown\",\"ni_number\":\"YK217654A\",\"tax_code\":\"K105\",\"payroll_number\":\"7096825\",\"employer_name\":\"Sainsbury\u2019s Supermarkets\",\"paye_reference\":\"901/ZKQ14\",\"tax_year\":\"2025-26\",\"pay_previous_gbp\":null,\"pay_this_gbp\":81549.71,\"total_pay_gbp\":81549.71,\"tax_previous_gbp\":null,\"tax_this_gbp\":24074.44,\"total_tax_gbp\":24074.44,\"ni_employee_gbp\":5518.38,\"student_loan_gbp\":1075.43}",
+  "extracted": {
+    "employee_name": "Noah Brown",
+    "ni_number": "YK217654A",
+    "tax_code": "K105",
+    "payroll_number": "7096825",
+    "employer_name": "Sainsbury\u2019s Supermarkets",
+    "paye_reference": "901/ZKQ14",
+    "tax_year": "2025-26",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 81549.71,
+    "total_pay_gbp": 81549.71,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 24074.44,
+    "total_tax_gbp": 24074.44,
+    "ni_employee_gbp": 5518.38,
+    "student_loan_gbp": 1075.43
+  }
+}

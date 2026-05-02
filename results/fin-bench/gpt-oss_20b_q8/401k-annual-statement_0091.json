@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0091",
+  "template": "401k-annual-statement",
+  "variant": "catchup_eligible",
+  "raw": "{\"participant_name\":\"Lucas Williams\",\"ssn_last4\":\"1715\",\"date_of_birth\":\"1972-09-06\",\"plan_year\":2024,\"employer_name\":\"Wayne Enterprises\",\"plan_id\":\"P8QPDK\",\"vesting_pct\":50.0,\"beginning_balance_usd\":90071.11,\"employee_contributions_usd\":23784.79,\"employer_match_usd\":17300.56,\"investment_earnings_usd\":3076.05,\"distributions_usd\":null,\"loans_outstanding_usd\":null,\"ending_balance_usd\":134232.51}",
+  "extracted": {
+    "participant_name": "Lucas Williams",
+    "ssn_last4": "1715",
+    "date_of_birth": "1972-09-06",
+    "plan_year": 2024,
+    "employer_name": "Wayne Enterprises",
+    "plan_id": "P8QPDK",
+    "vesting_pct": 50.0,
+    "beginning_balance_usd": 90071.11,
+    "employee_contributions_usd": 23784.79,
+    "employer_match_usd": 17300.56,
+    "investment_earnings_usd": 3076.05,
+    "distributions_usd": null,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 134232.51
+  }
+}

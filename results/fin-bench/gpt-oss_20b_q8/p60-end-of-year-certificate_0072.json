@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0072",
+  "template": "p60-end-of-year-certificate",
+  "variant": "student_loan",
+  "raw": "{\"employee_name\":\"Oliver Wilson\",\"ni_number\":\"WS811535D\",\"tax_code\":\"BR\",\"payroll_number\":\"8820313\",\"employer_name\":\"Rolls-Royce Holdings\",\"paye_reference\":\"993/G526B\",\"tax_year\":\"2022-23\",\"pay_previous_gbp\":null,\"pay_this_gbp\":23214.03,\"total_pay_gbp\":23214.03,\"tax_previous_gbp\":null,\"tax_this_gbp\":2730.52,\"total_tax_gbp\":2730.52,\"ni_employee_gbp\":851.52,\"student_loan_gbp\":699.06}",
+  "extracted": {
+    "employee_name": "Oliver Wilson",
+    "ni_number": "WS811535D",
+    "tax_code": "BR",
+    "payroll_number": "8820313",
+    "employer_name": "Rolls-Royce Holdings",
+    "paye_reference": "993/G526B",
+    "tax_year": "2022-23",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 23214.03,
+    "total_pay_gbp": 23214.03,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 2730.52,
+    "total_tax_gbp": 2730.52,
+    "ni_employee_gbp": 851.52,
+    "student_loan_gbp": 699.06
+  }
+}

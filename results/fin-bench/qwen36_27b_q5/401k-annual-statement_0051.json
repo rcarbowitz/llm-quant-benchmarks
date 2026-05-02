@@ -1,0 +1,22 @@
+{
+  "id": "401k-annual-statement_0051",
+  "template": "401k-annual-statement",
+  "variant": "investment_loss",
+  "raw": "{\n  \"participant_name\": \"James Miller\",\n  \"ssn_last4\": \"2790\",\n  \"date_of_birth\": \"1989-04-13\",\n  \"plan_year\": 2022,\n  \"employer_name\": \"Umbrella Holdings\",\n  \"plan_id\": \"CAZ1O6\",\n  \"vesting_pct\": 50,\n  \"beginning_balance_usd\": 118503.42,\n  \"employee_contributions_usd\": 2907.16,\n  \"employer_match_usd\": 2043.10,\n  \"investment_earnings_usd\": -9131.66,\n  \"distributions_usd\": 4540.02,\n  \"loans_outstanding_usd\": null,\n  \"ending_balance_usd\": 109782.00\n}",
+  "extracted": {
+    "participant_name": "James Miller",
+    "ssn_last4": "2790",
+    "date_of_birth": "1989-04-13",
+    "plan_year": 2022,
+    "employer_name": "Umbrella Holdings",
+    "plan_id": "CAZ1O6",
+    "vesting_pct": 50,
+    "beginning_balance_usd": 118503.42,
+    "employee_contributions_usd": 2907.16,
+    "employer_match_usd": 2043.1,
+    "investment_earnings_usd": -9131.66,
+    "distributions_usd": 4540.02,
+    "loans_outstanding_usd": null,
+    "ending_balance_usd": 109782.0
+  }
+}

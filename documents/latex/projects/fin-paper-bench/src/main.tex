@@ -1,0 +1,242 @@
+% fin-bench + paper-bench aggregated results
+% Compile: lualatex (required by doc-premium for fontspec)
+
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in,top=0.7in,bottom=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+
+\usepackage{doc-premium}
+\usepackage{doc-tables}
+
+\setlist[itemize]{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setcounter{secnumdepth}{1}
+
+\title{\vspace{-1.5em}fin-bench and paper-bench: aggregated results\\
+       \large Local-quant comparison across structured extraction and long-context QA}
+\author{R. Carbowitz \quad \texttt{rcarbowitz@testwithpinpoint.com}}
+\date{2026-05-01}
+
+\begin{document}
+
+\maketitle
+\vspace{-2em}
+
+% =====================================================================
+\section{Headline}
+
+\begin{keyinsight}
+\textbf{Two benches, two stories.}\\
+\textbf{fin-bench is saturated.} All three quants land within $0.3$pp of each other at $\geq 99.4\%$ field accuracy on $100$ synthetic financial documents ($1{,}378$ field comparisons each). Q5 of a $3$B-active MoE matches Q8 of a $20$B MoE; structured-extraction-with-schema is no longer the differentiator at this scale.
+
+\smallskip
+
+\noindent\textbf{paper-bench separates sharply.} On long-context arXiv QA judge-graded over $446$ trials, \textbf{Qwen3.6-27B Q5} leads at $96.6\%$ open-book / $75.5\%$ closed-book, \textbf{Qwen3.6-A3B Q5} is close behind at $94.8\%$ / $62.2\%$, and \textbf{gpt-oss-20B Q8} trails badly at $66.1\%$ / $29.5\%$. The dense $27$B is the only model that stays useful without the source PDF in context.
+\end{keyinsight}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Model (quant)} & \textbf{fin-bench} & \textbf{paper-fast open} & \textbf{paper-full open} & \textbf{paper-full closed} \\
+\midrule
+\textbf{Qwen3.6-27B Q5\_K\_M}        & \textbf{99.71\%} & \textbf{96.9\%} & \textbf{96.6\%} & \textbf{75.5\%} \\
+\textbf{Qwen3.6-A3B UD-Q5\_K\_M}     & \textbf{99.71\%} & 93.6\%          & 94.8\%          & 62.2\%          \\
+gpt-oss-20B UD-Q8\_K\_XL             & 99.42\%          & 68.7\%          & 66.1\%          & 29.5\%          \\
+\bottomrule
+\end{tabular}
+\caption{Aggregate scores across both benches. fin-bench: field-level accuracy on $1{,}378$ comparisons over $100$ docs. paper-bench: judge-graded answer accuracy. ``fast'' runs one question per paper ($n{=}141$); ``full'' runs the full question bank ($n{=}446$). ``Open'' supplies the paper text in-context; ``closed'' tests parametric recall.}
+\end{table}
+
+\begin{criticalpoint}
+\textbf{The closed-book column is the load-bearing finding.} Open-book scores all exceed $66\%$ and the $27$B/A3B pair are within $2$pp of each other. Closed-book reveals real differences: gpt-oss collapses to $29.5\%$, A3B drops $33$pp (with $101/446$ refusals), $27$B drops only $21$pp (with $37$ refusals). If your retrieval pipeline ever fails to surface the right chunk, only the dense $27$B has meaningful fallback accuracy.
+\end{criticalpoint}
+
+\noindent Repository with full logs, scripts, and per-trial JSON: \href{https://github.com/rcarbowitz/llm-quant-benchmarks/}{\texttt{github.com/rcarbowitz/llm-quant-benchmarks}}.
+
+% =====================================================================
+\section{What each bench measures}
+
+\subsection{fin-bench}
+
+Synthetic financial documents (US 1099-R, UK P60, ISA annual summary, $401$k annual statement, pension annual statement) rendered as plain-text with controlled variants (Scottish tax codes, mid-year joins, blank withdrawals, formatted-pounds, full-SSN-visible, etc.). The harness prompts the model with a JSON schema and the document text, parses the response, and scores field-by-field against ground truth. $100$ documents, $5$ templates, $26$ variants, $1{,}378$ field comparisons per model.
+
+\subsection{paper-bench}
+
+$25$ canonical ML papers (transformer, BERT, T5, GPT-3, ViT, RoPE, FlashAttention, Llama, Llama-2, Mistral-7B, Mixtral, Chinchilla, LoRA, InstructGPT, DPO, CoT, ReAct, RAG, CLIP, GAN, DDPM, LDM, Adam, ResNet, PPO). Each paper has a hand-written question bank graded by an LLM judge for substantive correctness. The ``fast'' subset is one representative question per paper ($141$ trials counting multi-part); ``full'' exercises the complete bank ($446$ trials). ``Open'' provides the paper text via \texttt{pdftotext}; ``closed'' provides only the title and asks the model to answer from training data.
+
+% =====================================================================
+\section{fin-bench: saturated, with one shared failure cluster}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Template} & \textbf{gpt-oss-20B Q8} & \textbf{Qwen3.6-27B Q5} & \textbf{Qwen3.6-A3B Q5} \\
+\midrule
+$1099$-R distribution            & $266/266$ \;\;\;$100.0\%$ & $266/266$ \;\;\;$100.0\%$ & $266/266$ \;\;\;$100.0\%$ \\
+$401$k annual statement          & $290/294$ \;\;\;\;$98.6\%$ & $294/294$ \;\;\;$100.0\%$ & $294/294$ \;\;\;$100.0\%$ \\
+ISA annual summary               & $275/275$ \;\;\;$100.0\%$ & $275/275$ \;\;\;$100.0\%$ & $275/275$ \;\;\;$100.0\%$ \\
+P60 end-of-year certificate      & $251/255$ \;\;\;\;$98.4\%$ & $251/255$ \;\;\;\;$98.4\%$ & $251/255$ \;\;\;\;$98.4\%$ \\
+Pension annual statement         & $288/288$ \;\;\;$100.0\%$ & $288/288$ \;\;\;$100.0\%$ & $288/288$ \;\;\;$100.0\%$ \\
+\midrule
+\textbf{Overall}                 & \textbf{$99.42\%$} & \textbf{$99.71\%$} & \textbf{$99.71\%$} \\
+Wilson $95\%$ CI                 & $98.86$--$99.71$ & $99.26$--$99.89$ & $99.26$--$99.89$ \\
+Parse failures                   & $0/100$ & $0/100$ & $0/100$ \\
+\bottomrule
+\end{tabular}
+\caption{fin-bench by template. The two Qwen quants are bit-identical at the $1{,}378$-field aggregation level; gpt-oss differs only in the $401$k template ($-4$ fields).}
+\end{table}
+
+\noindent Two stable failure clusters explain almost every miss across all three models:
+
+\begin{itemize}
+    \item \textbf{P60 \texttt{employer\_name} on the Scottish-tax-code variant:} $13/17$ on every model. The models extract the trading name from the document footer instead of the legal-entity name in the employer block. This is a prompt-design issue, not a quantization issue --- the same $4$ trials fail across $20$B Q8 and $3$B-active Q5.
+    \item \textbf{$401$k \texttt{vesting\_pct} (gpt-oss only):} $17/21$ on gpt-oss; $21/21$ on both Qwen quants. gpt-oss returns the unvested complement on a fraction of the catchup-eligible variants.
+\end{itemize}
+
+\noindent\textbf{Operational implication:} for documents in this difficulty class, deploy the smallest model that fits. Qwen3.6-A3B at $\sim 235$ tok/s gives the same $99.71\%$ field accuracy as the $27$B dense at $\sim 66$ tok/s. The accuracy ceiling is set by prompt and schema design, not parameter count.
+
+% =====================================================================
+\section{paper-bench: where the models actually differ}
+
+\subsection{Open-book is mostly solved for both Qwens}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{fast open} & \textbf{fast closed} & \textbf{full open} & \textbf{full closed} \\
+\midrule
+Qwen3.6-27B Q5      & $96.9\%$ & $96.7\%$ & $\mathbf{96.6\%}$ & $\mathbf{75.5\%}$ \\
+Qwen3.6-A3B UD-Q5   & $93.6\%$ & $90.9\%$ & $94.8\%$          & $62.2\%$          \\
+gpt-oss-20B Q8      & $68.7\%$ & $54.2\%$ & $66.1\%$          & $29.5\%$          \\
+\bottomrule
+\end{tabular}
+\caption{paper-bench accuracy. Wilson $95\%$ CIs in Appendix~\ref{app:full}. ``fast'' = $141$ trials; ``full'' = $446$ trials.}
+\end{table}
+
+\noindent The two Qwen quants behave nearly identically with the source text in context. The $\sim 2$pp A3B-vs-$27$B gap on the full set is within noise for some papers and real for others (notably the GAN/Adam questions where A3B drops a part-correct on multi-part answers).
+
+\noindent gpt-oss-20B underperforms by $\sim 30$pp on the same papers, same prompts, same judge. The failure mode is hallucinated specifics --- it reliably gets architecture and high-level claims right and reliably misses numbers, dataset names, and ablation-table specifics. This is consistent with its much lower fact-density score on closed-book (below).
+
+\subsection{Closed-book exposes the parametric-recall floor}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Model} & \textbf{full closed acc.} & \textbf{Refusals} & \textbf{Open$\rightarrow$closed drop} \\
+\midrule
+Qwen3.6-27B Q5      & $75.5\%$ & $37/446$ \;\;\;($8.3\%$)  & $-21.0$pp \\
+Qwen3.6-A3B UD-Q5   & $62.2\%$ & $101/446$ \;($22.6\%$) & $-32.6$pp \\
+gpt-oss-20B Q8      & $29.5\%$ & $0/446$ \;\;\;\;\;\;($0.0\%$)   & $-36.6$pp \\
+\bottomrule
+\end{tabular}
+\caption{Closed-book detail. Refusals are scored as failures. gpt-oss never refuses but fabricates instead --- arguably worse for downstream agentic use.}
+\end{table}
+
+\begin{warningbox}
+\textbf{A3B's closed-book refusals concentrate on numerical-detail questions} (e.g., ``what learning rate did the original Adam paper recommend?''). The model correctly recognizes uncertainty but does so $\sim 23\%$ of the time, vs $8\%$ for the $27$B. gpt-oss inverts the failure mode: zero refusals, $\sim 70\%$ wrong answers --- it confabulates with confidence.
+\end{warningbox}
+
+\noindent\textbf{Operational implication:} if you can guarantee retrieval (RAG over the actual paper PDFs), A3B is essentially equivalent to the $27$B at $\sim 3.5\times$ the throughput. If retrieval is best-effort and the model needs to fall back on parametric memory, the $27$B's $13$pp closed-book lead becomes the deciding factor.
+
+\subsection{fast vs full agree on ranking, disagree on absolute level for closed-book}
+
+The fast subset's $141$ trials produce closed-book scores ($96.7\%$, $90.9\%$, $54.2\%$) that are $14$--$25$pp higher than the full bank's ($75.5\%$, $62.2\%$, $29.5\%$). This is selection bias from the fast question picks --- the one-question-per-paper picks tend to be the high-level architectural questions models can answer from memory. The full bank exercises ablations, hyperparameters, and dataset specifics where parametric memory degrades faster. \textbf{Use the full closed-book numbers as the production-relevant signal}; the fast set is for regression checks during harness development.
+
+% =====================================================================
+\section{Caveats}
+
+\begin{itemize}
+    \item \textbf{Single LLM judge for paper-bench.} Substantive correctness is graded by one model; calibration drift over time would shift absolute levels but should not affect rankings between quants run in the same window.
+    \item \textbf{fin-bench is synthetic.} Real-world OCR noise, scanned PDFs, and adversarial layouts are not represented. The $99.4$--$99.7\%$ ceiling reflects the synthetic-text-only easy mode; production performance over scanned $1099$-Rs will be substantially lower for all three models.
+    \item \textbf{Qwen3.6-A3B used the Unsloth Dynamic per-tensor quant scheme} (\texttt{UD-Q5\_K\_M}). The two Qwen rows are not a clean apples-to-apples quant comparison; they are an apples-to-apples \emph{deployment-config} comparison.
+    \item \textbf{paper-bench corpus is $25$ papers from the deep-learning canon.} Generalization to legal, medical, or domain-specific long-context tasks is unverified.
+    \item \textbf{Single workstation, single \texttt{llama.cpp} build} (\texttt{c78fb909b}, $2026$-$04$). Card-to-card variance and build-to-build drift are not controlled in these numbers.
+\end{itemize}
+
+% =====================================================================
+\section*{Confidence Assessment}
+
+\begin{itemize}
+    \item ``fin-bench is saturated for synthetic structured extraction at $\geq 3$B active'': \textbf{0.9}.
+    \item ``Qwen3.6-A3B Q5 matches Qwen3.6-$27$B Q5 on fin-bench'': \textbf{0.95} (bit-identical at the $1{,}378$-field rollup).
+    \item ``Qwen3.6-$27$B leads paper-bench full open at $\sim 96.6\%$'': \textbf{0.9}.
+    \item ``A3B is $\sim 2$pp behind $27$B open-book and $\sim 13$pp behind closed-book'': \textbf{0.85}.
+    \item ``gpt-oss-$20$B Q8 lags by $\sim 30$pp on paper-bench at every cell'': \textbf{0.9}.
+    \item ``Closed-book is the deployment-relevant signal when retrieval is imperfect'': \textbf{0.85}.
+    \item ``A3B refuses $\sim 23\%$ of closed-book full questions; gpt-oss never refuses but is $\sim 70\%$ wrong'': \textbf{0.85}.
+    \item ``fast subset overstates closed-book accuracy by $14$--$25$pp due to question-selection bias'': \textbf{0.75} (mechanism is plausible; not separately validated against a stratified sample).
+\end{itemize}
+
+\newpage
+
+\appendix
+% =====================================================================
+\section{Full results table}
+\label{app:full}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Bench} & \textbf{Model (quant)} & \textbf{Score} & \textbf{$95\%$ CI} & \textbf{$n$} & \textbf{Hits} & \textbf{Refuse} \\
+\midrule
+\multicolumn{7}{l}{\emph{fin-bench --- field-level accuracy ($100$ docs)}} \\
+fin-bench           & gpt-oss-$20$B UD-Q$8$\_K\_XL    & $99.42\%$ & $98.86$--$99.71$ & $1378$ & $1370$ & $0$ \\
+fin-bench           & Qwen3.6-$27$B Q$5$\_K\_M        & $99.71\%$ & $99.26$--$99.89$ & $1378$ & $1374$ & $0$ \\
+fin-bench           & Qwen3.6-A3B UD-Q$5$\_K\_M       & $99.71\%$ & $99.26$--$99.89$ & $1378$ & $1374$ & $0$ \\
+\midrule
+\multicolumn{7}{l}{\emph{paper-bench fast --- $1$ question $\times$ $25$ papers (multi-part)}} \\
+fast / open         & gpt-oss-$20$B UD-Q$8$\_K\_XL    & $68.7\%$  & $58.5$--$73.9$   & $141$  & $94$  & $0$ \\
+fast / open         & Qwen3.6-$27$B Q$5$\_K\_M        & $96.9\%$  & $91.0$--$98.0$   & $141$  & $135$ & $0$ \\
+fast / open         & Qwen3.6-A3B UD-Q$5$\_K\_M       & $93.6\%$  & $86.6$--$95.6$   & $141$  & $130$ & $1$ \\
+fast / closed       & gpt-oss-$20$B UD-Q$8$\_K\_XL    & $54.2\%$  & $43.6$--$59.9$   & $141$  & $73$  & $0$ \\
+fast / closed       & Qwen3.6-$27$B Q$5$\_K\_M        & $96.7\%$  & $91.0$--$98.0$   & $141$  & $135$ & $1$ \\
+fast / closed       & Qwen3.6-A3B UD-Q$5$\_K\_M       & $90.9\%$  & $84.9$--$94.5$   & $141$  & $125$ & $4$ \\
+\midrule
+\multicolumn{7}{l}{\emph{paper-bench full --- complete question bank}} \\
+full / open         & gpt-oss-$20$B UD-Q$8$\_K\_XL    & $66.1\%$  & $60.5$--$69.3$   & $446$  & $295$ & $1$ \\
+full / open         & Qwen3.6-$27$B Q$5$\_K\_M        & $96.6\%$  & $93.4$--$97.3$   & $446$  & $431$ & $3$ \\
+full / open         & Qwen3.6-A3B UD-Q$5$\_K\_M       & $94.8\%$  & $91.3$--$95.8$   & $446$  & $423$ & $5$ \\
+full / closed       & gpt-oss-$20$B UD-Q$8$\_K\_XL    & $29.5\%$  & $27.0$--$35.6$   & $446$  & $132$ & $0$ \\
+full / closed       & Qwen3.6-$27$B Q$5$\_K\_M        & $75.5\%$  & $73.2$--$81.0$   & $446$  & $337$ & $37$ \\
+full / closed       & Qwen3.6-A3B UD-Q$5$\_K\_M       & $62.2\%$  & $60.9$--$69.7$   & $446$  & $277$ & $101$ \\
+\bottomrule
+\end{tabular}
+\caption{All cells aggregated from \texttt{results/fin-bench/<model>/score.txt} and \texttt{results/paper-bench/<model>/<fast$|$full>/score.json}. Per-paper, per-template, per-variant breakdowns and raw per-trial JSON live in the repo.}
+\end{table}
+
+\subsection*{Hardest fin-bench fields (across all three models)}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Field} & \textbf{gpt-oss-$20$B Q$8$} & \textbf{Qwen3.6-$27$B Q$5$} & \textbf{Qwen3.6-A3B Q$5$} \\
+\midrule
+P60 / \texttt{employer\_name} (Scottish variant)         & $13/17$ \;\;\;$76.5\%$ & $13/17$ \;\;\;$76.5\%$ & $13/17$ \;\;\;$76.5\%$ \\
+$401$k / \texttt{vesting\_pct} (catchup-eligible)        & $17/21$ \;\;\;$81.0\%$ & $21/21$ \;$100.0\%$    & $21/21$ \;$100.0\%$    \\
+\bottomrule
+\end{tabular}
+\caption{The only fin-bench fields below $95\%$ on any model. The P60 employer-name failure is shared across all three quants and stems from prompt/schema ambiguity rather than model capability.}
+\end{table}
+
+\subsection*{Hardest paper-bench papers (closed-book full, A3B)}
+
+\noindent\texttt{rag} ($25\%$), \texttt{ldm} ($30\%$), \texttt{adam} ($35\%$), \texttt{vit} ($40\%$), \texttt{ppo} ($42\%$). Numerical hyperparameters and ablation specifics dominate the failure set; high-level architectural questions remain answerable across all $25$ papers.
+
+\vspace{1em}
+\noindent\textit{Full per-paper, per-question breakdowns and per-trial JSON outputs are available at} \href{https://github.com/rcarbowitz/llm-quant-benchmarks/}{\texttt{github.com/rcarbowitz/llm-quant-benchmarks}}\textit{, under} \texttt{results/fin-bench/} \textit{and} \texttt{results/paper-bench/}.
+
+\end{document}

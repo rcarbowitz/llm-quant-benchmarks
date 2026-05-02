@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0028",
+  "template": "isa-annual-summary",
+  "variant": "long_date_period",
+  "raw": "{\"account_holder_name\":\"Harry Johnson\",\"ni_number\":\"BJ092600B\",\"tax_year\":\"2025-26\",\"isa_type\":\"Innovative Finance ISA\",\"provider_name\":\"Moneybox\",\"account_number\":\"5112532870\",\"opening_balance_gbp\":25634.34,\"contributions_gbp\":14507.55,\"growth_gbp\":4713.02,\"withdrawals_gbp\":2212.18,\"closing_balance_gbp\":42642.73}",
+  "extracted": {
+    "account_holder_name": "Harry Johnson",
+    "ni_number": "BJ092600B",
+    "tax_year": "2025-26",
+    "isa_type": "Innovative Finance ISA",
+    "provider_name": "Moneybox",
+    "account_number": "5112532870",
+    "opening_balance_gbp": 25634.34,
+    "contributions_gbp": 14507.55,
+    "growth_gbp": 4713.02,
+    "withdrawals_gbp": 2212.18,
+    "closing_balance_gbp": 42642.73
+  }
+}

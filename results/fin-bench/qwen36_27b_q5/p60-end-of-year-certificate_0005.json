@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0005",
+  "template": "p60-end-of-year-certificate",
+  "variant": "formatted_pounds",
+  "raw": "{\n  \"employee_name\": \"Oliver Davies\",\n  \"ni_number\": \"XP666176A\",\n  \"tax_code\": \"1257L\",\n  \"payroll_number\": \"1092815\",\n  \"employer_name\": \"Tesco Stores Ltd\",\n  \"paye_reference\": \"313/2KHVD\",\n  \"tax_year\": \"2023-24\",\n  \"pay_previous_gbp\": null,\n  \"pay_this_gbp\": 84946.59,\n  \"total_pay_gbp\": 84946.59,\n  \"tax_previous_gbp\": null,\n  \"tax_this_gbp\": 18331.36,\n  \"total_tax_gbp\": 18331.36,\n  \"ni_employee_gbp\": 5790.13,\n  \"student_loan_gbp\": null\n}",
+  "extracted": {
+    "employee_name": "Oliver Davies",
+    "ni_number": "XP666176A",
+    "tax_code": "1257L",
+    "payroll_number": "1092815",
+    "employer_name": "Tesco Stores Ltd",
+    "paye_reference": "313/2KHVD",
+    "tax_year": "2023-24",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 84946.59,
+    "total_pay_gbp": 84946.59,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 18331.36,
+    "total_tax_gbp": 18331.36,
+    "ni_employee_gbp": 5790.13,
+    "student_loan_gbp": null
+  }
+}

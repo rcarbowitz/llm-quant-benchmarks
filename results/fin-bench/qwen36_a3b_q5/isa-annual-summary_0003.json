@@ -1,0 +1,19 @@
+{
+  "id": "isa-annual-summary_0003",
+  "template": "isa-annual-summary",
+  "variant": "formatted_pounds",
+  "raw": "{\n  \"account_holder_name\": \"George Davies\",\n  \"ni_number\": \"CB497465A\",\n  \"tax_year\": \"2025-26\",\n  \"isa_type\": \"Lifetime ISA\",\n  \"provider_name\": \"Vanguard UK\",\n  \"account_number\": \"9170342366\",\n  \"opening_balance_gbp\": 73428.48,\n  \"contributions_gbp\": 9930.13,\n  \"growth_gbp\": -669.07,\n  \"withdrawals_gbp\": 0.0,\n  \"closing_balance_gbp\": 82689.54\n}",
+  "extracted": {
+    "account_holder_name": "George Davies",
+    "ni_number": "CB497465A",
+    "tax_year": "2025-26",
+    "isa_type": "Lifetime ISA",
+    "provider_name": "Vanguard UK",
+    "account_number": "9170342366",
+    "opening_balance_gbp": 73428.48,
+    "contributions_gbp": 9930.13,
+    "growth_gbp": -669.07,
+    "withdrawals_gbp": 0.0,
+    "closing_balance_gbp": 82689.54
+  }
+}

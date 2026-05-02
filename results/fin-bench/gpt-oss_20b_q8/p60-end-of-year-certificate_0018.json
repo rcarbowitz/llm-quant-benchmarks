@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0018",
+  "template": "p60-end-of-year-certificate",
+  "variant": "scottish_tax_code",
+  "raw": "{\"employee_name\":\"Isla Jones\",\"ni_number\":\"AB251678A\",\"tax_code\":\"S1167L\",\"payroll_number\":\"8181741\",\"employer_name\":\"Sainsbury\u2019s Supermarkets\",\"paye_reference\":\"601/QA3E6\",\"tax_year\":\"2022-23\",\"pay_previous_gbp\":null,\"pay_this_gbp\":33782.85,\"total_pay_gbp\":33782.85,\"tax_previous_gbp\":null,\"tax_this_gbp\":8588.92,\"total_tax_gbp\":8588.92,\"ni_employee_gbp\":1697.03,\"student_loan_gbp\":null}",
+  "extracted": {
+    "employee_name": "Isla Jones",
+    "ni_number": "AB251678A",
+    "tax_code": "S1167L",
+    "payroll_number": "8181741",
+    "employer_name": "Sainsbury\u2019s Supermarkets",
+    "paye_reference": "601/QA3E6",
+    "tax_year": "2022-23",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 33782.85,
+    "total_pay_gbp": 33782.85,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 8588.92,
+    "total_tax_gbp": 8588.92,
+    "ni_employee_gbp": 1697.03,
+    "student_loan_gbp": null
+  }
+}

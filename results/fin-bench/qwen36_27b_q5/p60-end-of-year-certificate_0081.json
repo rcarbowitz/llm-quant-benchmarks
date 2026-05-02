@@ -1,0 +1,23 @@
+{
+  "id": "p60-end-of-year-certificate_0081",
+  "template": "p60-end-of-year-certificate",
+  "variant": "scottish_tax_code",
+  "raw": "{\n  \"employee_name\": \"Noah Johnson\",\n  \"ni_number\": \"SO095701B\",\n  \"tax_code\": \"S1277L\",\n  \"payroll_number\": \"6767995\",\n  \"employer_name\": \"GSK plc\",\n  \"paye_reference\": \"483/6Z9JM\",\n  \"tax_year\": \"2022-23\",\n  \"pay_previous_gbp\": null,\n  \"pay_this_gbp\": 57411.10,\n  \"total_pay_gbp\": 57411.10,\n  \"tax_previous_gbp\": null,\n  \"tax_this_gbp\": 15517.60,\n  \"total_tax_gbp\": 15517.60,\n  \"ni_employee_gbp\": 3587.29,\n  \"student_loan_gbp\": null\n}",
+  "extracted": {
+    "employee_name": "Noah Johnson",
+    "ni_number": "SO095701B",
+    "tax_code": "S1277L",
+    "payroll_number": "6767995",
+    "employer_name": "GSK plc",
+    "paye_reference": "483/6Z9JM",
+    "tax_year": "2022-23",
+    "pay_previous_gbp": null,
+    "pay_this_gbp": 57411.1,
+    "total_pay_gbp": 57411.1,
+    "tax_previous_gbp": null,
+    "tax_this_gbp": 15517.6,
+    "total_tax_gbp": 15517.6,
+    "ni_employee_gbp": 3587.29,
+    "student_loan_gbp": null
+  }
+}
